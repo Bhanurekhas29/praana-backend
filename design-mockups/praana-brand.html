@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Praana Brand Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--gold:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--lock:#9AA5A1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 20px 60px}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0}
+h1{font-size:40px}h2{font-size:26px;margin:48px 0 16px;border-bottom:2px solid var(--blush);padding-bottom:8px}
+.sub{opacity:.7;margin:4px 0 0}
+.logos{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.logos img{width:160px;height:160px}
+.lockup{display:flex;align-items:center;gap:14px;background:#fff;padding:16px 24px;border-radius:20px}
+.lockup img{width:64px;height:64px}
+.lockup b{font-family:'Fraunces',serif;font-size:34px;display:block;line-height:1}
+.lockup small{opacity:.7}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.s{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 3px #0001}
+.s i{display:block;height:84px}
+.s div{padding:8px 12px;font-size:13px}.s b{display:block;font-size:14px}
+.pair{background:#fff;border-radius:20px;padding:22px;margin-bottom:14px}
+.pair .tag{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--sage);font-weight:700}
+.pair .h{font-size:32px;margin:6px 0 4px}.pair p{margin:0;font-size:16px}
+.rec{outline:3px solid var(--gold)}
+.btns,.dark{align-items:center}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 24px;font:600 15px 'DM Sans';cursor:pointer}
+.p{background:var(--sage);color:#fff}.g{background:var(--gold);color:var(--ink)}.o{background:transparent;border:2px solid var(--sage);color:var(--forest)}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.free{background:var(--mist);color:var(--forest)}.pro{background:var(--gold);color:var(--ink)}
+.card{background:#fff;border-radius:18px;padding:14px;width:200px;box-shadow:0 1px 3px #0001}
+.card .img{height:90px;border-radius:12px;background:var(--mist);margin-bottom:8px}
+.dark{background:#16282A;color:#F7F1E7;border-radius:20px;padding:20px;display:flex;gap:12px;flex-wrap:wrap}
+</style></head><body><div class="wrap">
+<h1>Praana</h1><p class="sub">Brand guide · Breathe. Move. Be well.</p>
+
+<h2>1. Logo</h2>
+<div class="logos">
+<img src="praana-logo-512.png" alt="Praana app icon 512">
+<div class="lockup"><img src="praana-logo-512.png" alt=""><div><b>Praana</b><small>Breathe. Move. Be well.</small></div></div>
+</div>
+<p class="sub">512×512 app icon (Play Store size), plus a horizontal lockup for the app header and admin panel. Rounded corners are built in.</p>
+
+<h2>2. Theme colors</h2>
+<div class="sw">
+<div class="s"><i style="background:#5B8C7A"></i><div><b>Sage · Primary</b>#5B8C7A</div></div>
+<div class="s"><i style="background:#2F5D55"></i><div><b>Forest · Primary dark</b>#2F5D55</div></div>
+<div class="s"><i style="background:#E0A458"></i><div><b>Saffron · Accent / Pro</b>#E0A458</div></div>
+<div class="s"><i style="background:#F7F1E7"></i><div><b>Cream · Background</b>#F7F1E7</div></div>
+<div class="s"><i style="background:#1F3A3D"></i><div><b>Ink · Text</b>#1F3A3D</div></div>
+<div class="s"><i style="background:#E8C9B8"></i><div><b>Blush · Soft accent</b>#E8C9B8</div></div>
+<div class="s"><i style="background:#DCE8E2"></i><div><b>Mist · Free tag, cards</b>#DCE8E2</div></div>
+<div class="s"><i style="background:#9AA5A1"></i><div><b>Lock grey · Locked items</b>#9AA5A1</div></div>
+</div>
+
+<h3 style="margin:24px 0 12px">In use</h3>
+<div class="btns">
+<button class="btn p">Get Started</button><button class="btn g">Upgrade to Pro</button><button class="btn o">Join Zoom</button>
+<span class="badge free">FREE</span><span class="badge pro">PRO</span>
+</div>
+<div class="btns" style="margin-top:16px">
+<div class="card"><div class="img"></div><b>Mountain Pose</b><br><span class="badge free">FREE</span></div>
+<div class="card"><div class="img" style="background:var(--lock);opacity:.5"></div><b>Warrior III</b><br><span class="badge pro">🔒 PRO</span></div>
+</div>
+<h3 style="margin:24px 0 12px">Dark mode (optional)</h3>
+<div class="dark"><button class="btn p">Get Started</button><button class="btn g">Upgrade to Pro</button><span class="badge pro">PRO</span></div>
+
+<h2>3. Font family</h2>
+<div class="pair rec"><span class="tag">★ Recommended · Fraunces + DM Sans</span>
+<div class="h" style="font-family:'Fraunces'">Breathe in. Breathe out.</div>
+<p style="font-family:'DM Sans'">Soft, warm serif headings with a clean, rounded body font. Feels human and calm, and reads well on small phone screens.</p></div>
+<div class="pair"><span class="tag">Alt · Poppins + Nunito (friendly, Headspace-like)</span>
+<div class="h" style="font-family:'Poppins';font-weight:600">Breathe in. Breathe out.</div>
+<p style="font-family:'Nunito'">Round and playful. Best if you move toward a bright, cartoon-style look.</p></div>
+<div class="pair"><span class="tag">Alt · Playfair Display + Inter (premium, studio-like)</span>
+<div class="h" style="font-family:'Playfair Display';font-weight:700">Breathe in. Breathe out.</div>
+<p style="font-family:'Inter'">Elegant and editorial. Best for a premium or luxury wellness feel.</p></div>
+<p class="sub">Sizes: headings 28 / 22 / 18 px, body 16 px, small 13 px. Weights: 500–700 for headings, 400–500 for body. All are free on Google Fonts.</p>
+</div></body></html>

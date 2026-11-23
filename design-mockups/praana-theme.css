@@ -1,0 +1,34 @@
+/* Praana theme — locked: Poppins (headings) + Nunito (body) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+:root {
+  /* colors */
+  --sage: #5B8C7A;        /* primary */
+  --forest: #2F5D55;      /* primary dark */
+  --saffron: #E0A458;     /* accent + Pro */
+  --cream: #F7F1E7;       /* background */
+  --ink: #1F3A3D;         /* text */
+  --blush: #E8C9B8;       /* soft accent */
+  --mist: #DCE8E2;        /* Free tag, cards */
+  --lock: #9AA5A1;        /* locked items */
+
+  /* fonts */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+
+  /* type scale */
+  --h1: 28px; --h2: 22px; --h3: 18px; --body: 16px; --small: 13px;
+
+  /* shape */
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}
+
+body { background: var(--cream); color: var(--ink); font-family: var(--font-body); font-size: var(--body); }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; }
+h1 { font-size: var(--h1); } h2 { font-size: var(--h2); } h3 { font-size: var(--h3); }
+
+/* dark mode (optional) */
+@media (prefers-color-scheme: dark) {
+  :root { --cream: #16282A; --ink: #F7F1E7; --mist: #22403F; }
+}

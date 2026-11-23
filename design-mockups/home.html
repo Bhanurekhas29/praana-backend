@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Praana Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--saffron:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--lock:#9AA5A1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9e2d6;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center}
+.screen{position:relative;width:100%;max-width:420px;height:calc(100vh - 30px);max-height:860px;background:var(--cream);overflow:hidden}
+@media(min-width:500px){.screen{border-radius:36px;box-shadow:0 20px 60px #0003}}
+.full .screen{height:auto;max-height:none;overflow:visible}
+html.full,html.full body{height:auto}
+.scroll{height:100%;overflow-y:auto;padding:22px 20px 96px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.full .scroll{height:auto;overflow:visible}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:600}
+/* header */
+.hd{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--sage);color:#fff;font:600 19px 'Poppins';display:flex;align-items:center;justify-content:center;flex:none}
+.hd .t{flex:1;min-width:0}
+.hd small{opacity:.65;font-size:13px;display:block}
+.hd b{font:600 19px 'Poppins';display:block;white-space:nowrap}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.03em}
+.free{background:var(--mist);color:var(--forest)}.pro{background:var(--saffron);color:var(--ink)}
+.bell{width:42px;height:42px;border-radius:50%;background:#fff;border:0;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px #0001;cursor:pointer}
+/* streak */
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 2px 8px #1f3a3d12}
+.streak{margin-top:18px}
+.streak .top{display:flex;justify-content:space-between;align-items:center}
+.streak .top b{font:600 17px 'Poppins'}
+.flame{color:var(--saffron)}
+.days{display:flex;justify-content:space-between;margin-top:12px}
+.d{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:700;opacity:.9}
+.d i{width:30px;height:30px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:15px}
+.d.on i{background:var(--sage)}
+.d.today i{background:#fff;border:2.5px solid var(--saffron)}
+/* sections */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
+.sec h2{font-size:19px}.sec a{font-weight:800;font-size:14px;color:var(--sage);cursor:pointer}
+/* live class carousel */
+.lcw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}
+.lcw::-webkit-scrollbar{display:none}
+.lc{flex:none;width:88%;scroll-snap-align:center;border-radius:26px;padding:18px;color:#fff;position:relative;overflow:hidden;min-height:232px;display:flex;flex-direction:column}
+.lc.a{background:linear-gradient(150deg,#4A8272,#2A554D)}
+.lc.b{background:linear-gradient(150deg,#C98A3C,#8A5A2B)}
+.lc.c{background:linear-gradient(150deg,#6C9C8B,#3F6F63)}
+.lc .rings{position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;box-shadow:0 0 0 26px #ffffff0d,0 0 0 52px #ffffff09;background:#ffffff10;pointer-events:none}
+.lc .lot{position:absolute;right:14px;bottom:62px;width:92px;opacity:.13;pointer-events:none}
+.lc>*{position:relative}
+.lc>.rings,.lc>.lot{position:absolute}
+.lc .top{display:flex;justify-content:space-between;align-items:center}
+.pill2{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;background:#ffffff26;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
+.pulse{width:8px;height:8px;border-radius:50%;background:#FFD27F;box-shadow:0 0 0 0 #FFD27Faa;animation:pu 1.8s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px #FFD27F00}100%{box-shadow:0 0 0 0 #FFD27F00}}
+.tagf{font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--mist);color:var(--forest)}
+.tagp{font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--saffron);color:var(--ink)}
+.lc h3{font-size:23px;line-height:1.22;margin:14px 0 12px;max-width:88%;letter-spacing:-.2px}
+.who{display:flex;align-items:center;gap:10px}
+.who .pic{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F3D9C4,#E8C9B8);color:var(--forest);display:flex;align-items:center;justify-content:center;font:700 14px 'Poppins';border:2px solid #ffffff66;flex:none}
+.who b{font:600 14px 'Poppins';display:block;line-height:1.2}.who span{font-size:12.5px;opacity:.8}
+.meta{display:flex;gap:14px;margin-top:12px;font-size:12.5px;font-weight:700;opacity:.92;flex-wrap:wrap}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lc .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:16px}
+.lc .meta{margin-bottom:16px}
+.lc .foot:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#ffffff26}
+.lc .foot{position:relative}
+.cd .u{background:#ffffff1f;border:1px solid #ffffff22;border-radius:12px;padding:6px 7px;text-align:center;min-width:44px}
+.cd .u b{display:block;font:700 17px 'Poppins';line-height:1.1}
+.cd .u i{font-style:normal;font-size:10px;opacity:.8;font-weight:700}
+.cd .cl{font-size:11px;font-weight:700;opacity:.85;display:block;margin-bottom:4px}
+.acts{display:flex;gap:6px;align-items:center}
+.rb{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff26;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rb svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rb.on{background:#fff}.rb.on svg{stroke:var(--forest);fill:#F3C677}
+.btn{border:0;border-radius:999px;padding:12px 16px;font:600 14px Poppins;cursor:pointer;white-space:nowrap}
+.btn.g{background:linear-gradient(180deg,#F3C677,#E0A458);color:var(--ink);box-shadow:0 6px 14px #0003;padding:13px 20px}
+.btn.w{background:#fff;color:#8A5A2B;padding:13px 20px;box-shadow:0 6px 14px #0003}
+.btn:active{transform:scale(.97)}
+.joined{display:flex;align-items:center;margin-top:12px;font-size:12.5px;font-weight:700}
+.joined i{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff88;margin-left:-7px;display:inline-block}
+.joined i:first-child{margin-left:0}
+.joined span{margin-left:8px;opacity:.9}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--blush);transition:.3s}
+.dots i.on{width:22px;border-radius:6px;background:var(--sage)}
+/* breathe quick */
+.breathe{display:flex;align-items:center;gap:14px;background:var(--mist);border-radius:22px;padding:14px 16px;margin-top:14px;cursor:pointer}
+.breathe .ic{width:48px;height:48px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;flex:none}
+.breathe b{font:600 16px 'Poppins';display:block}.breathe span{font-size:13px;opacity:.75}
+/* horizontal rows */
+.hrow{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
+.hrow::-webkit-scrollbar{display:none}
+.pose{flex:none;width:136px;background:#fff;border-radius:20px;padding:10px;box-shadow:0 2px 8px #1f3a3d12;position:relative;cursor:pointer}
+.pose .pic{height:112px;border-radius:14px;background:var(--mist);display:flex;align-items:center;justify-content:center}
+.pose .pic svg{width:86px;height:86px}
+.pose b{display:block;font:600 14px 'Poppins';margin:9px 0 5px}
+.pose.lk .pic{background:#E4E7E5}
+.pose.lk .pic svg{opacity:.45}
+.lockb{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--saffron);display:flex;align-items:center;justify-content:center}
+.vid{flex:none;width:200px;cursor:pointer;position:relative}
+.vid .th{height:116px;border-radius:18px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vid .play{width:42px;height:42px;border-radius:50%;background:#ffffffd9;display:flex;align-items:center;justify-content:center}
+.vid .dur{position:absolute;right:8px;bottom:8px;background:#0007;color:#fff;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700}
+.vid .lockb{top:8px;right:8px}
+.vid b{display:block;font:600 14px 'Poppins';margin-top:8px}
+.vid span{font-size:12.5px;opacity:.65}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gal div{aspect-ratio:1;border-radius:16px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* upgrade */
+.up{margin-top:24px;background:linear-gradient(135deg,#F3C677,#E0A458);border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center}
+.up h3{font-size:17px}.up p{font-size:13.5px;margin:3px 0 10px;opacity:.85}
+.up .btn{background:var(--ink);color:#fff;padding:10px 18px;font-size:14px}
+.up svg{flex:none}
+.quote{margin-top:22px;text-align:center;font:italic 600 16px 'Nunito';opacity:.8;padding:0 10px}
+.quote small{display:block;font-style:normal;opacity:.7;margin-top:4px;font-size:12px}
+/* nav */
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:10px 6px 14px;border-radius:24px 24px 0 0;box-shadow:0 -4px 16px #1f3a3d14}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:var(--lock);cursor:pointer;min-width:60px}
+.nav a.on{color:var(--forest)}
+.nav a.on svg{stroke:var(--forest)}
+.nav svg{width:25px;height:25px;stroke:var(--lock);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on .pill{background:var(--mist)}
+.pill{padding:4px 16px;border-radius:999px}
+/* sheet */
+.shade{position:absolute;inset:0;background:#1f3a3d77;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:28px 28px 0 0;padding:26px 24px 30px;transform:translateY(105%);transition:transform .4s cubic-bezier(.22,.8,.25,1);text-align:center}
+.open .shade{opacity:1;pointer-events:auto}.open .sheet{transform:translateY(0)}
+.sheet .crown{width:64px;height:64px;border-radius:50%;background:var(--saffron);margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.sheet h3{font-size:22px}.sheet p{opacity:.75;margin:6px 0 18px}
+.sheet .btn.m{width:100%;background:var(--sage);color:#fff;padding:15px;font-size:16px;box-shadow:0 6px 16px #5B8C7A55}
+.sheet .later{margin-top:12px;background:none;border:0;font:700 15px 'Nunito';color:var(--forest);cursor:pointer}
+.toast{position:absolute;left:20px;right:20px;bottom:90px;background:var(--forest);color:#fff;border-radius:16px;padding:12px;font-weight:700;text-align:center;transform:translateY(200%);opacity:0;transition:.35s}
+.toast.on{transform:none;opacity:1}
+</style><script src="praana-store.js"></script></head><body>
+<main class="screen" id="screen">
+<div class="scroll">
+
+  <!-- header -->
+  <div class="hd">
+    <div class="av">P</div>
+    <div class="t"><small>Good morning</small><b>Priya</b></div>
+    <span class="badge free">FREE</span>
+    <button class="bell" aria-label="Notifications" onclick="toast('Notifications (later)')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F5D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+  </div>
+
+  <!-- streak -->
+  <div class="card streak">
+    <div class="top"><b><span class="flame">🔥</span> 3-day streak</b><span style="font-size:13px;opacity:.7">12 min today</span></div>
+    <div class="days">
+      <div class="d on"><i>✓</i>M</div><div class="d on"><i>✓</i>T</div><div class="d on"><i>✓</i>W</div>
+      <div class="d today"><i></i>T</div><div class="d"><i></i>F</div><div class="d"><i></i>S</div><div class="d"><i></i>S</div>
+    </div>
+  </div>
+
+  <!-- live class -->
+  <div class="sec"><h2>Live classes</h2><a onclick="toast('Live Classes screen (next)')">See all</a></div>
+  <div class="lcw" id="lcw"><div class="lc a"><div class="rings"></div><svg class="lot" viewBox="0 0 120 100"><path d="M60 82C42 62 42 30 60 8c18 22 18 54 0 74zM60 80C38 72 28 46 36 24c18 14 26 34 24 56zM60 80c22-8 32-34 24-56-18 14-26 34-24 56z" fill="#fff"/></svg><div class="top"><span class="pill2"><i class="pulse"></i>LIVE &middot; 7:00 AM</span><span class="tagf">FREE</span></div><h3>Morning Vinyasa Flow</h3><div class="who"><div class="pic">A</div><div><b>Anjali Rao</b><span>Senior instructor</span></div></div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span><span><svg viewBox="0 0 24 24"><path d="M4 20V14M10 20V9M16 20V4"/></svg>Beginner</span></div><div class="foot"><div class="cd"><span class="cl">Starts in</span><div style="display:flex;gap:6px"><div class="u"><b id="ch">01</b><i>HR</i></div><div class="u"><b id="cm">20</b><i>MIN</i></div><div class="u"><b id="cs">00</b><i>SEC</i></div></div></div><div class="acts"><button class="btn g" onclick="toast('Join opens 10 min before class')">Join Zoom</button></div></div></div><div class="lc b"><div class="rings"></div><svg class="lot" viewBox="0 0 120 100"><path d="M60 82C42 62 42 30 60 8c18 22 18 54 0 74zM60 80C38 72 28 46 36 24c18 14 26 34 24 56zM60 80c22-8 32-34 24-56-18 14-26 34-24 56z" fill="#fff"/></svg><div class="top"><span class="pill2">Today &middot; 6:30 PM</span><span class="tagp">PRO</span></div><h3>Evening Yin &amp; Restore</h3><div class="who"><div class="pic">R</div><div><b>Ravi Kumar</b><span>Yin specialist</span></div></div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min</span><span><svg viewBox="0 0 24 24"><path d="M4 20V14M10 20V9M16 20V4"/></svg>All levels</span></div><div class="foot"><div class="cd"><span class="cl">Today &middot; 6:30 PM</span><span style="font:600 14px 'Poppins'">Pro members only</span></div><div class="acts"><button class="btn w" onclick="openSheet()">Upgrade to join</button></div></div></div><div class="lc c"><div class="rings"></div><svg class="lot" viewBox="0 0 120 100"><path d="M60 82C42 62 42 30 60 8c18 22 18 54 0 74zM60 80C38 72 28 46 36 24c18 14 26 34 24 56zM60 80c22-8 32-34 24-56-18 14-26 34-24 56z" fill="#fff"/></svg><div class="top"><span class="pill2">Tomorrow &middot; 6:00 AM</span><span class="tagf">FREE</span></div><h3>Pranayama &amp; Breathwork</h3><div class="who"><div class="pic">M</div><div><b>Meera Nair</b><span>Breathwork coach</span></div></div><div class="meta"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 min</span><span><svg viewBox="0 0 24 24"><path d="M4 20V14M10 20V9M16 20V4"/></svg>Beginner</span></div><div class="foot"><div class="cd"><span class="cl">Tomorrow</span><span style="font:600 14px 'Poppins'">6:00 AM</span></div><div class="acts"><button class="btn g" onclick="toast('Join opens 10 min before class')">Join Zoom</button></div></div></div></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+
+  <!-- quick breathe -->
+  <div class="breathe" onclick="toast('1-minute breathing (optional screen)')">
+    <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v5M5 11c3 0 4 2 7 2s4-2 7-2M4 17c3 0 5 2 8 2s5-2 8-2"/></svg></div>
+    <div><b>1-minute breathing</b><span>Reset with a calm breath</span></div>
+  </div>
+
+  <!-- asanas -->
+  <div class="sec"><h2>Popular asanas</h2><a onclick="toast('Asana Library (next)')">See all</a></div>
+  <div class="hrow">
+    <div class="pose" onclick="toast('Opens Asana Detail')"><div class="pic"><svg viewBox="0 0 100 100" fill="none" stroke="#2F5D55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="16" r="8"/><path d="M50 26V62M50 34 38 58M50 34 62 58M50 62 44 92M50 62 56 92"/></svg></div><b>Mountain</b><span class="badge free">FREE</span></div>
+    <div class="pose" onclick="toast('Opens Asana Detail')"><div class="pic"><svg viewBox="0 0 100 100" fill="none" stroke="#2F5D55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="20" r="8"/><path d="M50 30V62M50 34 40 20 50 8M50 34 60 20 50 8M50 62V92M50 64 68 72 52 82"/></svg></div><b>Tree</b><span class="badge free">FREE</span></div>
+    <div class="pose lk" onclick="openSheet()"><div class="lockb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F3A3D" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="pic"><svg viewBox="0 0 100 100" fill="none" stroke="#2F5D55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="22" r="8"/><path d="M50 32V62M50 42 14 42M50 42 86 42M50 62 28 70 26 92M50 62 78 92"/></svg></div><b>Warrior II</b><span class="badge pro">PRO</span></div>
+    <div class="pose lk" onclick="openSheet()"><div class="lockb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F3A3D" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="pic"><svg viewBox="0 0 100 100" fill="none" stroke="#2F5D55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="66" r="7"/><path d="M14 88 56 32 92 88"/></svg></div><b>Downward Dog</b><span class="badge pro">PRO</span></div>
+  </div>
+
+  <!-- videos -->
+  <div class="sec"><h2>Videos for you</h2><a onclick="toast('Video Library (later)')">See all</a></div>
+  <div class="hrow">
+    <div class="vid" onclick="toast('Opens Video Player')"><div class="th" style="background:linear-gradient(135deg,#BFD8CC,#8FB5A5)"><div class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#2F5D55"><path d="M8 5v14l11-7z"/></svg></div><span class="dur">12:30</span></div><b>Gentle Morning Stretch</b><span>Anjali · Beginner</span></div>
+    <div class="vid" onclick="toast('Opens Video Player')"><div class="th" style="background:linear-gradient(135deg,#F3D9C4,#E8C9B8)"><div class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#2F5D55"><path d="M8 5v14l11-7z"/></svg></div><span class="dur">8:45</span></div><b>Box Breathing Basics</b><span>Ravi · All levels</span></div>
+    <div class="vid" onclick="openSheet()"><div class="th" style="background:linear-gradient(135deg,#F3C677,#E0A458);filter:saturate(.6)"><div class="lockb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F3A3D" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#2F5D55"><path d="M8 5v14l11-7z"/></svg></div><span class="dur">30:00</span></div><b>Power Yoga Flow</b><span>Anjali · Intermediate · <b style="display:inline;font:800 12px 'Nunito';color:#B07A2A">PRO</b></span></div>
+  </div>
+
+  <!-- gallery -->
+  <div class="sec"><h2>Gallery</h2><a onclick="toast('Gallery (later)')">See all</a></div>
+  <div class="gal">
+    <div style="background:linear-gradient(135deg,#BFD8CC,#6FA38F)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></div>
+    <div style="background:linear-gradient(135deg,#F3D9C4,#E0A458)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></div>
+    <div style="background:linear-gradient(135deg,#E8C9B8,#C99C86)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></div>
+  </div>
+
+  <!-- upgrade -->
+  <div class="up">
+    <div style="flex:1"><h3>Unlock Praana Pro</h3><p>All asanas, live classes, videos and downloads.</p><button class="btn" onclick="openSheet()">Go Pro</button></div>
+    <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffffff55"/><path d="M14 44l4-22 10 12 4-16 4 16 10-12 4 22z" fill="#2F5D55"/></svg>
+  </div>
+
+  <p class="quote">"Breath is the bridge which connects life to consciousness."<small>Thich Nhat Hanh</small></p>
+</div>
+
+<!-- bottom nav -->
+<nav class="nav">
+  <a class="on"><span class="pill"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+  <a onclick="toast('Asanas (next)')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 10l-5 3M12 10l5 3M12 14l-3 6M12 14l3 6"/></svg></span>Asanas</a>
+  <a onclick="toast('Live Classes (later)')"><span class="pill"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg></span>Live</a>
+  <a onclick="toast('Videos (later)')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>Videos</a>
+  <a onclick="toast('Profile (later)')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Profile</a>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div class="shade" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="crown"><svg width="32" height="32" viewBox="0 0 64 64"><path d="M10 48l5-26 12 14 5-18 5 18 12-14 5 26z" fill="#2F5D55"/></svg></div>
+  <h3>This is a Pro feature</h3>
+  <p>Upgrade to unlock all asanas, live classes, videos and downloads.</p>
+  <button class="btn m" onclick="toast('Opens Plans screen');closeSheet()">See Pro plans</button>
+  <br><button class="later" onclick="closeSheet()">Maybe later</button>
+</div>
+</main>
+<script>
+var scr=document.getElementById('screen'),tt;
+function openSheet(){scr.classList.add('open')}
+function closeSheet(){scr.classList.remove('open')}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2000)}
+
+var tgt=Date.now()+(80*60)*1000;
+function pad(n){return (n<10?'0':'')+n}
+function tick(){if(!document.getElementById('ch'))return;var d=Math.max(0,Math.floor((tgt-Date.now())/1000));
+ document.getElementById('ch').textContent=pad(Math.floor(d/3600));
+ document.getElementById('cm').textContent=pad(Math.floor(d%3600/60));
+ document.getElementById('cs').textContent=pad(d%60)}
+tick();setInterval(tick,1000);
+function remind(b){var on=b.classList.toggle('on');toast(on?'Reminder set':'Reminder removed')}
+var w=document.getElementById('lcw'),ds=document.querySelectorAll('#dots i');
+w.addEventListener('scroll',function(){var i=Math.round(w.scrollLeft/(w.scrollWidth/3));ds.forEach(function(d,k){d.classList.toggle('on',k===i)})});
+/* Admin link: Home shows what the admin saved (classes, asanas, videos, photos) */
+(function(){
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function C(x,y,r){return 'M'+(x-r)+' '+y+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0'}
+ var lockI='<div class="lockb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F3A3D" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>';
+ var playI='<div class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#2F5D55"><path d="M8 5v14l11-7z"/></svg></div>';
+ var rows=document.querySelectorAll('.hrow');
+
+ /* ---- live classes ---- */
+ var LZ=[];
+ window.openZ=function(i){var u=LZ[i]||'';if(/^https?:\/\//i.test(u))window.open(u,'_blank','noopener');else toast('No Zoom link set for this class')};
+ var w=document.querySelector('.lcw'),dots=document.getElementById('dots');
+ if(Store.has('classes')&&w){
+  var lot='<svg class="lot" viewBox="0 0 120 100"><path d="M60 82C42 62 42 30 60 8c18 22 18 54 0 74zM60 80C38 72 28 46 36 24c18 14 26 34 24 56zM60 80c22-8 32-34 24-56-18 14-26 34-24 56z" fill="#fff"/></svg>';
+  var clock='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var lvlI='<svg viewBox="0 0 24 24"><path d="M4 20V14M10 20V9M16 20V4"/></svg>';
+  var now=Date.now(),today=Store.iso(0),tomorrow=Store.iso(1);
+  function t12(tm){var p=tm.split(':'),h=+p[0];return (h%12||12)+':'+p[1]+' '+(h>=12?'PM':'AM')}
+  var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var list=Store.get('classes',[]).filter(function(c){
+    if(c.st==='Completed'||c.dt<today)return false;
+    var start=new Date(c.dt+'T'+c.tm).getTime();
+    return c.st==='Live'||start+c.dur*60000>=now;
+  }).sort(function(a,b){return (a.dt+a.tm)<(b.dt+b.tm)?-1:1}).slice(0,3);
+  function pad2(n){return (n<10?'0':'')+n}
+  var html=list.map(function(c,i){
+   var start=new Date(c.dt+'T'+c.tm),live=c.st==='Live',soon=!live&&start.getTime()-now<86400000&&start.getTime()>now;
+   var when=live?'LIVE &middot; '+t12(c.tm):(c.dt===today?'Today':c.dt===tomorrow?'Tomorrow':DN[start.getDay()]+' '+start.getDate()+' '+MN[start.getMonth()])+' &middot; '+t12(c.tm);
+   var cls=c.pro?'b':(i===0?'a':'c');
+   LZ[i]=c.z||'';
+   var foot;
+   if(live)foot='<div class="cd"><span class="cl">Happening now</span><span style="font:600 14px \'Poppins\'">Started at '+t12(c.tm)+'</span></div>';
+   else if(soon)foot='<div class="cd" data-t="'+start.getTime()+'"><span class="cl">Starts in</span><div style="display:flex;gap:6px"><div class="u"><b class="ch">00</b><i>HR</i></div><div class="u"><b class="cm">00</b><i>MIN</i></div><div class="u"><b class="cs">00</b><i>SEC</i></div></div></div>';
+   else foot='<div class="cd"><span class="cl">Starts</span><span style="font:600 14px \'Poppins\'">'+DN[start.getDay()]+' '+start.getDate()+' '+MN[start.getMonth()]+'</span></div>';
+   var btn=c.pro?'<button class="btn w" data-i="'+i+'" onclick="openSheet()">Upgrade to join</button>':'<button class="btn g" onclick="openZ('+i+')">Join Zoom</button>';
+   return '<div class="lc '+cls+'"><div class="rings"></div>'+lot+
+    '<div class="top"><span class="pill2">'+(live?'<i class="pulse"></i>':'')+when+'</span><span class="'+(c.pro?'tagp':'tagf')+'">'+(c.pro?'PRO':'FREE')+'</span></div>'+
+    '<h3>'+esc(c.t)+'</h3><div class="who"><div class="pic">'+esc((c.w||'?').charAt(0))+'</div><div><b>'+esc(c.w)+'</b><span>Instructor</span></div></div>'+
+    '<div class="meta"><span>'+clock+c.dur+' min</span><span>'+lvlI+esc(c.lvl)+'</span></div>'+
+    '<div class="foot">'+foot+'<div class="acts">'+btn+'</div></div></div>';
+  }).join('');
+  if(!html)html='<div class="lc c" style="min-height:150px"><div class="rings"></div><h3 style="margin-top:22px">No live classes scheduled</h3><div class="who"><span style="font-size:13.5px;opacity:.85">New classes appear here when the admin schedules them.</span></div></div>';
+  w.innerHTML=html;
+  if(dots){dots.innerHTML=(list.length?list:[0]).map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>'}).join('')}
+  var n=Math.max(list.length,1);
+  w.addEventListener('scroll',function(){var i=Math.round(w.scrollLeft/(w.scrollWidth/n));var ds=dots.querySelectorAll('i');for(var k=0;k<ds.length;k++)ds[k].className=(k===i?'on':'')});
+  function cdTick(){var els=document.querySelectorAll('[data-t]');for(var k=0;k<els.length;k++){var e=els[k],d=Math.max(0,Math.floor((+e.getAttribute('data-t')-Date.now())/1000));
+    e.querySelector('.ch').textContent=pad2(Math.floor(d/3600));e.querySelector('.cm').textContent=pad2(Math.floor(d%3600/60));e.querySelector('.cs').textContent=pad2(d%60)}}
+  cdTick();setInterval(cdTick,1000);
+ }
+
+ /* ---- asanas ---- */
+ var HA={Mountain:[C(50,17,8),'M50 25V62','M50 34L38 58M50 34L62 58','M50 62L44 92M50 62L56 92'],
+  Tree:[C(50,20,8),'M50 30V62','M50 34L40 20L50 8M50 34L60 20L50 8','M50 62V92M50 64L68 72L52 82'],
+  'Easy Pose':[C(50,29,8),'M50 38V66','M50 46L34 64M50 46L66 64','M50 66L24 78L44 86M50 66L76 78L56 86'],
+  "Child's Pose":[C(22,78,8),'M30 72Q50 56 68 70','M30 78L8 88','M68 70L64 88L86 88'],
+  'Warrior II':[C(50,22,8),'M50 32V62','M50 42L14 42M50 42L86 42','M50 62L28 70L26 92M50 62L78 92'],
+  'Downward Dog':[C(30,68,7),'M14 90L56 32L92 90'],
+  Cobra:[C(32,32,8),'M50 84Q40 62 36 44','M92 86L50 84','M40 62L38 86'],
+  Bridge:[C(12,82,7),'M26 84L56 50L76 62L72 90','M26 88L58 88'],
+  Chair:[C(44,22,8),'M46 31L54 58','M48 38L36 12','M54 58L72 70L56 92'],
+  Plank:[C(18,44,8),'M28 54L88 76','M30 56L30 92','M88 76L90 92']};
+ var GEN=[C(50,22,8),'M50 32V62','M50 42L24 56M50 42L76 56','M50 62L36 92M50 62L64 92'];
+ if(Store.has('asanas')&&rows[0]){
+  rows[0].innerHTML=Store.get('asanas',[]).slice(0,4).map(function(a){
+   var d=(HA[a.n]||GEN).map(function(p){return '<path d="'+p+'"/>'}).join('');
+   return '<div class="pose'+(a.pro?' lk':'')+'" onclick="'+(a.pro?'openSheet()':"toast('Opens Asana Detail')")+'">'+(a.pro?lockI:'')+
+    '<div class="pic"><svg viewBox="0 0 100 100" fill="none" stroke="#2F5D55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg></div><b>'+esc(a.n)+'</b><span class="badge '+(a.pro?'pro':'free')+'">'+(a.pro?'PRO':'FREE')+'</span></div>'}).join('');
+ }
+
+ /* ---- videos ---- */
+ if(Store.has('videos')&&rows[1]){
+  rows[1].innerHTML=Store.get('videos',[]).slice(0,3).map(function(v){var g=v.g||['#6FA38F','#3F7265'];
+   return '<div class="vid" onclick="'+(v.pro?'openSheet()':"toast('Opens Video Player')")+'"><div class="th" style="background:linear-gradient(135deg,'+g[0]+','+g[1]+')'+(v.pro?';filter:saturate(.6)':'')+'">'+(v.pro?lockI:'')+playI+'<span class="dur">'+esc(v.d||'')+'</span></div><b>'+esc(v.t)+'</b><span>'+esc((v.w||'').split(' ')[0])+' &middot; '+esc(v.lvl)+(v.pro?' &middot; <b style="display:inline;font:800 12px Nunito;color:#B07A2A">PRO</b>':'')+'</span></div>'}).join('');
+ }
+
+ /* ---- gallery ---- */
+ var gal=document.querySelector('.gal');
+ if(Store.has('photos')&&gal){
+  gal.innerHTML=Store.get('photos',[]).slice(0,3).map(function(p){var g=p.g||['#9BC2B2','#5B8C7A'];
+   return '<div title="'+esc(p.c)+'" style="font-size:34px;background:linear-gradient(135deg,'+g[0]+','+g[1]+')" onclick="toast(\''+esc(p.c).replace(/'/g,'')+'\')">'+(p.e||'&#128247;')+'</div>'}).join('');
+ }
+})();
+/* Pro members: unlock everything */
+if(Store.isPro()){
+ var hb=document.querySelector('.hd .badge');if(hb){hb.className='badge pro';hb.textContent='PRO'}
+ var upb=document.querySelector('.up');if(upb)upb.style.display='none';
+ document.querySelectorAll('.lockb').forEach(function(e){e.remove()});
+ document.querySelectorAll('.pose.lk').forEach(function(e){e.classList.remove('lk');e.setAttribute('onclick',"toast('Opens Asana Detail')")});
+ document.querySelectorAll('.vid').forEach(function(e){if((e.getAttribute('onclick')||'').indexOf('openSheet')>-1){e.setAttribute('onclick',"toast('Opens Video Player')");var th=e.querySelector('.th');if(th)th.style.filter='none'}});
+ document.querySelectorAll('.lc .btn.w').forEach(function(b){b.className='btn g';b.textContent='Join Zoom';b.setAttribute('onclick',b.getAttribute('data-i')!==null?'openZ('+b.getAttribute('data-i')+')':"toast('Opens Zoom meeting link')")});
+}
+if(location.hash==='#full')document.documentElement.classList.add('full');
+if(location.hash==='#sheet')openSheet();
+</script>
+</body></html>

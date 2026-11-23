@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Praana Create account and Log in</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--saffron:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--err:#C4553F}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9e2d6;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center;flex-direction:column;gap:10px}
+.screen{position:relative;width:100%;max-width:420px;height:calc(100vh - 40px);max-height:860px;background:var(--cream);overflow:hidden}
+@media(min-width:500px){.screen{border-radius:36px;box-shadow:0 20px 60px #0003}}
+.top{position:absolute;top:0;left:0;right:0;height:190px;background:linear-gradient(160deg,#6FA38F,#4C7F6D)}
+.curve{position:absolute;left:-10%;width:120%;top:150px;height:80px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.back{position:absolute;top:22px;left:20px;width:40px;height:40px;border-radius:50%;border:0;background:#F7F1E722;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mark{position:absolute;top:30px;left:0;right:0;display:flex;justify-content:center}
+.mark img{width:64px;height:64px;border-radius:18px;box-shadow:0 6px 16px #0003}
+.panel{position:absolute;left:0;right:0;top:188px;bottom:0;padding:0 26px 22px;overflow-y:auto}
+h1{font:600 26px 'Poppins',sans-serif;text-align:center}
+.sub{text-align:center;opacity:.7;margin:4px 0 20px}
+.f{margin-bottom:14px}
+.f label{display:block;font:700 13px 'Nunito';margin:0 0 6px 4px;color:var(--forest)}
+.in{position:relative}
+.in input{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--mist);background:#fff;font:600 16px 'Nunito';color:var(--ink);outline:0;transition:border-color .2s}
+.in input:focus{border-color:var(--sage)}
+.in input.bad{border-color:var(--err)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font:700 13px 'Nunito';color:var(--sage);padding:8px;cursor:pointer}
+.err{color:var(--err);font-size:12px;margin:4px 0 0 4px;min-height:0}
+.row{display:flex;justify-content:flex-end;margin:-4px 0 14px}
+.row a{font:700 13px 'Nunito';color:var(--forest)}
+.btn{width:100%;border:0;border-radius:999px;padding:16px;font:600 17px 'Poppins',sans-serif;cursor:pointer}
+.main{background:var(--sage);color:#fff;box-shadow:0 6px 16px #5B8C7A55}
+.g{background:#fff;color:var(--ink);border:2px solid var(--mist);display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px 'Poppins',sans-serif}
+.btn:active{transform:scale(.98)}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0;opacity:.6;font-size:13px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--blush)}
+.switch{text-align:center;margin-top:22px;font-size:15px}
+.switch a{color:var(--forest);font-weight:700;cursor:pointer;text-decoration:underline}
+.terms{font-size:12px;text-align:center;opacity:.65;margin-top:12px}
+.hide{display:none}
+.toast{position:absolute;left:20px;right:20px;bottom:24px;background:var(--forest);color:#fff;border-radius:16px;padding:14px 16px;font-weight:700;text-align:center;transform:translateY(200%);opacity:0;transition:transform .4s,opacity .3s}
+.toast.on{transform:translateY(0);opacity:1}
+.replay{font:600 13px 'Nunito';color:var(--forest);background:none;border:0;cursor:pointer;opacity:.7}
+</style></head><body>
+<main class="screen">
+  <div class="top"></div><div class="curve"></div>
+  <button class="back" onclick="toast('Back to Welcome screen')" aria-label="Back">‹</button>
+  <div class="mark"><img src="praana-logo-512.png" alt="Praana"></div>
+
+  <div class="panel">
+    <!-- CREATE ACCOUNT -->
+    <form id="signup" novalidate>
+      <h1>Create your account</h1>
+      <p class="sub">Start your calm journey today</p>
+      <div class="f"><label>Full name</label><div class="in"><input id="sn" type="text" placeholder="Your name" autocomplete="name"></div><div class="err" id="sne"></div></div>
+      <div class="f"><label>Email</label><div class="in"><input id="se" type="email" placeholder="you@example.com" autocomplete="email"></div><div class="err" id="see"></div></div>
+      <div class="f"><label>Password</label><div class="in"><input id="sp" type="password" placeholder="At least 6 characters" autocomplete="new-password"><button type="button" class="eye" onclick="eye('sp',this)">Show</button></div><div class="err" id="spe"></div></div>
+      <button class="btn main" type="submit">Create account</button>
+      <p class="switch">Already have an account? <a onclick="show('login')">Log in</a></p>
+    </form>
+
+    <!-- LOG IN -->
+    <form id="login" class="hide" novalidate>
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to continue your practice</p>
+      <div class="f"><label>Email</label><div class="in"><input id="le" type="email" placeholder="you@example.com" autocomplete="email"></div><div class="err" id="lee"></div></div>
+      <div class="f"><label>Password</label><div class="in"><input id="lp" type="password" placeholder="Your password" autocomplete="current-password"><button type="button" class="eye" onclick="eye('lp',this)">Show</button></div><div class="err" id="lpe"></div></div>
+      <div class="row"><a href="#" onclick="toast('Reset link screen (next)');return false">Forgot password?</a></div>
+      <button class="btn main" type="submit">Log in</button>
+      <p class="switch">New to Praana? <a onclick="show('signup')">Create an account</a></p>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},tt;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+function show(w){$('signup').classList.toggle('hide',w!=='signup');$('login').classList.toggle('hide',w!=='login');location.hash=w==='login'?'#login':''}
+function eye(id,b){var i=$(id),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'}
+function bad(i,e,m){$(i).classList.add('bad');$(e).textContent=m;return false}
+function clear(ids){ids.forEach(function(p){$(p[0]).classList.remove('bad');$(p[1]).textContent=''})}
+var mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+$('signup').addEventListener('submit',function(ev){ev.preventDefault();clear([['sn','sne'],['se','see'],['sp','spe']]);var ok=true;
+  if(!$('sn').value.trim())ok=bad('sn','sne','Please enter your name');
+  if(!mail.test($('se').value))ok=bad('se','see','Enter a valid email');
+  if($('sp').value.length<6)ok=bad('sp','spe','Use at least 6 characters');
+  if(ok)toast('Account created. Welcome, '+$('sn').value.trim().split(' ')[0]+'!')});
+$('login').addEventListener('submit',function(ev){ev.preventDefault();clear([['le','lee'],['lp','lpe']]);var ok=true;
+  if(!mail.test($('le').value))ok=bad('le','lee','Enter a valid email');
+  if(!$('lp').value)ok=bad('lp','lpe','Enter your password');
+  if(ok)toast('Logged in. Opening Home...')});
+if(location.hash==='#login')show('login');
+</script>
+</body></html>

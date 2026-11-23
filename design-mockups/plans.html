@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Praana Plans</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--saffron:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--lock:#9AA5A1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9e2d6;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center}
+.screen{position:relative;width:100%;max-width:420px;height:calc(100vh - 30px);max-height:860px;background:var(--cream);overflow:hidden}
+@media(min-width:500px){.screen{border-radius:36px;box-shadow:0 20px 60px #0003}}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:600}
+.scroll{height:100%;overflow-y:auto;padding:0 0 130px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+/* hero */
+.hero{position:relative;background:linear-gradient(160deg,#6FA38F,#3F7265);color:#fff;padding:22px 22px 70px;text-align:center;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:#ffffff12;box-shadow:0 0 0 30px #ffffff0a}
+.hero .curve{position:absolute;left:-10%;width:120%;bottom:-1px;height:54px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.back{position:absolute;left:18px;top:20px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:24px;cursor:pointer;line-height:1;z-index:2}
+.crown{width:68px;height:68px;border-radius:50%;background:linear-gradient(180deg,#F3C677,#E0A458);margin:14px auto 12px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px #0003;position:relative}
+.hero h1{font-size:25px;position:relative}.hero p{opacity:.9;margin-top:4px;position:relative}
+/* plans */
+.wrap{padding:0 20px;margin-top:-34px;position:relative}
+.plan{display:flex;align-items:center;gap:14px;background:#fff;border:2.5px solid transparent;border-radius:22px;padding:16px;margin-bottom:12px;cursor:pointer;position:relative;box-shadow:0 2px 8px #1f3a3d12;transition:.2s}
+.plan.sel{border-color:var(--sage);box-shadow:0 6px 18px #5B8C7A30}
+.radio{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--blush);flex:none;position:relative;transition:.2s}
+.plan.sel .radio{border-color:var(--sage);background:var(--sage)}
+.plan.sel .radio:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.plan .n{flex:1}
+.plan .n b{font:600 17px 'Poppins';display:block}
+.plan .n span{font-size:13px;opacity:.7}
+.plan .pr{text-align:right}
+.plan .pr b{font:700 20px 'Poppins';display:block}
+.plan .pr s{font-size:12.5px;opacity:.6;text-decoration:none;display:block}
+.ribbon{position:absolute;top:-11px;right:16px;background:var(--saffron);color:var(--ink);font-size:11px;font-weight:800;border-radius:999px;padding:4px 12px;letter-spacing:.03em;box-shadow:0 3px 8px #0002}
+.save{display:inline-block;background:var(--mist);color:var(--forest);font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.note{text-align:center;font-size:13px;opacity:.7;margin:2px 0 6px;font-weight:700}
+/* table */
+.sec{font:600 19px 'Poppins';margin:26px 20px 12px}
+.tbl{margin:0 20px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 8px #1f3a3d12}
+.tr{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;padding:12px 0 12px 14px;border-bottom:1px solid #F0E8DB;font-size:14px}
+.tr:last-child{border:0}
+.tr.h{background:var(--mist);font:700 13px Nunito;text-transform:uppercase;letter-spacing:.05em;padding:10px 0 10px 14px}
+.tr.h .p{color:#9A6A1F}
+.tr div:nth-child(2),.tr div:nth-child(3){text-align:center;font-weight:700;font-size:13px}
+.tr div:nth-child(3){color:var(--forest);background:#FBF3E4;margin:-12px 0;padding:12px 4px}
+.tr.h div:nth-child(3){background:none}
+.ok{color:var(--sage);font-size:17px}.no{color:var(--lock)}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px}
+.perk{background:#fff;border-radius:18px;padding:14px;font-size:13.5px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px #1f3a3d12}
+.perk i{width:34px;height:34px;border-radius:50%;background:var(--mist);flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px}
+.fine{text-align:center;font-size:12px;opacity:.6;margin:20px 30px 0;line-height:1.5}
+/* sticky cta */
+.cta{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,var(--cream) 78%,#F7F1E700);padding:22px 20px 20px;z-index:2}
+.btn{width:100%;border:0;border-radius:999px;padding:16px;font:600 17px 'Poppins';cursor:pointer;background:var(--sage);color:#fff;box-shadow:0 6px 16px #5B8C7A55}
+.btn:active{transform:scale(.98)}
+.free{display:block;margin:10px auto 0;background:none;border:0;font:700 14px 'Nunito';color:var(--forest);cursor:pointer}
+/* sheets */
+.shade{position:absolute;inset:0;background:#1f3a3d88;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:28px 28px 0 0;padding:14px 22px 24px;transform:translateY(105%);transition:transform .4s cubic-bezier(.22,.8,.25,1);z-index:6}
+.pay .shade{opacity:1;pointer-events:auto}.pay .sheet{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--blush);margin:0 auto 14px}
+.sheet h3{font-size:20px}
+.sum{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;margin:14px 0}
+.sum b{font:600 15px 'Poppins';display:block}.sum span{font-size:13px;opacity:.65}
+.sum .amt{font:700 20px 'Poppins'}
+.pm{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-weight:800;font-size:15px}
+.pm.sel{border-color:var(--sage)}
+.pm i{width:36px;height:36px;border-radius:10px;background:var(--mist);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;color:var(--forest)}
+.pm .radio{margin-left:auto;width:22px;height:22px}
+.pm.sel .radio{border-color:var(--sage);background:var(--sage)}
+.pm.sel .radio:after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.demo{text-align:center;font-size:12px;opacity:.6;margin:10px 0 12px;font-weight:700}
+/* success */
+.done{position:absolute;inset:0;background:linear-gradient(160deg,#6FA38F,#2F5D55);z-index:8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .4s}
+.ok2 .done{opacity:1;pointer-events:auto}
+.ring{width:110px;height:110px;border-radius:50%;background:linear-gradient(180deg,#F3C677,#E0A458);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px #ffffff18,0 0 0 30px #ffffff0d;transform:scale(.4);transition:transform .7s cubic-bezier(.3,1.5,.5,1) .15s}
+.ok2 .ring{transform:scale(1)}
+.done h1{font-size:28px;margin-top:38px}.done p{opacity:.9;margin:8px 0 26px;max-width:290px;line-height:1.5}
+.done .btn{background:#fff;color:var(--forest);max-width:300px;box-shadow:0 6px 16px #0003}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.chips span{background:#ffffff26;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+.sp{position:absolute;color:#F3C677;font-size:22px;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+.toast{position:absolute;left:20px;right:20px;bottom:110px;background:var(--forest);color:#fff;border-radius:16px;padding:12px;font-weight:700;text-align:center;transform:translateY(200%);opacity:0;transition:.35s;z-index:9}
+.toast.on{transform:none;opacity:1}
+</style><script src="praana-store.js"></script></head><body>
+<main class="screen" id="screen">
+ <div class="scroll">
+  <div class="hero">
+    <button class="back" onclick="toast('Back to previous screen')" aria-label="Back">‹</button>
+    <div class="crown"><svg width="36" height="36" viewBox="0 0 64 64"><path d="M10 48l5-26 12 14 5-18 5 18 12-14 5 26z" fill="#2F5D55"/></svg></div>
+    <h1>Go Praana Pro</h1><p>Everything unlocked. Practice your way.</p>
+    <div class="curve"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="plan" data-id="m" data-name="Monthly" data-price="₹299" data-per="per month" onclick="pick(this)"><div class="radio"></div><div class="n"><b>Monthly</b><span>Billed every month</span></div><div class="pr"><b>₹299</b><s>/month</s></div></div>
+    <div class="plan" data-id="q" data-name="Quarterly" data-price="₹699" data-per="every 3 months" onclick="pick(this)"><div class="radio"></div><div class="n"><b>Quarterly<span class="save">SAVE 22%</span></b><span>₹233 per month</span></div><div class="pr"><b>₹699</b><s>/3 months</s></div></div>
+    <div class="plan sel" data-id="y" data-name="Yearly" data-price="₹1,999" data-per="per year" onclick="pick(this)"><span class="ribbon">BEST VALUE</span><div class="radio"></div><div class="n"><b>Yearly<span class="save">SAVE 44%</span></b><span>₹167 per month</span></div><div class="pr"><b>₹1,999</b><s>/year</s></div></div>
+    <p class="note">7-day free trial · Cancel anytime</p>
+  </div>
+
+  <h2 class="sec">Free vs Pro</h2>
+  <div class="tbl">
+    <div class="tr h"><div>Feature</div><div>Free</div><div class="p">Pro</div></div>
+    <div class="tr"><div>Asanas with steps</div><div>4 poses</div><div>All poses</div></div>
+    <div class="tr"><div>Video library</div><div>Intro only</div><div>Full library</div></div>
+    <div class="tr"><div>Live classes</div><div>1 per week</div><div>All classes</div></div>
+    <div class="tr"><div>Class recordings</div><div class="no">—</div><div class="ok">✓</div></div>
+    <div class="tr"><div>Programs</div><div>1 starter</div><div>All programs</div></div>
+    <div class="tr"><div>Downloads</div><div class="no">—</div><div class="ok">✓</div></div>
+    <div class="tr"><div>Meditation sounds</div><div>Basic</div><div>Full library</div></div>
+    <div class="tr"><div>Ads</div><div>Some</div><div>None</div></div>
+    <div class="tr"><div>Gallery</div><div class="ok">✓</div><div class="ok">✓</div></div>
+  </div>
+
+  <h2 class="sec">Why members love Pro</h2>
+  <div class="perks">
+    <div class="perk"><i>🧘</i>Every pose, step by step</div>
+    <div class="perk"><i>📹</i>Live and recorded classes</div>
+    <div class="perk"><i>🌙</i>Sleep and calm sounds</div>
+    <div class="perk"><i>⬇️</i>Practice offline</div>
+  </div>
+  <p class="fine">Prices shown are sample prices for this demo. Payment is simulated, and no money is charged.</p>
+ </div>
+
+ <div class="cta">
+   <button class="btn" id="go" onclick="openPay()">Start free trial · ₹1,999/year</button>
+   <button class="free" onclick="toast('Continue with the Free plan')">Continue with Free</button>
+ </div>
+
+ <div class="toast" id="toast"></div>
+ <div class="shade" onclick="closePay()"></div>
+ <div class="sheet">
+   <div class="grab"></div>
+   <h3>Confirm your upgrade</h3>
+   <div class="sum"><div><b id="sn">Pro Yearly</b><span id="sp">7 days free, then ₹1,999 per year</span></div><div class="amt" id="sa">₹0</div></div>
+   <div class="pm sel" onclick="pm(this)"><i>UPI</i>UPI<div class="radio"></div></div>
+   <div class="pm" onclick="pm(this)"><i>CARD</i>Credit or debit card<div class="radio"></div></div>
+   <div class="pm" onclick="pm(this)"><i>NET</i>Net banking<div class="radio"></div></div>
+   <p class="demo">Demo only · no real payment</p>
+   <button class="btn" id="pay" onclick="success()">Start free trial</button>
+ </div>
+
+ <div class="done">
+   <span class="sp" style="left:16%;top:18%">✦</span><span class="sp" style="right:14%;top:24%;animation-delay:.6s">✦</span><span class="sp" style="left:22%;bottom:20%;animation-delay:1.2s">✦</span><span class="sp" style="right:20%;bottom:26%;animation-delay:1.8s">✦</span>
+   <div class="ring"><svg width="56" height="56" viewBox="0 0 64 64"><path d="M10 48l5-26 12 14 5-18 5 18 12-14 5 26z" fill="#2F5D55"/></svg></div>
+   <h1>You're Pro!</h1>
+   <p>Your 7-day free trial has started. Everything in Praana is now unlocked.</p>
+   <div class="chips"><span>All asanas</span><span>Live classes</span><span>Full videos</span><span>Downloads</span></div>
+   <button class="btn" onclick="toast('Back to Home with the PRO badge')">Start exploring</button>
+ </div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},scr=$('screen'),tt,cur=document.querySelector('.plan.sel');
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+function label(){var d=cur.dataset;$('go').textContent='Start free trial · '+d.price+'/'+({m:'month',q:'3 months',y:'year'})[d.id]}
+function pick(el){document.querySelectorAll('.plan').forEach(function(p){p.classList.remove('sel')});el.classList.add('sel');cur=el;label()}
+function openPay(){var d=cur.dataset;$('sn').textContent='Pro '+d.name;$('sp').textContent='7 days free, then '+d.price+' '+d.per;$('sa').textContent='₹0';scr.classList.add('pay')}
+function closePay(){scr.classList.remove('pay')}
+function pm(el){document.querySelectorAll('.pm').forEach(function(p){p.classList.remove('sel')});el.classList.add('sel')}
+function success(){Store.setPlan('pro');closePay();setTimeout(function(){scr.classList.add('ok2')},350)}
+label();
+if(location.hash==='#pay')openPay();
+if(location.hash==='#done')scr.classList.add('ok2');
+if(location.hash==='#q'){pick(document.querySelector('[data-id=q]'))}
+</script>
+</body></html>

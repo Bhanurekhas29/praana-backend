@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Praana Live Classes</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--saffron:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--lock:#9AA5A1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9e2d6;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center}
+.screen{position:relative;width:100%;max-width:420px;height:calc(100vh - 30px);max-height:860px;background:var(--cream);overflow:hidden}
+@media(min-width:500px){.screen{border-radius:36px;box-shadow:0 20px 60px #0003}}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:600}
+.scroll{height:100%;overflow-y:auto;padding:24px 20px 100px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.top h1{font-size:28px}.top p{opacity:.65;margin-top:2px}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.03em}
+.free{background:var(--mist);color:var(--forest)}.pro{background:var(--saffron);color:var(--ink)}
+.tz{font-size:12px;font-weight:800;color:var(--forest);background:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 1px 4px #1f3a3d14}
+
+/* day strip */
+.days{display:flex;gap:8px;overflow-x:auto;margin:18px -20px 6px;padding:2px 20px 6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:56px;border:0;border-radius:18px;background:#fff;padding:10px 0;text-align:center;cursor:pointer;box-shadow:0 1px 4px #1f3a3d14;font-family:'Nunito'}
+.day small{display:block;font-size:12px;font-weight:800;opacity:.6;color:var(--ink)}
+.day b{display:block;font:600 20px 'Poppins';margin-top:2px;color:var(--ink)}
+.day i{display:block;width:6px;height:6px;border-radius:50%;background:var(--saffron);margin:5px auto 0;opacity:0}
+.day.has i{opacity:1}
+.day.on{background:var(--sage);box-shadow:0 6px 14px #5B8C7A55}
+.day.on small,.day.on b{color:#fff;opacity:1}.day.on i{background:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}
+.sec h2{font-size:18px}.sec span{font-size:13px;font-weight:700;opacity:.6}
+
+/* live now */
+.now{background:linear-gradient(150deg,#4A8272,#2A554D);color:#fff;border-radius:26px;padding:18px;position:relative;overflow:hidden;margin-bottom:12px}
+.now:after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:#ffffff10;box-shadow:0 0 0 26px #ffffff0d,0 0 0 52px #ffffff09}
+.now>*{position:relative;z-index:1}
+.lv{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;background:#ffffff26;padding:5px 11px;border-radius:999px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#FFD27F;animation:pu 1.8s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 #FFD27Faa}70%{box-shadow:0 0 0 9px #FFD27F00}100%{box-shadow:0 0 0 0 #FFD27F00}}
+.now h3{font-size:23px;line-height:1.22;margin:14px 0 8px;max-width:88%}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F3D9C4,#E8C9B8);color:var(--forest);display:flex;align-items:center;justify-content:center;font:700 14px 'Poppins';flex:none;border:2px solid #ffffff66}
+.who b{font:600 14px 'Poppins';display:block;line-height:1.2}.who span{font-size:12.5px;opacity:.8}
+.now .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid #ffffff26;gap:10px}
+.now .t{font-size:13px;font-weight:700;opacity:.9;line-height:1.4}
+.btn{border:0;border-radius:999px;padding:13px 22px;font:600 15px 'Poppins';cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn.g{background:linear-gradient(180deg,#F3C677,#E0A458);color:var(--ink);box-shadow:0 6px 14px #0003}
+.btn:active{transform:scale(.97)}
+
+/* class rows */
+.c{display:flex;gap:14px;background:#fff;border-radius:22px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px #1f3a3d12;align-items:center}
+.c .tm{width:62px;flex:none;text-align:center;background:var(--mist);border-radius:16px;padding:10px 0}
+.c .tm b{font:600 16px 'Poppins';display:block;line-height:1.1}.c .tm span{font-size:11px;font-weight:800;opacity:.65}
+.c.lk .tm{background:#F6E7C9}
+.c .m{flex:1;min-width:0}
+.c .m h3{font-size:15.5px;line-height:1.25}
+.c .m p{font-size:12.5px;opacity:.7;margin:3px 0 6px}
+.c .go{flex:none;border:0;border-radius:999px;padding:10px 14px;font:600 13.5px 'Poppins';cursor:pointer;background:var(--sage);color:#fff;white-space:nowrap}
+.c .go.up{background:var(--saffron);color:var(--ink)}
+.c .go:active{transform:scale(.96)}
+.empty{text-align:center;padding:46px 20px;opacity:.7}
+.empty .ic{width:74px;height:74px;border-radius:50%;background:var(--mist);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:30px}
+
+/* nav */
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:10px 6px 14px;border-radius:24px 24px 0 0;box-shadow:0 -4px 16px #1f3a3d14;z-index:2}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:var(--lock);cursor:pointer;min-width:60px}
+.nav a.on{color:var(--forest)}.nav a.on svg{stroke:var(--forest)}
+.nav svg{width:25px;height:25px;stroke:var(--lock);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on .pill{background:var(--mist)}.pill{padding:4px 16px;border-radius:999px}
+
+/* sheet, toast */
+.shade{position:absolute;inset:0;background:#1f3a3d77;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:28px 28px 0 0;padding:26px 24px 30px;transform:translateY(105%);transition:transform .4s cubic-bezier(.22,.8,.25,1);text-align:center;z-index:6}
+.open .shade{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+.sheet .crown{width:64px;height:64px;border-radius:50%;background:var(--saffron);margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.sheet h3{font-size:22px}.sheet p{opacity:.75;margin:6px 0 18px}
+.sheet .btn.m{width:100%;justify-content:center;background:var(--sage);color:#fff;padding:15px;font-size:16px;box-shadow:0 6px 16px #5B8C7A55}
+.sheet .later{margin-top:12px;background:none;border:0;font:700 15px 'Nunito';color:var(--forest);cursor:pointer}
+.toast{position:absolute;left:20px;right:20px;bottom:96px;background:var(--forest);color:#fff;border-radius:16px;padding:12px;font-weight:700;text-align:center;transform:translateY(200%);opacity:0;transition:.35s;z-index:7}
+.toast.on{transform:none;opacity:1}
+</style><script src="praana-store.js"></script></head><body>
+<main class="screen" id="screen">
+ <div class="scroll">
+  <div class="top"><div><h1>Live classes</h1><p>Join on Zoom with your teacher</p></div><span class="tz">IST</span></div>
+  <div class="days" id="days"></div>
+  <div id="list"></div>
+ </div>
+
+ <nav class="nav">
+  <a onclick="toast('Home screen')"><span class="pill"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+  <a onclick="toast('Asanas screen')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 10l-5 3M12 10l5 3M12 14l-3 6M12 14l3 6"/></svg></span>Asanas</a>
+  <a class="on"><span class="pill"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg></span>Live</a>
+  <a onclick="toast('Videos (later)')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>Videos</a>
+  <a onclick="toast('Profile (later)')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Profile</a>
+ </nav>
+
+ <div class="toast" id="toast"></div>
+ <div class="shade" onclick="closeSheet()"></div>
+ <div class="sheet">
+  <div class="crown"><svg width="32" height="32" viewBox="0 0 64 64"><path d="M10 48l5-26 12 14 5-18 5 18 12-14 5 26z" fill="#2F5D55"/></svg></div>
+  <h3>Pro live class</h3>
+  <p>Upgrade to join every live class and watch the recordings.</p>
+  <button class="btn m" onclick="toast('Opens Plans screen');closeSheet()">See Pro plans</button><br>
+  <button class="later" onclick="closeSheet()">Maybe later</button>
+ </div>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)},scr=$('screen'),tt;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+function openSheet(){scr.classList.add('open')}function closeSheet(){scr.classList.remove('open')}
+
+/* ---- Sample data. In the real app each class comes from the admin panel, with its own Zoom link. ---- */
+var Z='https://zoom.us/join';   // demo link; the admin pastes the real meeting link per class
+var T=[ // templates by weekday (0=Sun ... 6=Sat)
+ [], // Sunday: rest day
+ [{h:'6:30',a:'AM',n:'Sun Salutation Flow',w:'Anjali Rao',i:'A',d:40,l:'Beginner',f:1},{h:'7:30',a:'PM',n:'Evening Yin & Restore',w:'Ravi Kumar',i:'R',d:60,l:'All levels',f:0}],
+ [{h:'7:00',a:'AM',n:'Morning Vinyasa Flow',w:'Anjali Rao',i:'A',d:45,l:'Beginner',f:1},{h:'6:30',a:'PM',n:'Power Yoga',w:'Ravi Kumar',i:'R',d:45,l:'Intermediate',f:0}],
+ [{h:'6:00',a:'AM',n:'Pranayama & Breathwork',w:'Meera Nair',i:'M',d:30,l:'Beginner',f:1},{h:'8:00',a:'PM',n:'Gentle Bedtime Stretch',w:'Meera Nair',i:'M',d:30,l:'All levels',f:1}],
+ [{h:'7:00',a:'AM',n:'Morning Vinyasa Flow',w:'Anjali Rao',i:'A',d:45,l:'Beginner',f:1},{h:'6:30',a:'PM',n:'Evening Yin & Restore',w:'Ravi Kumar',i:'R',d:60,l:'All levels',f:0},{h:'8:00',a:'PM',n:'Guided Meditation',w:'Meera Nair',i:'M',d:20,l:'Beginner',f:1}],
+ [{h:'6:30',a:'AM',n:'Hatha Basics',w:'Anjali Rao',i:'A',d:50,l:'Beginner',f:1},{h:'7:00',a:'PM',n:'Core Strength Flow',w:'Ravi Kumar',i:'R',d:40,l:'Intermediate',f:0}],
+ [{h:'8:00',a:'AM',n:'Weekend Flow',w:'Anjali Rao',i:'A',d:60,l:'All levels',f:1},{h:'5:30',a:'PM',n:'Restorative Yoga',w:'Meera Nair',i:'M',d:45,l:'All levels',f:0}]
+];
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var base=new Date();base.setHours(0,0,0,0);
+var week=[0,1,2,3,4,5,6].map(function(o){var d=new Date(base);d.setDate(d.getDate()+o);return d});
+var sel=0;
+
+var vid='<svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg>';
+function join(link){toast('Opening Zoom…');setTimeout(function(){window.open(link,'_blank','noopener')},500)}
+window.join=join;
+
+function can(c){return c.f||Store.isPro()}
+function fmt(c){var p=c.tm.split(':'),h=+p[0];return {h:(h%12||12)+':'+p[1],a:h>=12?'PM':'AM',n:c.t,w:c.w,i:(c.w||'?').charAt(0),d:c.dur,l:c.lvl,f:c.pro?0:1,z:c.z||Z,live:c.st==='Live'}}
+function itemsFor(i){
+  if(Store.has('classes')){var iso=Store.iso(i);
+    return Store.get('classes',[]).filter(function(c){return c.dt===iso&&c.st!=='Completed'}).sort(function(a,b){return a.tm<b.tm?-1:1}).map(fmt)}
+  return T[week[i].getDay()].map(function(c,k){var o=Object.assign({},c);o.z=Z;o.live=(i===0&&k===0);return o})}
+function renderDays(){
+  $('days').innerHTML=week.map(function(d,i){var c=itemsFor(i).length>0;
+    return '<button class="day'+(i===sel?' on':'')+(c?' has':'')+'" onclick="setDay('+i+')"><small>'+(i===0?'Today':DN[d.getDay()])+'</small><b>'+d.getDate()+'</b><i></i></button>'}).join('');
+}
+function row(c,live){
+  var tag='<span class="badge '+(c.f?'free':'pro')+'">'+(c.f?'FREE':'PRO')+'</span>';
+  if(live){
+    return '<div class="now"><span class="lv"><i class="pulse"></i>LIVE NOW</span><h3>'+c.n+'</h3>'+
+     '<div class="who"><div class="av">'+c.i+'</div><div><b>'+c.w+'</b><span>'+c.l+' · '+c.d+' min</span></div></div>'+
+     '<div class="row"><div class="t">Started at '+c.h+' '+c.a+'<br>'+tag+'</div>'+(can(c)?'<button class="btn g" onclick="join(\''+c.z+'\')">'+vid+'Join Zoom</button>':'<button class="btn g" onclick="openSheet()">Upgrade to join</button>')+'</div></div>';
+  }
+  return '<div class="c'+(can(c)?'':' lk')+'"><div class="tm"><b>'+c.h+'</b><span>'+c.a+'</span></div>'+
+   '<div class="m"><h3>'+c.n+'</h3><p>'+c.w+' · '+c.d+' min · '+c.l+'</p>'+tag+'</div>'+
+   (can(c)?'<button class="go" onclick="join(\''+c.z+'\')">Join</button>':'<button class="go up" onclick="openSheet()">🔒 Pro</button>')+'</div>';
+}
+function renderList(){
+  var items=itemsFor(sel),h='';
+  if(!items.length){h='<div class="empty"><div class="ic">🌿</div><b style="font:600 17px Poppins">Rest day</b><p style="margin-top:6px">No live classes on this day. Try another day or watch a video.</p></div>';}
+  else{
+    var li=-1;items.forEach(function(c,k){if(c.live&&li<0)li=k});if(li>=0)h+=row(items[li],true);var rest=items.filter(function(c,k){return k!==li});
+    if(rest.length){h+='<div class="sec"><h2>'+(sel===0?'Later today':'Classes')+'</h2><span>'+rest.length+(rest.length>1?' classes':' class')+'</span></div>'+rest.map(function(c){return row(c,false)}).join('')}
+  }
+  $('list').innerHTML=h;
+}
+function setDay(i){sel=i;renderDays();renderList()}
+renderDays();renderList();
+if(location.hash==='#sheet')openSheet();
+if(location.hash.indexOf('#day')===0)setDay(+location.hash.slice(4));
+</script>
+</body></html>

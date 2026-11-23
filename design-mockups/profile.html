@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Praana Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--saffron:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--lock:#9AA5A1;--err:#C4553F}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9e2d6;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center;flex-direction:column;gap:8px}
+.screen{position:relative;width:100%;max-width:420px;height:calc(100vh - 44px);max-height:860px;background:var(--cream);overflow:hidden}
+@media(min-width:500px){.screen{border-radius:36px;box-shadow:0 20px 60px #0003}}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:600}
+.scroll{height:100%;overflow-y:auto;padding:0 0 100px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.03em}
+.free{background:var(--mist);color:var(--forest)}.pro{background:var(--saffron);color:var(--ink)}
+
+/* header */
+.hd{background:linear-gradient(160deg,#6FA38F,#4C7F6D);color:#fff;text-align:center;padding:26px 20px 64px;position:relative;overflow:hidden}
+.hd:before{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:#ffffff12;box-shadow:0 0 0 28px #ffffff0a}
+.hd .curve{position:absolute;left:-10%;width:120%;bottom:-1px;height:48px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.edit{position:absolute;right:18px;top:20px;border:0;background:#ffffff26;color:#fff;border-radius:999px;padding:8px 14px;font:700 13px 'Nunito';cursor:pointer;z-index:2}
+.av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#F3D9C4,#E8C9B8);color:var(--forest);font:600 34px 'Poppins';display:flex;align-items:center;justify-content:center;margin:12px auto 10px;border:4px solid #ffffff66;position:relative;box-shadow:0 8px 20px #0003}
+.hd h1{font-size:22px;position:relative}.hd p{opacity:.85;font-size:14px;margin:2px 0 8px;position:relative}
+.hd .badge{position:relative}
+
+.wrap{padding:0 20px;margin-top:-26px;position:relative}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 2px 8px #1f3a3d12}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats div+div{border-left:1px solid #F0E8DB}
+.stats b{font:600 22px 'Poppins';display:block}.stats span{font-size:12px;opacity:.65;font-weight:700}
+.week{margin-top:14px;display:flex;justify-content:space-between;align-items:flex-end;height:78px;padding:0 6px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:800;opacity:.9}
+.week i{width:22px;border-radius:8px;background:var(--mist);display:block}
+.week .on i{background:var(--sage)}.week .today i{background:var(--saffron)}
+.wk{font-size:12.5px;opacity:.65;font-weight:700;margin-top:12px;display:flex;justify-content:space-between}
+
+/* plan card */
+.plan{margin-top:14px;border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center}
+.plan.up{background:linear-gradient(135deg,#F3C677,#E0A458)}
+.plan.pr{background:linear-gradient(150deg,#4A8272,#2A554D);color:#fff}
+.plan h3{font-size:17px}.plan p{font-size:13.5px;margin:3px 0 10px;opacity:.88}
+.plan .btn{border:0;border-radius:999px;padding:10px 18px;font:600 14px 'Poppins';cursor:pointer}
+.plan.up .btn{background:var(--ink);color:#fff}.plan.pr .btn{background:#fff;color:var(--forest)}
+.plan svg{flex:none}
+.hide{display:none!important}
+
+/* badges */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sec h2{font-size:18px}.sec span{font-size:13px;font-weight:700;opacity:.6}
+.bd{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 4px;scrollbar-width:none}
+.bd::-webkit-scrollbar{display:none}
+.b{flex:none;width:84px;text-align:center;font-size:11.5px;font-weight:800}
+.b i{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:26px;background:linear-gradient(180deg,#F3C677,#E0A458);box-shadow:0 4px 10px #E0A45855}
+.b.lk i{background:#E4E7E5;box-shadow:none;filter:grayscale(1);opacity:.6}
+
+/* menu */
+.menu{padding:4px 0;margin-top:2px}
+.mi{display:flex;align-items:center;gap:14px;padding:14px 16px;border:0;background:none;width:100%;text-align:left;font:700 15.5px 'Nunito';color:var(--ink);cursor:pointer;border-bottom:1px solid #F4EDE1}
+.mi:last-child{border:0}
+.mi .ic{width:38px;height:38px;border-radius:12px;background:var(--mist);display:flex;align-items:center;justify-content:center;flex:none}
+.mi .ic svg{width:20px;height:20px;stroke:var(--forest);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mi .t{flex:1}.mi small{display:block;font-weight:600;font-size:12.5px;opacity:.6;margin-top:1px}
+.mi .ch{opacity:.35;font-size:20px}
+.mi .tag{margin-right:4px}
+.sw{width:46px;height:28px;border-radius:999px;background:var(--blush);position:relative;flex:none;transition:.25s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.25s}
+.sw.on{background:var(--sage)}.sw.on:after{left:21px}
+.out .ic{background:#F6DED6}.out .ic svg{stroke:var(--err)}.out{color:var(--err)}
+.ver{text-align:center;font-size:12px;opacity:.5;margin:18px 0 0}
+
+/* nav */
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:10px 6px 14px;border-radius:24px 24px 0 0;box-shadow:0 -4px 16px #1f3a3d14;z-index:2}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:var(--lock);cursor:pointer;min-width:60px}
+.nav a.on{color:var(--forest)}.nav a.on svg{stroke:var(--forest)}
+.nav svg{width:25px;height:25px;stroke:var(--lock);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on .pill{background:var(--mist)}.pill{padding:4px 16px;border-radius:999px}
+
+/* sheets */
+.shade{position:absolute;inset:0;background:#1f3a3d77;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:28px 28px 0 0;padding:14px 22px 26px;transform:translateY(105%);transition:transform .4s cubic-bezier(.22,.8,.25,1);z-index:6}
+.s-edit .shade,.s-out .shade{opacity:1;pointer-events:auto}
+.s-edit #sedit,.s-out #sout{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--blush);margin:0 auto 14px}
+.sheet h3{font-size:20px;margin-bottom:12px}
+.f{margin-bottom:12px}.f label{display:block;font:700 13px 'Nunito';margin:0 0 6px 4px;color:var(--forest)}
+.f input{width:100%;padding:13px 16px;border-radius:16px;border:2px solid var(--mist);background:#fff;font:600 16px 'Nunito';color:var(--ink);outline:0}
+.f input:focus{border-color:var(--sage)}
+.btn2{width:100%;border:0;border-radius:999px;padding:15px;font:600 16px 'Poppins';cursor:pointer;background:var(--sage);color:#fff;box-shadow:0 6px 16px #5B8C7A55;margin-top:4px}
+.btn2.red{background:var(--err);box-shadow:0 6px 16px #C4553F44}
+.btn2.ghost{background:none;color:var(--forest);box-shadow:none;margin-top:6px}
+#sout{text-align:center}#sout p{opacity:.75;margin:-2px 0 16px}
+.toast{position:absolute;left:20px;right:20px;bottom:96px;background:var(--forest);color:#fff;border-radius:16px;padding:12px;font-weight:700;text-align:center;transform:translateY(200%);opacity:0;transition:.35s;z-index:8}
+.toast.on{transform:none;opacity:1}
+.demo{font:700 12.5px 'Nunito';color:var(--forest);background:none;border:0;cursor:pointer;opacity:.75;text-decoration:underline}
+</style><script src="praana-store.js"></script></head><body>
+<main class="screen" id="screen">
+ <div class="scroll">
+  <div class="hd">
+   <button class="edit" onclick="openEdit()">Edit</button>
+   <div class="av" id="av">P</div>
+   <h1 id="nm">Priya Sharma</h1><p id="em">priya@example.com</p>
+   <span class="badge free" id="pbadge">FREE PLAN</span>
+   <div class="curve"></div>
+  </div>
+
+  <div class="wrap">
+   <div class="card">
+    <div class="stats"><div><b>142</b><span>Minutes</span></div><div><b>3</b><span>Day streak</span></div><div><b>5</b><span>Classes</span></div></div>
+    <div class="week">
+     <div class="on"><i style="height:34px"></i>M</div><div class="on"><i style="height:58px"></i>T</div><div class="on"><i style="height:42px"></i>W</div>
+     <div class="today"><i style="height:22px"></i>T</div><div><i style="height:6px"></i>F</div><div><i style="height:6px"></i>S</div><div><i style="height:6px"></i>S</div>
+    </div>
+    <div class="wk"><span>This week</span><span>97 min</span></div>
+   </div>
+
+   <!-- plan card (Free) -->
+   <div class="plan up" id="pup">
+    <div style="flex:1"><h3>Unlock Praana Pro</h3><p>All asanas, live classes, videos and downloads.</p><button class="btn" onclick="toast('Opens Plans screen')">Upgrade now</button></div>
+    <svg width="60" height="60" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffffff55"/><path d="M14 44l4-22 10 12 4-16 4 16 10-12 4 22z" fill="#2F5D55"/></svg>
+   </div>
+   <!-- plan card (Pro) -->
+   <div class="plan pr hide" id="ppr">
+    <div style="flex:1"><h3>Praana Pro · Yearly</h3><p>Free trial ends 30 Nov 2026, then ₹1,999 per year.</p><button class="btn" onclick="toast('Opens Manage plan')">Manage plan</button></div>
+    <svg width="60" height="60" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffffff22"/><path d="M14 44l4-22 10 12 4-16 4 16 10-12 4 22z" fill="#F3C677"/></svg>
+   </div>
+
+   <div class="sec"><h2>Achievements</h2><span>3 of 6</span></div>
+   <div class="bd">
+    <div class="b"><i>🌱</i>First breath</div><div class="b"><i>🔥</i>3-day streak</div><div class="b"><i>🌅</i>Early bird</div>
+    <div class="b lk"><i>⭐</i>7-day streak</div><div class="b lk"><i>🎯</i>10 classes</div><div class="b lk"><i>🧘</i>Zen master</div>
+   </div>
+
+   <div class="sec"><h2>Account</h2></div>
+   <div class="card menu">
+    <button class="mi" onclick="toast('Favourites list (later)')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><span class="t">My favourites<small>Saved videos and poses</small></span><span class="ch">›</span></button>
+    <button class="mi" onclick="dl()"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span><span class="t">Downloads<small>Watch offline</small></span><span class="badge pro tag" id="dtag">🔒 PRO</span><span class="ch">›</span></button>
+    <button class="mi" onclick="tgl('sw1','Class reminders')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="t">Class reminders<small>Notify me before live classes</small></span><span class="sw on" id="sw1"></span></button>
+    <button class="mi" onclick="tgl('sw2','Daily reminder')"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="t">Daily practice reminder<small>Every day at 7:00 AM</small></span><span class="sw" id="sw2"></span></button>
+   </div>
+
+   <div class="sec"><h2>Support</h2></div>
+   <div class="card menu">
+    <button class="mi" onclick="toast('Help and support (later)')"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><span class="t">Help &amp; support</span><span class="ch">›</span></button>
+    <button class="mi" onclick="toast('About Praana (later)')"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="t">About Praana</span><span class="ch">›</span></button>
+    <button class="mi" onclick="toast('Terms and Privacy (later)')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="t">Terms &amp; Privacy</span><span class="ch">›</span></button>
+    <button class="mi out" onclick="openOut()"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="t">Log out</span></button>
+   </div>
+   <p class="ver">Praana · Demo version 1.0</p>
+  </div>
+ </div>
+
+ <nav class="nav">
+  <a onclick="toast('Home screen')"><span class="pill"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+  <a onclick="toast('Asanas screen')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 10l-5 3M12 10l5 3M12 14l-3 6M12 14l3 6"/></svg></span>Asanas</a>
+  <a onclick="toast('Live Classes screen')"><span class="pill"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg></span>Live</a>
+  <a onclick="toast('Videos screen')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>Videos</a>
+  <a class="on"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Profile</a>
+ </nav>
+
+ <div class="toast" id="toast"></div>
+ <div class="shade" onclick="closeS()"></div>
+ <div class="sheet" id="sedit">
+  <div class="grab"></div><h3>Edit profile</h3>
+  <div class="f"><label>Full name</label><input id="in" value="Priya Sharma"></div>
+  <div class="f"><label>Email</label><input id="ie" type="email" value="priya@example.com"></div>
+  <button class="btn2" onclick="save()">Save changes</button>
+  <button class="btn2 ghost" onclick="closeS()">Cancel</button>
+ </div>
+ <div class="sheet" id="sout">
+  <div class="grab"></div><h3>Log out?</h3><p>You can log back in anytime with your email and password.</p>
+  <button class="btn2 red" onclick="closeS();toast('Logged out. Back to Welcome screen')">Log out</button>
+  <button class="btn2 ghost" onclick="closeS()">Stay logged in</button>
+ </div>
+</main>
+<button class="demo" id="demo" onclick="Store.setPlan(isPro?'free':'pro');setPlan(!isPro)">Demo: switch to Pro view</button>
+
+<script>
+var $=function(i){return document.getElementById(i)},scr=$('screen'),tt,isPro=false;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+function closeS(){scr.classList.remove('s-edit','s-out')}
+function openEdit(){scr.classList.add('s-edit')}function openOut(){scr.classList.add('s-out')}
+function tgl(id,n){var on=$(id).classList.toggle('on');toast(n+(on?' on':' off'))}
+function save(){var n=$('in').value.trim()||'Praana Member';$('nm').textContent=n;$('em').textContent=$('ie').value.trim();$('av').textContent=n.charAt(0).toUpperCase();closeS();toast('Profile updated')}
+function setPlan(p){isPro=p;
+  $('pup').classList.toggle('hide',p);$('ppr').classList.toggle('hide',!p);
+  var b=$('pbadge');b.textContent=p?'PRO MEMBER':'FREE PLAN';b.className='badge '+(p?'pro':'free');
+  $('dtag').classList.toggle('hide',p);
+  $('demo').textContent=p?'Demo: switch to Free view':'Demo: switch to Pro view'}
+function dl(){if(isPro)toast('Opens Downloads');else toast('Downloads are a Pro feature. Upgrade to unlock.')}
+if(location.hash==='#pro'||Store.isPro())setPlan(true);
+if(location.hash==='#edit')openEdit();
+if(location.hash==='#out')openOut();
+</script>
+</body></html>

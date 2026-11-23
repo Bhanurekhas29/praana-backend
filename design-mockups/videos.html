@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Praana Videos</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--saffron:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--lock:#9AA5A1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9e2d6;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center}
+.screen{position:relative;width:100%;max-width:420px;height:calc(100vh - 30px);max-height:860px;background:var(--cream);overflow:hidden}
+@media(min-width:500px){.screen{border-radius:36px;box-shadow:0 20px 60px #0003}}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:600}
+.scroll{height:100%;overflow-y:auto;padding:24px 20px 100px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.03em}
+.free{background:var(--mist);color:var(--forest)}.pro{background:var(--saffron);color:var(--ink)}
+.lh h1{font-size:28px}.lh p{opacity:.65;margin-top:2px}
+.search{margin-top:16px;position:relative}
+.search input{width:100%;padding:14px 16px 14px 46px;border-radius:999px;border:2px solid var(--mist);background:#fff;font:600 16px 'Nunito';color:var(--ink);outline:0}
+.search input:focus{border-color:var(--sage)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--sage);fill:none;stroke-width:2.2;stroke-linecap:round}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 4px;padding:2px 20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;border-radius:999px;padding:9px 16px;background:#fff;font:700 14px 'Nunito';color:var(--forest);cursor:pointer;box-shadow:0 1px 4px #1f3a3d14}
+.chip.on{background:var(--sage);color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 10px}
+.sec h2{font-size:18px}.sec span{font-size:13px;font-weight:700;opacity:.6}
+
+/* thumbnails */
+.th{position:relative;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.th .art{position:absolute;right:8px;bottom:0;width:62%;height:100%;opacity:.35}
+.th .art svg{width:100%;height:100%}
+.play{width:42px;height:42px;border-radius:50%;background:#ffffffdd;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 4px 10px #0002}
+.dur{position:absolute;right:8px;bottom:8px;background:#0008;color:#fff;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700}
+.lockb{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--saffron);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0003}
+.th.lk{filter:saturate(.55)}
+.prog{position:absolute;left:0;right:0;bottom:0;height:5px;background:#ffffff55}
+.prog i{display:block;height:100%;background:var(--saffron)}
+
+/* featured */
+.feat{margin-top:16px;cursor:pointer}
+.feat .th{height:176px;border-radius:26px}
+.feat .tx{position:absolute;left:16px;bottom:14px;right:16px;color:#fff;z-index:1}
+.feat .tx small{font-size:11px;font-weight:800;letter-spacing:.06em;background:#ffffff30;padding:3px 10px;border-radius:999px}
+.feat .tx h3{font-size:20px;margin:8px 0 2px}.feat .tx span{font-size:13px;opacity:.9}
+.feat .play{position:absolute;right:16px;top:16px;width:46px;height:46px}
+.feat .th:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0006,#0000 60%)}
+.feat .th .art{opacity:.3;right:0;width:70%}
+
+/* continue row */
+.hrow{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
+.hrow::-webkit-scrollbar{display:none}
+.cw{flex:none;width:176px;cursor:pointer}
+.cw .th{height:100px}
+.cw b{display:block;font:600 13.5px 'Poppins';margin-top:8px;line-height:1.3}
+.cw span{font-size:12px;opacity:.65}
+
+/* grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.v{cursor:pointer}
+.v .th{height:104px}
+.v b{display:block;font:600 14px 'Poppins';margin:8px 0 2px;line-height:1.3}
+.v .m{font-size:12px;opacity:.65;margin-bottom:5px}
+.empty{text-align:center;opacity:.6;padding:40px 0;display:none}
+
+/* nav */
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:10px 6px 14px;border-radius:24px 24px 0 0;box-shadow:0 -4px 16px #1f3a3d14;z-index:2}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:var(--lock);cursor:pointer;min-width:60px}
+.nav a.on{color:var(--forest)}.nav a.on svg{stroke:var(--forest)}
+.nav svg{width:25px;height:25px;stroke:var(--lock);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on .pill{background:var(--mist)}.pill{padding:4px 16px;border-radius:999px}
+
+/* player */
+.pl{position:absolute;inset:0;background:var(--cream);transform:translateY(100%);transition:transform .45s cubic-bezier(.22,.8,.25,1);z-index:3;display:flex;flex-direction:column}
+.popen .pl{transform:none}
+.stage{position:relative;height:236px;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:0 0 28px 28px}
+.stage .art{position:absolute;right:6%;bottom:0;width:60%;height:92%;opacity:.3}
+.stage .art svg{width:100%;height:100%}
+.back{position:absolute;left:16px;top:18px;width:40px;height:40px;border-radius:50%;border:0;background:#0000003a;color:#fff;font-size:24px;cursor:pointer;line-height:1;z-index:2}
+.heart{position:absolute;right:16px;top:18px;width:40px;height:40px;border-radius:50%;border:0;background:#0000003a;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+.heart svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.heart.on svg{fill:#F3C677;stroke:#F3C677}
+.bigplay{width:68px;height:68px;border-radius:50%;background:#ffffffe6;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px #0003;z-index:2;transition:.3s}
+.playing .bigplay{opacity:0;transform:scale(.8)}
+.playing .stage:hover .bigplay{opacity:1;transform:none}
+.ctrl{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;z-index:2}
+.bar{height:5px;background:#ffffff55;border-radius:3px;overflow:hidden;cursor:pointer}
+.bar i{display:block;height:100%;width:0;background:var(--saffron)}
+.tm{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-top:6px}
+.pbody{flex:1;overflow-y:auto;padding:18px 20px 90px;scrollbar-width:none}
+.pbody::-webkit-scrollbar{display:none}
+.pbody h2{font-size:21px;line-height:1.25}
+.by{display:flex;align-items:center;gap:10px;margin:10px 0}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#F3D9C4,#E8C9B8);color:var(--forest);display:flex;align-items:center;justify-content:center;font:700 15px 'Poppins';flex:none}
+.by b{font:600 14px 'Poppins';display:block;line-height:1.2}.by span{font-size:12.5px;opacity:.65}
+.info{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.info span{background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;color:var(--forest)}
+.desc{line-height:1.55;opacity:.85}
+.acts{display:flex;gap:10px;margin:16px 0 4px}
+.act{flex:1;border:0;border-radius:16px;background:#fff;padding:12px;font:700 14px 'Nunito';color:var(--forest);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 1px 4px #1f3a3d14}
+.act svg{width:18px;height:18px;stroke:var(--forest);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pbody h3{font-size:17px;margin:22px 0 10px}
+.up{display:flex;gap:12px;align-items:center;margin-bottom:10px;cursor:pointer}
+.up .th{width:112px;height:68px;flex:none;border-radius:14px}
+.up .play{width:30px;height:30px}
+.up .dur{display:none}.up .lockb{width:22px;height:22px;top:6px;right:6px}
+.up b{font:600 13.5px 'Poppins';display:block;line-height:1.3}.up span{font-size:12px;opacity:.65}
+
+/* sheet + toast */
+.shade{position:absolute;inset:0;background:#1f3a3d77;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:28px 28px 0 0;padding:26px 24px 30px;transform:translateY(105%);transition:transform .4s cubic-bezier(.22,.8,.25,1);text-align:center;z-index:6}
+.open .shade{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+.sheet .crown{width:64px;height:64px;border-radius:50%;background:var(--saffron);margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.sheet h3{font-size:22px}.sheet p{opacity:.75;margin:6px 0 18px}
+.btn.m{width:100%;border:0;border-radius:999px;padding:15px;font:600 16px 'Poppins';cursor:pointer;background:var(--sage);color:#fff;box-shadow:0 6px 16px #5B8C7A55}
+.sheet .later{margin-top:12px;background:none;border:0;font:700 15px 'Nunito';color:var(--forest);cursor:pointer}
+.toast{position:absolute;left:20px;right:20px;bottom:96px;background:var(--forest);color:#fff;border-radius:16px;padding:12px;font-weight:700;text-align:center;transform:translateY(200%);opacity:0;transition:.35s;z-index:7}
+.toast.on{transform:none;opacity:1}
+</style><script src="praana-store.js"></script></head><body>
+<main class="screen" id="screen">
+
+ <div class="scroll">
+  <div class="lh"><h1>Videos</h1><p id="sub"></p></div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search videos" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+  <div id="feat"></div>
+  <div id="cwsec"></div>
+  <div class="sec"><h2 id="gt">All videos</h2><span id="count"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No videos found. Try another word.</div>
+ </div>
+
+ <nav class="nav">
+  <a onclick="toast('Home screen')"><span class="pill"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+  <a onclick="toast('Asanas screen')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 10l-5 3M12 10l5 3M12 14l-3 6M12 14l3 6"/></svg></span>Asanas</a>
+  <a onclick="toast('Live Classes screen')"><span class="pill"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg></span>Live</a>
+  <a class="on"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>Videos</a>
+  <a onclick="toast('Profile (later)')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Profile</a>
+ </nav>
+
+ <!-- PLAYER -->
+ <section class="pl" id="pl">
+  <div class="stage" id="stage">
+   <button class="back" onclick="closePlayer()" aria-label="Back">‹</button>
+   <button class="heart" id="heart" onclick="fav()" aria-label="Favourite"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button>
+   <div class="art" id="part"></div>
+   <button class="bigplay" id="bp" onclick="toggle()" aria-label="Play"><svg id="bpi" width="30" height="30" viewBox="0 0 24 24" fill="#2F5D55"><path d="M8 5v14l11-7z"/></svg></button>
+   <div class="ctrl"><div class="bar" onclick="seek(event)"><i id="fill"></i></div><div class="tm"><span id="cur">0:00</span><span id="tot">0:00</span></div></div>
+  </div>
+  <div class="pbody">
+   <h2 id="pt"></h2>
+   <div class="by"><div class="av" id="pav"></div><div><b id="pn"></b><span id="pr"></span></div></div>
+   <div class="info" id="pi"></div>
+   <p class="desc" id="pd"></p>
+   <div class="acts">
+    <button class="act" onclick="toast('Marked as done. Great job!')"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mark done</button>
+    <button class="act" onclick="openSheet('Downloads are a Pro feature','Upgrade to watch videos offline, anywhere.')"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download 🔒</button>
+   </div>
+   <h3>Up next</h3><div id="upn"></div>
+  </div>
+ </section>
+
+ <div class="toast" id="toast"></div>
+ <div class="shade" onclick="closeSheet()"></div>
+ <div class="sheet">
+  <div class="crown"><svg width="32" height="32" viewBox="0 0 64 64"><path d="M10 48l5-26 12 14 5-18 5 18 12-14 5 26z" fill="#2F5D55"/></svg></div>
+  <h3 id="sh">This is a Pro video</h3><p id="sp">Upgrade to unlock the full video library, live classes and downloads.</p>
+  <button class="btn m" onclick="toast('Opens Plans screen');closeSheet()">See Pro plans</button><br>
+  <button class="later" onclick="closeSheet()">Maybe later</button>
+ </div>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)},scr=$('screen'),tt;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+function openSheet(h,p){$('sh').textContent=h||'This is a Pro video';$('sp').textContent=p||'Upgrade to unlock the full video library, live classes and downloads.';scr.classList.add('open')}
+function closeSheet(){scr.classList.remove('open')}
+
+/* ---------- sample data (admin panel supplies the real list + video links) ---------- */
+var ART={
+ pose:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="16" r="8"/><path d="M50 26V62M50 34L38 58M50 34L62 58M50 62L44 92M50 62L56 92"/></svg>',
+ seat:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="29" r="8"/><path d="M50 38V66M50 46L34 64M50 46L66 64M50 66L24 78L44 86M50 66L76 78L56 86"/></svg>',
+ moon:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M62 18a32 32 0 1 0 22 52A28 28 0 0 1 62 18z"/><path d="M30 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>',
+ wave:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M8 40c10 0 12-12 21-12s12 12 21 12 12-12 21-12 12 12 21 12M8 62c10 0 12-12 21-12s12 12 21 12 12-12 21-12 12 12 21 12M8 84c10 0 12-12 21-12s12 12 21 12 12-12 21-12 12 12 21 12"/></svg>',
+ lotus:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 82C34 64 34 34 50 12c16 22 16 52 0 70zM50 80C30 74 20 52 28 30c16 12 24 30 22 50zM50 80c20-6 30-28 22-50-16 12-24 30-22 50z"/></svg>'
+};
+var G={g:['#6FA38F','#3F7265'],o:['#F3C677','#D98E3E'],b:['#E8B9A3','#C98A72'],d:['#5C7F9A','#2F4E66'],p:['#8E8CB8','#5A5990'],s:['#9BC2B2','#5B8C7A']};
+var V=[
+ {t:'Gentle Morning Stretch',w:'Anjali Rao',i:'A',d:'12:30',c:'Yoga',l:'Beginner',f:1,g:'g',a:'pose',x:'A soft wake-up flow to loosen your neck, shoulders and spine. No experience needed.',p:40},
+ {t:'Box Breathing Basics',w:'Ravi Kumar',i:'R',d:'8:45',c:'Pranayama',l:'All levels',f:1,g:'b',a:'wave',x:'Learn the 4-4-4-4 breathing pattern used to calm the nervous system in minutes.',p:0},
+ {t:'10-Minute Calm Meditation',w:'Meera Nair',i:'M',d:'10:00',c:'Meditation',l:'Beginner',f:1,g:'s',a:'seat',x:'A simple guided sitting practice to settle a busy mind. Sit comfortably and follow along.',p:0},
+ {t:'Power Yoga Flow',w:'Anjali Rao',i:'A',d:'30:00',c:'Yoga',l:'Intermediate',f:0,g:'o',a:'pose',x:'A strong, flowing practice that builds heat, strength and stamina.',p:0},
+ {t:'Deep Sleep Yoga Nidra',w:'Meera Nair',i:'M',d:'25:00',c:'Sleep',l:'All levels',f:0,g:'d',a:'moon',x:'A guided body-scan to melt tension and help you drift into deep rest.',p:0},
+ {t:'Evening Wind Down',w:'Meera Nair',i:'M',d:'15:20',c:'Sleep',l:'Beginner',f:1,g:'p',a:'moon',x:'Slow stretches and breathing to switch off after a long day.',p:65},
+ {t:'Alternate Nostril Breathing',w:'Ravi Kumar',i:'R',d:'9:10',c:'Pranayama',l:'Beginner',f:0,g:'b',a:'wave',x:'Nadi Shodhana to balance energy and sharpen focus.',p:0},
+ {t:'Yoga for Back Relief',w:'Anjali Rao',i:'A',d:'18:00',c:'Yoga',l:'Beginner',f:1,g:'g',a:'seat',x:'Gentle poses to ease stiffness and strengthen your lower back.',p:0},
+ {t:'Mindful Body Scan',w:'Meera Nair',i:'M',d:'12:00',c:'Meditation',l:'All levels',f:0,g:'s',a:'lotus',x:'Move your attention slowly through the body and release what you find.',p:0},
+ {t:'Yoga for Seniors',w:'Ravi Kumar',i:'R',d:'20:00',c:'Yoga',l:'Beginner',f:0,g:'d',a:'seat',x:'Chair-friendly movements for balance, joints and gentle strength.',p:0}
+];
+/* Admin link: use the videos the admin saved, if any */
+function can(v){return v.f||Store.isPro()}
+(function(){var raw=Store.get('videos',null);if(!raw)return;
+ var keys=['g','o','b','d','p','s'],artBy={Yoga:'pose',Meditation:'lotus',Pranayama:'wave',Sleep:'moon'},old={};
+ V.forEach(function(v){old[v.t]=v});
+ V=raw.map(function(r,i){var o=old[r.t]||{};
+  return {t:r.t,w:r.w,i:(r.w||'?').charAt(0),d:r.d||'10:00',c:r.cat,l:r.lvl,f:r.pro?0:1,g:o.g||keys[i%keys.length],a:o.a||artBy[r.cat]||'lotus',x:r.x||o.x||'A guided session with '+r.w+'.',p:o.p||0}})})();
+var CH=['All','Free','Yoga','Meditation','Pranayama','Sleep'],cur='All';
+var lockI='<div class="lockb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F3A3D" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>';
+var playI='<div class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#2F5D55"><path d="M8 5v14l11-7z"/></svg></div>';
+function bg(v){return 'background:linear-gradient(135deg,'+G[v.g][0]+','+G[v.g][1]+')'}
+function thumb(v,extra){return '<div class="th'+(can(v)?'':' lk')+'" style="'+bg(v)+'"><div class="art">'+ART[v.a]+'</div>'+playI+(can(v)?'':lockI)+'<span class="dur">'+v.d+'</span>'+(extra||'')+'</div>'}
+function open_(k){var v=V[k];if(!can(v)){openSheet();return}openPlayer(k)}
+
+function renderChips(){$('chips').innerHTML=CH.map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>'}).join('')}
+function setCat(c){cur=c;renderChips();render()}
+function render(){
+  var q=$('q').value.trim().toLowerCase(),idx=[];
+  V.forEach(function(v,k){var okc=cur==='All'||(cur==='Free'?v.f:v.c===cur),okq=!q||(v.t+' '+v.w+' '+v.c).toLowerCase().indexOf(q)>-1;if(okc&&okq)idx.push(k)});
+  var home=(cur==='All'&&!q);
+  // featured + continue only on the default view
+  if(home){var f=V[0];
+    $('feat').innerHTML='<div class="feat" onclick="open_(0)"><div class="th" style="'+bg(f)+'"><div class="art">'+ART[f.a]+'</div><div class="play">'+playI.replace('class="play"','')+'</div><div class="tx"><small>FEATURED · FREE</small><h3>'+f.t+'</h3><span>'+f.w+' · '+f.d+' · '+f.l+'</span></div></div></div>';
+    var cw=V.map(function(v,k){return {v:v,k:k}}).filter(function(o){return o.v.p>0});
+    $('cwsec').innerHTML='<div class="sec"><h2>Continue watching</h2></div><div class="hrow">'+cw.map(function(o){return '<div class="cw" onclick="open_('+o.k+')">'+thumb(o.v,'<div class="prog"><i style="width:'+o.v.p+'%"></i></div>')+'<b>'+o.v.t+'</b><span>'+o.v.w+'</span></div>'}).join('')+'</div>';
+  }else{$('feat').innerHTML='';$('cwsec').innerHTML=''}
+  $('gt').textContent=home?'All videos':(cur==='All'?'Results':cur);
+  $('count').textContent=idx.length+(idx.length===1?' video':' videos');
+  $('grid').innerHTML=idx.map(function(k){var v=V[k];return '<div class="v" onclick="open_('+k+')">'+thumb(v)+'<b>'+v.t+'</b><div class="m">'+v.w+' · '+v.l+'</div><span class="badge '+(v.f?'free':'pro')+'">'+(v.f?'FREE':'PRO')+'</span></div>'}).join('');
+  $('empty').style.display=idx.length?'none':'block';
+}
+$('q').addEventListener('input',render);
+$('sub').textContent=V.length+' videos · '+V.filter(function(v){return v.f}).length+' free';
+
+/* ---------- player (simulated; the real app embeds the admin's YouTube / Vimeo / Bunny link) ---------- */
+var pk=0,playing=false,secs=0,total=0,timer=null;
+function mmss(s){var m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+(r<10?'0':'')+r}
+function toSecs(d){var p=d.split(':');return (+p[0])*60+(+p[1])}
+function openPlayer(k){
+  pk=k;var v=V[k];total=toSecs(v.d);secs=Math.floor(total*v.p/100);stop();
+  $('stage').style.background='linear-gradient(135deg,'+G[v.g][0]+','+G[v.g][1]+')';
+  $('part').innerHTML=ART[v.a];$('pt').textContent=v.t;$('pav').textContent=v.i;$('pn').textContent=v.w;$('pr').textContent='Instructor';
+  $('pi').innerHTML='<span>'+v.c+'</span><span>'+v.l+'</span><span>'+v.d+'</span><span>FREE</span>';$('pd').textContent=v.x;
+  $('upn').innerHTML=V.map(function(o,i){return {o:o,i:i}}).filter(function(e){return e.i!==k}).slice(0,3).map(function(e){return '<div class="up" onclick="'+(can(e.o)?'openPlayer('+e.i+')':'openSheet()')+'">'+thumb(e.o)+'<div><b>'+e.o.t+'</b><span>'+e.o.w+' · '+(e.o.f?'Free':'Pro')+'</span></div></div>'}).join('');
+  $('heart').classList.remove('on');upd();scr.classList.add('popen');$('pl').querySelector('.pbody').scrollTop=0;
+}
+function upd(){$('fill').style.width=(total?secs/total*100:0)+'%';$('cur').textContent=mmss(secs);$('tot').textContent=mmss(total)}
+function setIcon(){$('bpi').innerHTML=playing?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>'}
+function stop(){playing=false;clearInterval(timer);scr.classList.remove('playing');setIcon()}
+function toggle(){
+  if(playing){stop();return}
+  if(secs>=total)secs=0;playing=true;scr.classList.add('playing');setIcon();
+  timer=setInterval(function(){secs+=1;if(secs>=total){secs=total;stop();toast('Nice work! Video complete')}upd()},1000);
+}
+$('stage').addEventListener('click',function(e){if(e.target.closest('button')||e.target.closest('.bar'))return;if(playing)toggle()});
+function seek(e){var r=e.currentTarget.getBoundingClientRect();secs=Math.round((e.clientX-r.left)/r.width*total);upd()}
+function fav(){var on=$('heart').classList.toggle('on');toast(on?'Added to favourites':'Removed from favourites')}
+function closePlayer(){stop();scr.classList.remove('popen')}
+
+renderChips();render();
+var h=location.hash.replace('#','');
+if(h==='sheet')openSheet();
+else if(/^v\d+$/.test(h))openPlayer(+h.slice(1));
+else if(h.indexOf('cat-')===0)setCat(h.slice(4));
+</script>
+</body></html>

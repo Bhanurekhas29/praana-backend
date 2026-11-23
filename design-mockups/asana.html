@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Praana Asanas</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--saffron:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--lock:#9AA5A1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9e2d6;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center}
+.screen{position:relative;width:100%;max-width:420px;height:calc(100vh - 30px);max-height:860px;background:var(--cream);overflow:hidden}
+@media(min-width:500px){.screen{border-radius:36px;box-shadow:0 20px 60px #0003}}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:600}
+.scroll{height:100%;overflow-y:auto;padding:24px 20px 100px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.03em}
+.free{background:var(--mist);color:var(--forest)}.pro{background:var(--saffron);color:var(--ink)}
+
+/* library */
+.lh h1{font-size:28px}.lh p{opacity:.65;margin-top:2px}
+.search{margin-top:16px;position:relative}
+.search input{width:100%;padding:14px 16px 14px 46px;border-radius:999px;border:2px solid var(--mist);background:#fff;font:600 16px 'Nunito';color:var(--ink);outline:0}
+.search input:focus{border-color:var(--sage)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--sage);fill:none;stroke-width:2.2;stroke-linecap:round}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 4px;padding:2px 20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;border-radius:999px;padding:9px 16px;background:#fff;font:700 14px 'Nunito';color:var(--forest);cursor:pointer;box-shadow:0 1px 4px #1f3a3d14}
+.chip.on{background:var(--sage);color:#fff}
+.count{font-size:13px;opacity:.65;margin:12px 2px 10px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pose{background:#fff;border-radius:22px;padding:10px;box-shadow:0 2px 8px #1f3a3d12;cursor:pointer;position:relative;transition:transform .15s}
+.pose:active{transform:scale(.97)}
+.pic{height:128px;border-radius:15px;background:var(--mist);display:flex;align-items:center;justify-content:center}
+.pic svg{width:100px;height:100px}
+.pose.lk .pic{background:#E4E7E5}.pose.lk .pic svg{opacity:.4}
+.lockb{position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:50%;background:var(--saffron);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0002}
+.pose b{display:block;font:600 15px 'Poppins';margin:10px 2px 0}
+.pose small{display:block;font-size:12px;opacity:.6;margin:0 2px 8px;font-style:italic}
+.pose .m{display:flex;justify-content:space-between;align-items:center;margin:0 2px;font-size:12px;font-weight:700;opacity:.9}
+.empty{text-align:center;opacity:.6;padding:40px 0;display:none}
+
+/* nav */
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:10px 6px 14px;border-radius:24px 24px 0 0;box-shadow:0 -4px 16px #1f3a3d14;z-index:2}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:var(--lock);cursor:pointer;min-width:60px}
+.nav a.on{color:var(--forest)}.nav a.on svg{stroke:var(--forest)}
+.nav svg{width:25px;height:25px;stroke:var(--lock);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on .pill{background:var(--mist)}.pill{padding:4px 16px;border-radius:999px}
+
+/* detail */
+.det{position:absolute;inset:0;background:var(--cream);transform:translateX(100%);transition:transform .45s cubic-bezier(.22,.8,.25,1);z-index:3;display:flex;flex-direction:column}
+.dopen .det{transform:none}
+.dtop{display:flex;align-items:center;gap:10px;padding:20px 20px 6px}
+.back{width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 4px #0001;font-size:24px;color:var(--forest);cursor:pointer;line-height:1}
+.dtop .t{flex:1}
+.dtop h2{font-size:21px;line-height:1.2}.dtop small{opacity:.65;font-style:italic;font-size:13px}
+.dscroll{flex:1;overflow-y:auto;padding:8px 20px 20px;scrollbar-width:none}
+.dscroll::-webkit-scrollbar{display:none}
+.stage{background:var(--mist);border-radius:28px;height:250px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.stage:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#ffffff80}
+.stage svg{width:210px;height:210px;position:relative;transition:opacity .25s}
+.stage .sn{position:absolute;left:14px;top:14px;background:var(--forest);color:#fff;border-radius:999px;padding:5px 12px;font:700 12px 'Nunito'}
+.info{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.info span{background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;color:var(--forest)}
+.steps{display:flex;gap:6px;margin:16px 0 4px}
+.steps i{flex:1;height:6px;border-radius:4px;background:var(--blush);transition:.3s;cursor:pointer}
+.steps i.on{background:var(--sage)}.steps i.cur{background:var(--saffron)}
+.stitle{font:600 19px 'Poppins';margin:12px 0 4px}
+.stext{font-size:16px;line-height:1.5;opacity:.88}
+.cue{display:flex;align-items:center;gap:10px;margin-top:12px;background:#fff;border-radius:16px;padding:10px 14px;font-weight:800;font-size:14px;color:var(--forest)}
+.cue svg{width:22px;height:22px;stroke:var(--sage);fill:none;stroke-width:2;stroke-linecap:round}
+.dscroll h3{font-size:16px;margin:22px 0 10px}
+.ben{display:flex;gap:8px;flex-wrap:wrap}
+.ben span{background:var(--sage);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800}
+.caut{display:flex;gap:12px;background:#F5E3D8;border-radius:18px;padding:14px;font-size:14px;line-height:1.45}
+.caut svg{flex:none;width:22px;height:22px;stroke:#B0623F;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.dbar{display:flex;gap:10px;padding:12px 20px 22px;background:linear-gradient(0deg,var(--cream) 70%,#F7F1E700)}
+.btn{border:0;border-radius:999px;padding:15px;font:600 16px 'Poppins';cursor:pointer}
+.btn.p{flex:1;background:var(--sage);color:#fff;box-shadow:0 6px 16px #5B8C7A55}
+.btn.s{background:var(--mist);color:var(--forest);padding:15px 22px}
+.btn:disabled{opacity:.4;box-shadow:none;cursor:default}
+.btn:active:not(:disabled){transform:scale(.97)}
+
+/* sheet + toast */
+.shade{position:absolute;inset:0;background:#1f3a3d77;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:28px 28px 0 0;padding:26px 24px 30px;transform:translateY(105%);transition:transform .4s cubic-bezier(.22,.8,.25,1);text-align:center;z-index:6}
+.open .shade{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+.sheet .crown{width:64px;height:64px;border-radius:50%;background:var(--saffron);margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.sheet h3{font-size:22px}.sheet p{opacity:.75;margin:6px 0 18px}
+.sheet .btn.m{width:100%;background:var(--sage);color:#fff;box-shadow:0 6px 16px #5B8C7A55}
+.sheet .later{margin-top:12px;background:none;border:0;font:700 15px 'Nunito';color:var(--forest);cursor:pointer}
+.toast{position:absolute;left:20px;right:20px;bottom:96px;background:var(--forest);color:#fff;border-radius:16px;padding:12px;font-weight:700;text-align:center;transform:translateY(200%);opacity:0;transition:.35s;z-index:7}
+.toast.on{transform:none;opacity:1}
+</style><script src="praana-store.js"></script></head><body>
+<main class="screen" id="screen">
+
+  <!-- LIBRARY -->
+  <div class="scroll">
+    <div class="lh"><h1>Asanas</h1><p id="sub">10 poses · 4 free</p></div>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search poses" autocomplete="off"></div>
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">No poses found. Try another word.</div>
+  </div>
+
+  <nav class="nav">
+    <a onclick="toast('Home screen')"><span class="pill"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+    <a class="on"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 10l-5 3M12 10l5 3M12 14l-3 6M12 14l3 6"/></svg></span>Asanas</a>
+    <a onclick="toast('Live Classes (later)')"><span class="pill"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg></span>Live</a>
+    <a onclick="toast('Videos (later)')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>Videos</a>
+    <a onclick="toast('Profile (later)')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Profile</a>
+  </nav>
+
+  <!-- DETAIL -->
+  <section class="det" id="det">
+    <div class="dtop"><button class="back" onclick="closeDetail()" aria-label="Back">‹</button><div class="t"><h2 id="dn"></h2><small id="ds"></small></div><span class="badge free">FREE</span></div>
+    <div class="dscroll">
+      <div class="stage"><span class="sn" id="sn"></span><div id="art"></div></div>
+      <div class="info" id="info"></div>
+      <div class="steps" id="steps"></div>
+      <h2 class="stitle" id="st"></h2>
+      <p class="stext" id="stx"></p>
+      <div class="cue"><svg viewBox="0 0 24 24"><path d="M3 9c3 0 4-3 7-3s4 3 7 3 3-2 4-2M3 16c3 0 4-3 7-3s4 3 7 3 3-2 4-2"/></svg><span id="cue"></span></div>
+      <h3>Benefits</h3><div class="ben" id="ben"></div>
+      <h3>Safety tip</h3>
+      <div class="caut"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span id="caut"></span></div>
+    </div>
+    <div class="dbar"><button class="btn s" id="prev" onclick="go(-1)">Back</button><button class="btn p" id="next" onclick="go(1)">Next step</button></div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <div class="shade" onclick="closeSheet()"></div>
+  <div class="sheet">
+    <div class="crown"><svg width="32" height="32" viewBox="0 0 64 64"><path d="M10 48l5-26 12 14 5-18 5 18 12-14 5 26z" fill="#2F5D55"/></svg></div>
+    <h3>This is a Pro asana</h3>
+    <p>Upgrade to unlock all 10 asanas with step-by-step pictures, plus live classes and videos.</p>
+    <button class="btn m" onclick="toast('Opens Plans screen');closeSheet()">See Pro plans</button><br>
+    <button class="later" onclick="closeSheet()">Maybe later</button>
+  </div>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)},scr=$('screen'),tt;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2000)}
+function openSheet(){scr.classList.add('open')}function closeSheet(){scr.classList.remove('open')}
+
+/* ---------- outline drawing helpers ---------- */
+function C(x,y,r){return 'M'+(x-r)+' '+y+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0'}
+var GROUND='M6 94H94';
+function draw(base,hi,size){
+  var a='<svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+   '<path d="'+GROUND+'" stroke="#9FB8AE" stroke-width="2.5"/>';
+  (base||[]).forEach(function(d){a+='<path d="'+d+'" stroke="#2F5D55" stroke-width="5"/>'});
+  (hi||[]).forEach(function(d){a+='<path d="'+d+'" stroke="#E0A458" stroke-width="6"/>'});
+  return a+'</svg>';
+}
+
+/* ---------- pose data ---------- */
+var P={};
+// Mountain
+var m_L='M50 62L44 92M50 62L56 92',m_T='M50 25V62',m_H=C(50,17,8),m_A='M50 34L38 58M50 34L62 58',m_U='M50 34L40 8M50 34L60 8';
+// Tree
+var t_S='M50 62V92',t_T='M50 29V62',t_H=C(50,20,8),t_B='M50 64L68 72L52 82',t_P='M50 34L42 44L50 50M50 34L58 44L50 50',t_U='M50 34L40 20L50 8M50 34L60 20L50 8';
+// Easy
+var e_L='M50 66L24 78L44 86M50 66L76 78L56 86',e_T='M50 38V66',e_H=C(50,29,8),e_A='M50 46L34 64M50 46L66 64',e_B='M34 16Q50 6 66 16M28 24Q50 2 72 24';
+// Child
+var c_L='M68 70L64 88L86 88',c_K='M30 72Q50 56 68 70',c_H=C(22,78,8),c_A='M30 78L8 88';
+
+P.mountain={n:'Mountain',sa:'Tadasana',cat:['Standing'],lvl:'Beginner',min:'1 min',free:true,full:[m_L,m_T,m_H,m_A],
+ ben:['Better posture','Calm focus','Strong legs'],caut:'Skip the overhead reach if you have shoulder pain or feel dizzy.',
+ steps:[{t:'Stand with feet together',x:'Place your feet together or hip-width apart and spread your toes. Feel your weight even on both feet.',c:'Breathe naturally',b:[],h:[m_L]},
+  {t:'Lengthen your spine',x:'Stand tall, lift the crown of your head toward the ceiling and relax your shoulders.',c:'Inhale to grow tall',b:[m_L],h:[m_T,m_H]},
+  {t:'Arms by your sides',x:'Let your arms rest beside you with palms facing forward. Keep your chin level.',c:'Exhale and soften',b:[m_L,m_T,m_H],h:[m_A]},
+  {t:'Reach up and breathe',x:'Sweep your arms overhead with palms facing each other. Hold for 5 slow breaths.',c:'Inhale up, exhale down',b:[m_L,m_T,m_H],h:[m_U]}]};
+P.tree={n:'Tree',sa:'Vrikshasana',cat:['Balance','Standing'],lvl:'Beginner',min:'2 min',free:true,full:[t_S,t_T,t_H,t_B,t_U],
+ ben:['Balance','Focus','Hip opening'],caut:'Rest your foot on the calf or ankle, never on the knee. Stand near a wall if you wobble.',
+ steps:[{t:'Stand on one leg',x:'Shift your weight onto your left foot and press it firmly into the floor. Pick a point ahead to look at.',c:'Breathe slowly',b:[],h:[t_S,t_T,t_H]},
+  {t:'Foot to inner leg',x:'Bring your right foot to your left ankle, calf or inner thigh. Press the foot and leg gently together.',c:'Exhale as you lift',b:[t_S,t_T,t_H],h:[t_B]},
+  {t:'Hands at your chest',x:'Press your palms together at your heart. Keep your hips level and your spine tall.',c:'Inhale and lengthen',b:[t_S,t_T,t_H,t_B],h:[t_P]},
+  {t:'Raise your arms',x:'Reach your arms overhead like branches. Hold for 5 breaths, then switch sides.',c:'Steady, even breaths',b:[t_S,t_T,t_H,t_B],h:[t_U]}]};
+P.easy={n:'Easy Pose',sa:'Sukhasana',cat:['Seated'],lvl:'Beginner',min:'3 min',free:true,full:[e_L,e_T,e_H,e_A],
+ ben:['Calm mind','Hip opening','Good posture'],caut:'Sit on a folded blanket if your knees rise above your hips.',
+ steps:[{t:'Sit and cross your legs',x:'Sit on the mat and cross your shins comfortably. Let your knees relax.',c:'Breathe naturally',b:[],h:[e_L]},
+  {t:'Sit tall',x:'Lengthen your spine and stack your head over your hips. Relax your shoulders away from your ears.',c:'Inhale to lift',b:[e_L],h:[e_T,e_H]},
+  {t:'Hands on your knees',x:'Rest your hands on your knees, palms up or down. Keep your arms soft.',c:'Exhale and settle',b:[e_L,e_T,e_H],h:[e_A]},
+  {t:'Close your eyes and breathe',x:'Soften your gaze or close your eyes. Take 10 slow, deep breaths.',c:'In for 4, out for 6',b:[e_L,e_T,e_H,e_A],h:[e_B]}]};
+P.child={n:"Child's Pose",sa:'Balasana',cat:['Rest','Seated'],lvl:'Beginner',min:'2 min',free:true,full:[c_L,c_K,c_H,c_A],
+ ben:['Relaxes the back','Eases stress','Gentle stretch'],caut:'Place a pillow under your hips or knees if you feel any strain.',
+ steps:[{t:'Kneel on the mat',x:'Kneel with your big toes touching and knees apart. Sit back toward your heels.',c:'Breathe naturally',b:[],h:[c_L]},
+  {t:'Fold forward',x:'Lean your chest forward over your thighs and let your back round gently.',c:'Exhale as you fold',b:[c_L],h:[c_K]},
+  {t:'Rest your forehead',x:'Lower your forehead to the mat or a cushion. Relax your jaw and neck.',c:'Soft, slow breaths',b:[c_L,c_K],h:[c_H]},
+  {t:'Stretch your arms',x:'Reach your arms forward on the mat. Stay for 5 to 10 breaths.',c:'Breathe into your back',b:[c_L,c_K,c_H],h:[c_A]}]};
+P.warrior={n:'Warrior II',sa:'Virabhadrasana II',cat:['Standing','Strength'],lvl:'Intermediate',min:'3 min',free:false,full:[C(50,22,8),'M50 32V62','M50 42L14 42M50 42L86 42','M50 62L28 70L26 92M50 62L78 92']};
+P.dog={n:'Downward Dog',sa:'Adho Mukha Svanasana',cat:['Strength'],lvl:'Beginner',min:'2 min',free:false,full:[C(30,68,7),'M14 90L56 32L92 90']};
+P.cobra={n:'Cobra',sa:'Bhujangasana',cat:['Backbend'],lvl:'Beginner',min:'2 min',free:false,full:[C(32,32,8),'M50 84Q40 62 36 44','M92 86L50 84','M40 62L38 86']};
+P.bridge={n:'Bridge',sa:'Setu Bandhasana',cat:['Backbend'],lvl:'Beginner',min:'2 min',free:false,full:[C(12,82,7),'M26 84L56 50L76 62L72 90','M26 88L58 88']};
+P.chair={n:'Chair',sa:'Utkatasana',cat:['Standing','Strength'],lvl:'Intermediate',min:'2 min',free:false,full:[C(44,22,8),'M46 31L54 58','M48 38L36 12','M54 58L72 70L56 92']};
+P.plank={n:'Plank',sa:'Phalakasana',cat:['Strength'],lvl:'Intermediate',min:'1 min',free:false,full:[C(18,44,8),'M28 54L88 76','M30 56L30 92','M88 76L90 92']};
+var ORDER=['mountain','tree','easy','child','warrior','dog','cobra','bridge','chair','plank'];
+/* Admin link: use the asanas the admin saved, if any */
+function can(p){return p.free||Store.isPro()}
+(function(){var raw=Store.get('asanas',null);
+ function gen(p){var f=p.full;return [
+  {t:'Get into position',x:'Move slowly into the pose with your teacher\'s guidance. Keep your breath steady.',c:'Breathe slowly',b:[],h:f},
+  {t:'Find your balance',x:'Settle your weight evenly and lengthen your spine.',c:'Inhale to lengthen',b:f,h:[]},
+  {t:'Hold and breathe',x:'Stay for 5 to 8 slow breaths, then release with control.',c:'Exhale to release',b:[],h:f}]}
+ function fix(p){if(!p.steps)p.steps=gen(p);if(!p.ben)p.ben=['Strength','Flexibility','Calm focus'];if(!p.caut)p.caut='Move gently and stop if you feel pain.'}
+ if(!raw){ORDER.forEach(function(k){fix(P[k])});return}
+ var byName={};ORDER.forEach(function(k){byName[P[k].n]=k});
+ var order=[];
+ raw.forEach(function(r,i){var k=byName[r.n],p;
+  if(k){p=P[k]}else{k='n'+i;p=P[k]={n:r.n,full:[C(50,22,8),'M50 32V62','M50 42L24 56M50 42L76 56','M50 62L36 92M50 62L64 92']}}
+  p.n=r.n;p.sa=r.sa||p.sa||'';p.cat=[r.cat];p.lvl=r.lvl;p.min=r.min;p.free=r.pro?false:true;
+  if(r.ben)p.ben=String(r.ben).split(',').map(function(x){return x.trim()}).filter(Boolean);
+  if(r.tip)p.caut=r.tip;
+  fix(p);order.push(k)});
+ ORDER=order})();
+
+/* ---------- library ---------- */
+var CH=['All','Free','Standing','Seated','Balance','Backbend','Strength','Rest'],cur='All';
+var lock='<div class="lockb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F3A3D" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>';
+function renderChips(){$('chips').innerHTML=CH.map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>'}).join('')}
+function setCat(c){cur=c;renderChips();renderGrid()}
+function renderGrid(){
+  var q=$('q').value.trim().toLowerCase(),n=0;
+  var h=ORDER.filter(function(k){var p=P[k];
+    var okc=cur==='All'||(cur==='Free'?p.free:p.cat.indexOf(cur)>-1);
+    var okq=!q||(p.n+' '+p.sa).toLowerCase().indexOf(q)>-1;return okc&&okq}).map(function(k){var p=P[k];n++;
+    return '<div class="pose'+(can(p)?'':' lk')+'" onclick="'+(can(p)?"openDetail('"+k+"')":'openSheet()')+'">'+(can(p)?'':lock)+
+     '<div class="pic">'+draw(p.full)+'</div><b>'+p.n+'</b><small>'+p.sa+'</small>'+
+     '<div class="m"><span>'+p.lvl+' · '+p.min+'</span><span class="badge '+(p.free?'free':'pro')+'">'+(p.free?'FREE':'PRO')+'</span></div></div>'}).join('');
+  $('grid').innerHTML=h;$('count').textContent=n+(n===1?' pose':' poses');$('empty').style.display=n?'none':'block';
+}
+$('q').addEventListener('input',renderGrid);
+$('sub').textContent=ORDER.length+' poses · '+ORDER.filter(function(k){return P[k].free}).length+' free';
+
+/* ---------- detail ---------- */
+var dk=null,di=0;
+function openDetail(k,i){dk=k;di=i||0;var p=P[k];
+  $('dn').textContent=p.n;$('ds').textContent=p.sa;var bd=document.querySelector('.dtop .badge');bd.className='badge '+(p.free?'free':'pro');bd.textContent=p.free?'FREE':'PRO';
+  $('info').innerHTML='<span>'+p.lvl+'</span><span>'+p.min+'</span><span>'+p.steps.length+' steps</span>';
+  $('ben').innerHTML=p.ben.map(function(b){return '<span>'+b+'</span>'}).join('');$('caut').textContent=p.caut;
+  $('steps').innerHTML=p.steps.map(function(_,j){return '<i onclick="goTo('+j+')"></i>'}).join('');
+  showStep();scr.classList.add('dopen');
+}
+function showStep(){var p=P[dk],s=p.steps[di],n=p.steps.length;
+  $('art').innerHTML=draw(s.b,s.h);$('sn').textContent='Step '+(di+1)+' of '+n;
+  $('st').textContent=(di+1)+'. '+s.t;$('stx').textContent=s.x;$('cue').textContent=s.c;
+  [].forEach.call($('steps').children,function(e,j){e.className=j<di?'on':(j===di?'cur':'')});
+  $('prev').disabled=di===0;$('next').textContent=di===n-1?'Finish pose':'Next step';
+  $('det').querySelector('.dscroll').scrollTop=0;
+}
+function goTo(j){di=j;showStep()}
+function go(d){var n=P[dk].steps.length;
+  if(d>0&&di===n-1){toast('Nice! Pose complete');closeDetail();return}
+  di=Math.max(0,Math.min(n-1,di+d));showStep()}
+function closeDetail(){scr.classList.remove('dopen')}
+
+renderChips();renderGrid();
+var h=location.hash.replace('#','');
+if(h==='sheet')openSheet();
+else if(/^[a-z]+\d?$/.test(h)){var m=h.match(/^([a-z]+)(\d?)$/);if(P[m[1]]&&P[m[1]].free)openDetail(m[1],m[2]?+m[2]-1:0)}
+else if(h.indexOf('cat-')===0)setCat(h.slice(4));
+</script>
+</body></html>

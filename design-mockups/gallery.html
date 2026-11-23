@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Praana Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--saffron:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--lock:#9AA5A1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#e9e2d6;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:center}
+.screen{position:relative;width:100%;max-width:420px;height:calc(100vh - 30px);max-height:860px;background:var(--cream);overflow:hidden}
+@media(min-width:500px){.screen{border-radius:36px;box-shadow:0 20px 60px #0003}}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:600}
+.scroll{height:100%;overflow-y:auto;padding:24px 20px 100px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.lh h1{font-size:28px}.lh p{opacity:.65;margin-top:2px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px -20px 6px;padding:2px 20px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;border-radius:999px;padding:9px 16px;background:#fff;font:700 14px 'Nunito';color:var(--forest);cursor:pointer;box-shadow:0 1px 4px #1f3a3d14;display:flex;align-items:center;gap:7px}
+.tab em{font-style:normal;font-size:11px;background:var(--mist);border-radius:999px;padding:1px 7px;color:var(--forest)}
+.tab.on{background:var(--sage);color:#fff}.tab.on em{background:#ffffff33;color:#fff}
+.count{font-size:13px;opacity:.65;margin:12px 2px 10px;font-weight:700}
+
+/* masonry */
+.mas{columns:2;column-gap:12px}
+.ph{break-inside:avoid;margin-bottom:12px;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;display:block;width:100%;border:0;padding:0;transition:transform .15s}
+.ph:active{transform:scale(.97)}
+.ph .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.4}
+.ph .art svg{width:62%;height:62%}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(0deg,#0006,#0000);color:#fff;font:700 12.5px 'Nunito';text-align:left}
+.empty{text-align:center;opacity:.6;padding:40px 0;display:none}
+.note{text-align:center;font-size:12px;opacity:.55;margin:10px 20px 0}
+
+/* nav */
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:10px 6px 14px;border-radius:24px 24px 0 0;box-shadow:0 -4px 16px #1f3a3d14;z-index:2}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:800;color:var(--lock);cursor:pointer;min-width:60px}
+.nav a.on{color:var(--forest)}.nav a.on svg{stroke:var(--forest)}
+.nav svg{width:25px;height:25px;stroke:var(--lock);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on .pill{background:var(--mist)}.pill{padding:4px 16px;border-radius:999px}
+
+/* viewer */
+.vw{position:absolute;inset:0;background:#10201f;z-index:4;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;flex-direction:column;color:#fff}
+.vopen .vw{opacity:1;pointer-events:auto}
+.vt{display:flex;justify-content:space-between;align-items:center;padding:20px 18px 8px}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.ct{font:700 14px 'Nunito';background:#ffffff1f;border-radius:999px;padding:7px 14px}
+.vs{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:6px 14px;touch-action:pan-y;user-select:none;min-height:0}
+.vimg{width:100%;height:100%;max-height:560px;border-radius:26px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .25s,opacity .25s}
+.vimg .art{opacity:.4;width:58%;height:58%}.vimg .art svg{width:100%;height:100%}
+.vimg.out-l{transform:translateX(-40px);opacity:0}.vimg.out-r{transform:translateX(40px);opacity:0}
+.ar{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#0000004d;color:#fff;font-size:24px;cursor:pointer;z-index:2;line-height:1}
+.ar.l{left:22px}.ar.r{right:22px}
+.ar:disabled{opacity:.25;cursor:default}
+.vb{padding:12px 22px 28px}
+.vb h3{font-size:18px}.vb p{opacity:.7;font-size:13.5px;margin-top:3px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#ffffff40;transition:.3s}
+.dots i.on{width:20px;border-radius:6px;background:var(--saffron)}
+.toast{position:absolute;left:20px;right:20px;bottom:96px;background:var(--forest);color:#fff;border-radius:16px;padding:12px;font-weight:700;text-align:center;transform:translateY(200%);opacity:0;transition:.35s;z-index:7}
+.toast.on{transform:none;opacity:1}
+</style><script src="praana-store.js"></script></head><body>
+<main class="screen" id="screen">
+ <div class="scroll">
+  <div class="lh"><h1>Gallery</h1><p>Moments from the Praana community</p></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="count" id="count"></div>
+  <div class="mas" id="mas"></div>
+  <div class="empty" id="empty">No photos in this album yet.</div>
+  <p class="note">Photos are added by the admin. Everyone can view them.</p>
+ </div>
+
+ <nav class="nav">
+  <a onclick="toast('Home screen')"><span class="pill"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+  <a onclick="toast('Asanas screen')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 10l-5 3M12 10l5 3M12 14l-3 6M12 14l3 6"/></svg></span>Asanas</a>
+  <a onclick="toast('Live Classes screen')"><span class="pill"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg></span>Live</a>
+  <a onclick="toast('Videos screen')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>Videos</a>
+  <a onclick="toast('Profile (next)')"><span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Profile</a>
+ </nav>
+
+ <!-- viewer -->
+ <section class="vw" id="vw" aria-label="Photo viewer">
+  <div class="vt"><button class="x" onclick="closeV()" aria-label="Close">✕</button><span class="ct" id="ct"></span></div>
+  <div class="vs" id="vs">
+   <button class="ar l" id="pv" onclick="step(-1)" aria-label="Previous">‹</button>
+   <div class="vimg" id="vimg"><div class="art" id="vart"></div></div>
+   <button class="ar r" id="nx" onclick="step(1)" aria-label="Next">›</button>
+  </div>
+  <div class="vb"><h3 id="vc"></h3><p id="va"></p><div class="dots" id="vd"></div></div>
+ </section>
+ <div class="toast" id="toast"></div>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)},scr=$('screen'),tt;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2000)}
+
+/* Sample placeholders. In the real app the admin uploads photos into albums, and these tiles show the real images. */
+var ART={
+ pose:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="16" r="8"/><path d="M50 26V62M50 34L38 58M50 34L62 58M50 62L44 92M50 62L56 92"/></svg>',
+ tree:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="20" r="8"/><path d="M50 30V62M50 34L40 20 50 8M50 34L60 20 50 8M50 62V92M50 64L68 72 52 82"/></svg>',
+ seat:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="29" r="8"/><path d="M50 38V66M50 46L34 64M50 46L66 64M50 66L24 78L44 86M50 66L76 78L56 86"/></svg>',
+ lotus:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 82C34 64 34 34 50 12c16 22 16 52 0 70zM50 80C30 74 20 52 28 30c16 12 24 30 22 50zM50 80c20-6 30-28 22-50-16 12-24 30-22 50z"/></svg>',
+ sun:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><circle cx="50" cy="56" r="16"/><path d="M50 22v8M24 34l6 6M76 34l-6 6M14 56h8M78 56h8M6 84h88"/></svg>',
+ hills:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 80L30 38l16 26 14-18 36 34zM74 20a8 8 0 1 0 0 .1"/></svg>',
+ group:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="38" r="7"/><circle cx="50" cy="30" r="7"/><circle cx="74" cy="38" r="7"/><path d="M26 47v18M50 39v22M74 47v18M12 82h76"/></svg>',
+ heart:'<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 84S14 62 14 38a18 18 0 0 1 36-6 18 18 0 0 1 36 6c0 24-36 46-36 46z"/></svg>'
+};
+var G={g:['#6FA38F','#3F7265'],o:['#F3C677','#D98E3E'],b:['#E8B9A3','#C98A72'],d:['#5C7F9A','#2F4E66'],p:['#8E8CB8','#5A5990'],s:['#9BC2B2','#5B8C7A']};
+var P=[
+ {c:'Sunrise yoga on the terrace',al:'Events',g:'o',a:'sun',h:190,d:'Community morning session'},
+ {c:'Group meditation circle',al:'Events',g:'s',a:'group',h:150,d:'Monthly community meet'},
+ {c:'Mountain retreat day 1',al:'Retreats',g:'d',a:'hills',h:170,d:'Himalayan foothills retreat'},
+ {c:'Tree pose by the lake',al:'Retreats',g:'g',a:'tree',h:210,d:'Lakeside practice'},
+ {c:'The Praana studio',al:'Studio',g:'b',a:'lotus',h:160,d:'Our calm practice space'},
+ {c:'Mats ready for class',al:'Studio',g:'p',a:'seat',h:130,d:'Evening batch setup'},
+ {c:'Anjali leading Vinyasa',al:'Events',g:'g',a:'pose',h:200,d:'Weekend workshop'},
+ {c:'Sunset breathwork',al:'Retreats',g:'o',a:'sun',h:140,d:'Pranayama on the hill'},
+ {c:'"I sleep better now"',al:'Stories',g:'p',a:'heart',h:150,d:'Student story, Priya'},
+ {c:'Back pain relief journey',al:'Stories',g:'s',a:'heart',h:180,d:'Student story, Karthik'},
+ {c:'Teacher training day',al:'Events',g:'d',a:'group',h:140,d:'Certified instructors batch'},
+ {c:'Quiet studio corner',al:'Studio',g:'b',a:'lotus',h:200,d:'Meditation nook'}
+];
+/* Admin link: use the photos and albums the admin saved, if any */
+(function(){var raw=Store.get('photos',null);if(!raw)return;
+ var keys=['g','o','b','d','p','s'],art={Events:'group',Retreats:'hills',Studio:'lotus',Stories:'heart'},hs=[190,150,170,210,160,130,200,140],old={};
+ P.forEach(function(p){old[p.c]=p});
+ P=raw.map(function(r,i){var o=old[r.c];if(o)return Object.assign({},o,{al:r.al});
+  var gk=keys.filter(function(k){return G[k][0]===(r.g||[])[0]})[0]||keys[i%keys.length];
+  return {c:r.c,al:r.al,g:gk,a:art[r.al]||'lotus',h:hs[i%hs.length],d:r.al+' photo'}})})();
+var AL=['All'].concat(Store.get('albums',['Events','Retreats','Studio','Stories'])),cur='All',list=[],idx=0;
+function bg(p){return 'background:linear-gradient(135deg,'+G[p.g][0]+','+G[p.g][1]+')'}
+function renderTabs(){$('tabs').innerHTML=AL.map(function(a){var n=a==='All'?P.length:P.filter(function(p){return p.al===a}).length;return '<button class="tab'+(a===cur?' on':'')+'" onclick="setAlbum(\''+a+'\')">'+a+'<em>'+n+'</em></button>'}).join('')}
+function setAlbum(a){cur=a;renderTabs();render()}
+function render(){
+  list=P.filter(function(p){return cur==='All'||p.al===cur});
+  $('count').textContent=list.length+(list.length===1?' photo':' photos');
+  $('mas').innerHTML=list.map(function(p,i){return '<button class="ph" style="height:'+p.h+'px;'+bg(p)+'" onclick="openV('+i+')" aria-label="'+p.c+'"><div class="art">'+ART[p.a]+'</div><div class="cap">'+p.c+'</div></button>'}).join('');
+  $('empty').style.display=list.length?'none':'block';
+}
+/* viewer */
+function show(dir){
+  var p=list[idx],im=$('vimg');
+  function put(){im.style.background='linear-gradient(135deg,'+G[p.g][0]+','+G[p.g][1]+')';$('vart').innerHTML=ART[p.a];
+    $('ct').textContent=(idx+1)+' / '+list.length;$('vc').textContent=p.c;$('va').textContent=p.al+' · '+p.d;
+    $('pv').disabled=idx===0;$('nx').disabled=idx===list.length-1;
+    $('vd').innerHTML=list.map(function(_,i){return '<i class="'+(i===idx?'on':'')+'"></i>'}).join('');}
+  if(!dir){put();return}
+  im.classList.add(dir>0?'out-l':'out-r');
+  setTimeout(function(){put();im.classList.remove('out-l','out-r')},180);
+}
+function openV(i){idx=i;show(0);scr.classList.add('vopen')}
+function closeV(){scr.classList.remove('vopen')}
+function step(d){var n=idx+d;if(n<0||n>=list.length)return;idx=n;show(d)}
+(function(){var x=null,s=$('vs');
+ s.addEventListener('pointerdown',function(e){x=e.clientX});
+ s.addEventListener('pointerup',function(e){if(x===null)return;var dx=e.clientX-x;x=null;if(Math.abs(dx)>50)step(dx<0?1:-1)});
+ document.addEventListener('keydown',function(e){if(!scr.classList.contains('vopen'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')closeV()});
+})();
+renderTabs();render();
+var h=location.hash.replace('#','');
+if(/^p\d+$/.test(h))openV(+h.slice(1));
+else if(h.indexOf('album-')===0)setAlbum(h.slice(6));
+</script>
+</body></html>

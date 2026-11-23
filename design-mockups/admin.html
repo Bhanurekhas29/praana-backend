@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Praana Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5B8C7A;--forest:#2F5D55;--deep:#244A44;--saffron:#E0A458;--cream:#F7F1E7;--ink:#1F3A3D;--blush:#E8C9B8;--mist:#DCE8E2;--lock:#9AA5A1;--err:#C4553F;--line:#EFE7DA}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Nunito',sans-serif;color:var(--ink);background:var(--cream);font-size:15px}
+h1,h2,h3{font-family:'Poppins',sans-serif;font-weight:600}
+button{font-family:inherit}
+.hide{display:none!important}
+
+/* ---------- login ---------- */
+.login{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.lp{background:linear-gradient(160deg,#6FA38F,#2F5D55);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:60px;position:relative;overflow:hidden}
+.lp:before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:#ffffff10;box-shadow:0 0 0 60px #ffffff0a,0 0 0 120px #ffffff08}
+.lp img{width:84px;height:84px;border-radius:24px;box-shadow:0 10px 30px #0004;position:relative}
+.lp h1{font-size:40px;margin:26px 0 8px;position:relative}.lp p{font-size:18px;opacity:.9;max-width:380px;line-height:1.5;position:relative}
+.rp{display:flex;align-items:center;justify-content:center;padding:40px}
+.lf{width:100%;max-width:380px}
+.lf h2{font-size:28px}.lf .s{opacity:.65;margin:4px 0 24px}
+.fld{margin-bottom:16px}.fld label{display:block;font:700 13px 'Nunito';margin:0 0 6px 4px;color:var(--forest)}
+.fld input,.fld select,.fld textarea{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--mist);background:#fff;font:600 15px 'Nunito';color:var(--ink);outline:0}
+.fld textarea{resize:vertical;min-height:84px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--sage)}
+.btn{border:0;border-radius:999px;padding:12px 22px;font:600 14.5px 'Poppins';cursor:pointer;background:var(--sage);color:#fff;box-shadow:0 4px 12px #5B8C7A44;transition:.15s}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.97)}
+.btn.lg{width:100%;padding:15px;font-size:16px}
+.btn.ghost{background:#fff;color:var(--forest);box-shadow:0 1px 4px #1f3a3d1f}
+.btn.red{background:var(--err);box-shadow:0 4px 12px #C4553F44}
+.btn.sm{padding:7px 14px;font-size:13px;box-shadow:none}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sb{background:linear-gradient(180deg,#2F5D55,#244A44);color:#fff;padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 22px}
+.brand img{width:42px;height:42px;border-radius:12px}
+.brand b{font:600 19px 'Poppins';display:block;line-height:1.1}.brand span{font-size:11.5px;opacity:.7}
+.nv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:#ffffffcc;text-decoration:none;font-weight:800;font-size:14.5px;margin-bottom:4px;cursor:pointer}
+.nv:hover{background:#ffffff14}.nv.on{background:var(--cream);color:var(--forest)}
+.nv svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv em{margin-left:auto;font-style:normal;font-size:11px;background:var(--saffron);color:var(--ink);border-radius:999px;padding:2px 8px}
+.sb .sp{flex:1}
+.who{display:flex;align-items:center;gap:10px;padding:12px;background:#ffffff14;border-radius:16px;font-size:13px}
+.who .a{width:36px;height:36px;border-radius:50%;background:var(--blush);color:var(--forest);display:flex;align-items:center;justify-content:center;font:700 15px 'Poppins'}
+.who b{display:block;font-size:13.5px}.who span{opacity:.7;font-size:12px}
+.who button{margin-left:auto;border:0;background:#ffffff1f;color:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:12px}
+.main{min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 32px 6px;gap:16px}
+.top h1{font-size:26px}.top p{opacity:.6;font-size:14px;margin-top:2px}
+.pill{background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;color:var(--forest);box-shadow:0 1px 4px #1f3a3d14;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#4CAF7A;display:inline-block}
+.view{padding:16px 32px 48px}
+
+/* cards, grids */
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 2px 10px #1f3a3d10}
+.card h3{font-size:16.5px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{font:700 12.5px 'Nunito';opacity:.55}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}
+.g2b{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px}
+.g2>*,.g2b>*{min-width:0}
+.g2b table{min-width:0}
+.btn.sm.ghost{border:2px solid var(--mist);background:#fff}
+.bdg{white-space:nowrap}td{white-space:nowrap}td .cell{white-space:normal}td .cell b{white-space:nowrap}
+.stat{display:flex;gap:14px;align-items:center}
+.stat .ic{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.stat b{font:600 26px 'Poppins';display:block;line-height:1.1}.stat span{font-size:13px;opacity:.65;font-weight:700}
+.stat em{font-style:normal;font-size:12px;font-weight:800;color:#2E8B57;display:block;margin-top:2px}
+.chart{display:flex;align-items:flex-end;gap:14px;height:190px;padding:10px 6px 0}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:800;height:100%;justify-content:flex-end}
+.chart i{width:100%;max-width:46px;border-radius:12px 12px 6px 6px;background:var(--mist);display:block;position:relative}
+.chart .on i{background:var(--sage)}.chart .tp i{background:var(--saffron)}
+.chart i b{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px}
+.donut{display:flex;align-items:center;gap:20px}
+.dn{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--saffron) 0 25%,var(--mist) 0);position:relative;flex:none}
+.dn:after{content:"";position:absolute;inset:22px;background:#fff;border-radius:50%}
+.dn b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font:600 21px 'Poppins'}
+.lg2 div{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:8px}.lg2 i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.upl{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.upl:last-child{border:0}
+.upl .t{background:var(--mist);border-radius:12px;padding:8px 10px;text-align:center;min-width:58px;font:600 14px 'Poppins';line-height:1.1}.upl .t span{display:block;font:800 10px 'Nunito';opacity:.6}
+.upl b{display:block;font-size:14.5px}.upl small{opacity:.6;font-weight:700;font-size:12.5px}
+
+/* toolbar + tables */
+.tb{display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.tb .sr{position:relative;flex:1;min-width:220px;max-width:340px}
+.tb .sr input{width:100%;padding:11px 16px 11px 40px;border-radius:999px;border:2px solid var(--mist);background:#fff;font:600 14.5px 'Nunito';outline:0;color:var(--ink)}
+.tb .sr input:focus{border-color:var(--sage)}
+.tb .sr svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--sage);fill:none;stroke-width:2.2;stroke-linecap:round}
+.seg{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 1px 4px #1f3a3d14}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:999px;font:800 13.5px 'Nunito';color:var(--forest);cursor:pointer}
+.seg button.on{background:var(--sage);color:#fff}
+.tb .cnt{font-size:13.5px;opacity:.6;font-weight:700}.tb .push{margin-left:auto}
+.tw{background:#fff;border-radius:22px;box-shadow:0 2px 10px #1f3a3d10;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{text-align:left;font:800 12px 'Nunito';text-transform:uppercase;letter-spacing:.06em;color:#2F5D55aa;padding:14px 18px;background:#FAF6EE;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14.5px}
+tr:last-child td{border:0}
+tbody tr:hover{background:#FDFBF6}
+.cell{display:flex;align-items:center;gap:12px;min-width:0}
+.cell .th{width:46px;height:46px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.cell .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#F3D9C4,#E8C9B8);color:var(--forest);display:flex;align-items:center;justify-content:center;font:700 15px 'Poppins';flex:none}
+.cell b{display:block;font-weight:800;line-height:1.25}.cell small{opacity:.6;font-weight:600;font-size:12.5px}
+.bdg{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.02em;border:0;cursor:default}
+.bdg.free{background:var(--mist);color:var(--forest)}.bdg.pro{background:var(--saffron);color:var(--ink)}
+.bdg.live{background:#FDE6E0;color:#C4553F}.bdg.up{background:#E6EFFA;color:#37689A}.bdg.done{background:#EEE;color:#777}
+button.bdg{cursor:pointer}button.bdg:hover{filter:brightness(.95)}
+.act{display:flex;gap:6px;justify-content:flex-end}
+.ib{width:34px;height:34px;border-radius:10px;border:0;background:var(--mist);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ib:hover{background:#cddfd6}.ib.d{background:#F6DED6}.ib.d:hover{background:#f0cdc2}
+.ib svg{width:17px;height:17px;stroke:var(--forest);fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.ib.d svg{stroke:var(--err)}
+.mut{opacity:.65}.lnk{color:#37689A;font-weight:700;font-size:13px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.empty{padding:44px;text-align:center;opacity:.6}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.gp{border-radius:18px;height:170px;position:relative;overflow:hidden;display:flex;align-items:flex-end;color:#fff}
+.gp .cp{width:100%;padding:24px 12px 10px;background:linear-gradient(0deg,#0007,#0000);font-weight:800;font-size:13px}
+.gp .cp small{display:block;opacity:.8;font-weight:700;font-size:11.5px}
+.gp .x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:#0006;color:#fff;cursor:pointer;opacity:0;transition:.2s;font-size:15px}
+.gp:hover .x{opacity:1}
+.gp .em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;opacity:.35}
+
+/* modal */
+.ov{position:fixed;inset:0;background:#1f3a3d88;display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.md{background:var(--cream);border-radius:26px;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:26px;transform:translateY(14px);transition:.25s;box-shadow:0 30px 80px #0005}
+.ov.on .md{transform:none}
+.md.sm{max-width:420px}
+.md h2{font-size:22px;margin-bottom:4px}.md .ms{opacity:.65;margin-bottom:18px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.fg .full{grid-column:1/-1}
+.sw{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 16px;margin-bottom:16px;font-weight:800;cursor:pointer}
+.sw .tg{width:46px;height:28px;border-radius:999px;background:var(--mist);position:relative;transition:.2s;flex:none}
+.sw .tg:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.2s}
+.sw.on .tg{background:var(--saffron)}.sw.on .tg:after{left:21px}
+.sw small{display:block;font-weight:600;opacity:.6}
+.up2{border:2px dashed #bcd2c7;border-radius:16px;padding:18px;text-align:center;background:#fff;color:var(--forest);font-weight:800;cursor:pointer;margin-bottom:16px}
+.up2 small{display:block;opacity:.6;font-weight:600;margin-top:2px}
+.stp{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;margin-bottom:8px}
+.stp i{width:26px;height:26px;border-radius:50%;background:var(--sage);color:#fff;font-style:normal;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.stp input{padding:10px 14px;border-radius:12px;border:2px solid var(--mist);font:600 14px 'Nunito';outline:0;background:#fff;color:var(--ink);width:100%}
+.stp button{border:0;background:var(--mist);color:var(--forest);border-radius:10px;padding:9px 12px;font:800 12.5px 'Nunito';cursor:pointer}
+.mf{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,200%);background:var(--forest);color:#fff;padding:13px 22px;border-radius:16px;font-weight:700;box-shadow:0 10px 30px #0004;transition:.35s;z-index:99;opacity:0}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:1000px){.app{grid-template-columns:76px 1fr}.nv span,.brand div,.who div,.who button,.nv em{display:none}.nv{justify-content:center}.brand{justify-content:center;padding-bottom:20px}.who{justify-content:center}.g4{grid-template-columns:1fr 1fr}.g2,.g2b{grid-template-columns:1fr}}
+@media(max-width:760px){.login{grid-template-columns:1fr}.lp{display:none}.view,.top{padding-left:16px;padding-right:16px}}
+</style><script src="praana-store.js"></script></head><body>
+
+<!-- LOGIN -->
+<div class="login" id="login">
+ <div class="lp"><img src="praana-logo-512.png" alt="Praana"><h1>Praana Admin</h1><p>Manage classes, videos, asanas and members. Everything you change here appears in the app.</p></div>
+ <div class="rp"><form class="lf" onsubmit="signIn();return false">
+  <h2>Welcome back</h2><p class="s">Sign in to the admin panel</p>
+  <div class="fld"><label>Email</label><input type="email" value="admin@praana.app"></div>
+  <div class="fld"><label>Password</label><input type="password" value="demo-password"></div>
+  <button class="btn lg" type="submit">Sign in</button>
+  <p style="text-align:center;font-size:12.5px;opacity:.55;margin-top:16px">Demo sign-in · no real account</p>
+ </form></div>
+</div>
+
+<!-- APP -->
+<div class="app hide" id="app">
+ <aside class="sb">
+  <div class="brand"><img src="praana-logo-512.png" alt=""><div><b>Praana</b><span>Admin panel</span></div></div>
+  <nav id="nav"></nav>
+  <div class="sp"></div>
+  <div class="who"><div class="a">A</div><div><b>Admin</b><span>admin@praana.app</span></div><button onclick="signOut()">Log out</button></div>
+ </aside>
+ <section class="main">
+  <div class="top"><div><h1 id="pt"></h1><p id="ps"></p></div><div style="display:flex;gap:10px;align-items:center"><a class="btn ghost sm" href="home.html" target="_blank" style="text-decoration:none">Open app &#8599;</a><button class="btn ghost sm" onclick="Store.reset();location.reload()">Reset demo</button><div class="pill"><i></i>Demo data</div></div></div>
+  <div class="view" id="view"></div>
+ </section>
+</div>
+
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},tt;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------------- sample data (the real app reads this from MySQL) ---------------- */
+var DEF={
+ users:[
+  {n:'Priya Sharma',e:'priya@example.com',pro:0,j:'21 Nov 2026',a:'Today'},
+  {n:'Karthik Raja',e:'karthik.r@example.com',pro:1,j:'02 Nov 2026',a:'Today'},
+  {n:'Divya Menon',e:'divya.m@example.com',pro:1,j:'28 Oct 2026',a:'Yesterday'},
+  {n:'Arun Kumar',e:'arun.k@example.com',pro:0,j:'19 Nov 2026',a:'2 days ago'},
+  {n:'Sneha Iyer',e:'sneha.iyer@example.com',pro:0,j:'18 Nov 2026',a:'Today'},
+  {n:'Rahul Verma',e:'rahul.v@example.com',pro:1,j:'09 Oct 2026',a:'3 days ago'},
+  {n:'Lakshmi Nair',e:'lakshmi.n@example.com',pro:0,j:'15 Nov 2026',a:'5 days ago'},
+  {n:'Vikram Singh',e:'vikram.s@example.com',pro:0,j:'12 Nov 2026',a:'Today'},
+  {n:'Anitha Das',e:'anitha.d@example.com',pro:1,j:'30 Sep 2026',a:'Yesterday'},
+  {n:'Mohan Raj',e:'mohan.raj@example.com',pro:0,j:'10 Nov 2026',a:'1 week ago'}
+ ],
+ asanas:[
+  {n:'Mountain',sa:'Tadasana',cat:'Standing',lvl:'Beginner',min:'1 min',pro:0,steps:4},
+  {n:'Tree',sa:'Vrikshasana',cat:'Balance',lvl:'Beginner',min:'2 min',pro:0,steps:4},
+  {n:'Easy Pose',sa:'Sukhasana',cat:'Seated',lvl:'Beginner',min:'3 min',pro:0,steps:4},
+  {n:"Child's Pose",sa:'Balasana',cat:'Rest',lvl:'Beginner',min:'2 min',pro:0,steps:4},
+  {n:'Warrior II',sa:'Virabhadrasana II',cat:'Standing',lvl:'Intermediate',min:'3 min',pro:1,steps:4},
+  {n:'Downward Dog',sa:'Adho Mukha Svanasana',cat:'Strength',lvl:'Beginner',min:'2 min',pro:1,steps:4},
+  {n:'Cobra',sa:'Bhujangasana',cat:'Backbend',lvl:'Beginner',min:'2 min',pro:1,steps:3},
+  {n:'Bridge',sa:'Setu Bandhasana',cat:'Backbend',lvl:'Beginner',min:'2 min',pro:1,steps:3},
+  {n:'Chair',sa:'Utkatasana',cat:'Standing',lvl:'Intermediate',min:'2 min',pro:1,steps:4},
+  {n:'Plank',sa:'Phalakasana',cat:'Strength',lvl:'Intermediate',min:'1 min',pro:1,steps:3}
+ ],
+ videos:[
+  {t:'Gentle Morning Stretch',cat:'Yoga',w:'Anjali Rao',d:'12:30',lvl:'Beginner',pro:0,v:'2,140',url:'https://youtu.be/sample01',g:['#6FA38F','#3F7265']},
+  {t:'Box Breathing Basics',cat:'Pranayama',w:'Ravi Kumar',d:'8:45',lvl:'All levels',pro:0,v:'1,820',url:'https://youtu.be/sample02',g:['#E8B9A3','#C98A72']},
+  {t:'10-Minute Calm Meditation',cat:'Meditation',w:'Meera Nair',d:'10:00',lvl:'Beginner',pro:0,v:'1,560',url:'https://vimeo.com/sample03',g:['#9BC2B2','#5B8C7A']},
+  {t:'Power Yoga Flow',cat:'Yoga',w:'Anjali Rao',d:'30:00',lvl:'Intermediate',pro:1,v:'940',url:'https://youtu.be/sample04',g:['#F3C677','#D98E3E']},
+  {t:'Deep Sleep Yoga Nidra',cat:'Sleep',w:'Meera Nair',d:'25:00',lvl:'All levels',pro:1,v:'1,210',url:'https://vimeo.com/sample05',g:['#5C7F9A','#2F4E66']},
+  {t:'Evening Wind Down',cat:'Sleep',w:'Meera Nair',d:'15:20',lvl:'Beginner',pro:0,v:'870',url:'https://youtu.be/sample06',g:['#8E8CB8','#5A5990']},
+  {t:'Alternate Nostril Breathing',cat:'Pranayama',w:'Ravi Kumar',d:'9:10',lvl:'Beginner',pro:1,v:'620',url:'https://youtu.be/sample07',g:['#E8B9A3','#C98A72']},
+  {t:'Yoga for Back Relief',cat:'Yoga',w:'Anjali Rao',d:'18:00',lvl:'Beginner',pro:0,v:'1,390',url:'https://youtu.be/sample08',g:['#6FA38F','#3F7265']}
+ ],
+ classes:[
+  {t:'Morning Vinyasa Flow',w:'Anjali Rao',dt:Store.iso(0),tm:'07:00',dur:45,lvl:'Beginner',pro:0,z:'https://zoom.us/j/91234567890',st:'Live'},
+  {t:'Evening Yin & Restore',w:'Ravi Kumar',dt:Store.iso(0),tm:'18:30',dur:60,lvl:'All levels',pro:1,z:'https://zoom.us/j/92345678901',st:'Upcoming'},
+  {t:'Pranayama & Breathwork',w:'Meera Nair',dt:Store.iso(1),tm:'06:00',dur:30,lvl:'Beginner',pro:0,z:'https://zoom.us/j/93456789012',st:'Upcoming'},
+  {t:'Hatha Basics',w:'Anjali Rao',dt:Store.iso(3),tm:'06:30',dur:50,lvl:'Beginner',pro:0,z:'https://zoom.us/j/94567890123',st:'Upcoming'},
+  {t:'Core Strength Flow',w:'Ravi Kumar',dt:Store.iso(3),tm:'19:00',dur:40,lvl:'Intermediate',pro:1,z:'https://zoom.us/j/95678901234',st:'Upcoming'},
+  {t:'Weekend Flow',w:'Anjali Rao',dt:Store.iso(-2),tm:'08:00',dur:60,lvl:'All levels',pro:0,z:'https://zoom.us/j/96789012345',st:'Completed'}
+ ],
+ albums:['Events','Retreats','Studio','Stories'],
+ photos:[
+  {c:'Sunrise yoga on the terrace',al:'Events',g:['#F3C677','#D98E3E'],e:'🌅'},
+  {c:'Group meditation circle',al:'Events',g:['#9BC2B2','#5B8C7A'],e:'🧘'},
+  {c:'Mountain retreat day 1',al:'Retreats',g:['#5C7F9A','#2F4E66'],e:'⛰️'},
+  {c:'Tree pose by the lake',al:'Retreats',g:['#6FA38F','#3F7265'],e:'🌳'},
+  {c:'The Praana studio',al:'Studio',g:['#E8B9A3','#C98A72'],e:'🪷'},
+  {c:'Mats ready for class',al:'Studio',g:['#8E8CB8','#5A5990'],e:'🧘'},
+  {c:'Anjali leading Vinyasa',al:'Events',g:['#6FA38F','#3F7265'],e:'🤸'},
+  {c:'"I sleep better now"',al:'Stories',g:['#8E8CB8','#5A5990'],e:'💜'}
+ ]
+};
+var S=DEF;
+['users','asanas','videos','classes','albums','photos'].forEach(function(k){if(Store.has(k))S[k]=Store.get(k,DEF[k])});
+S.users[0].pro=Store.isPro()?1:0;
+function persist(){['users','asanas','videos','classes','albums','photos'].forEach(function(k){Store.set(k,S[k])})}
+function grad(g){return 'background:linear-gradient(135deg,'+g[0]+','+g[1]+')'}
+function badge(pro){return '<span class="bdg '+(pro?'pro':'free')+'">'+(pro?'🔒 PRO':'FREE')+'</span>'}
+function tgl(pro,fn){return '<button class="bdg '+(pro?'pro':'free')+'" title="Click to switch Free / Pro" onclick="'+fn+'">'+(pro?'🔒 PRO':'FREE')+' ⇄</button>'}
+var I={
+ home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ users:'<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="8" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 4.1a4 4 0 0 1 0 7.8"/></svg>',
+ pose:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 10l-5 3M12 10l5 3M12 14l-3 6M12 14l3 6"/></svg>',
+ vid:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>',
+ live:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg>',
+ gal:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>',
+ edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ del:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+ srch:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+};
+var PAGES=[
+ {k:'dashboard',n:'Dashboard',i:'home',s:'Overview of Praana today'},
+ {k:'users',n:'Users',i:'users',s:'Members and their plans'},
+ {k:'asanas',n:'Asanas',i:'pose',s:'Poses with step-by-step pictures'},
+ {k:'videos',n:'Videos',i:'vid',s:'Video library and access levels'},
+ {k:'classes',n:'Live Classes',i:'live',s:'Schedule Zoom classes'},
+ {k:'gallery',n:'Gallery',i:'gal',s:'Albums and photos'}
+];
+var cur='dashboard',uf='All',uq='',aq='',vq='',galAl='All';
+
+/* ---------------- shell ---------------- */
+function signIn(){$('login').classList.add('hide');$('app').classList.remove('hide');go(cur)}
+function signOut(){$('app').classList.add('hide');$('login').classList.remove('hide');history.replaceState(null,'','#/login')}
+function nav(){$('nav').innerHTML=PAGES.map(function(p){
+  var em=p.k==='users'?'<em>'+S.users.filter(function(u){return u.pro}).length+' Pro</em>':'';
+  return '<a class="nv'+(p.k===cur?' on':'')+'" onclick="go(\''+p.k+'\')">'+I[p.i]+'<span>'+p.n+'</span>'+em+'</a>'}).join('')}
+function go(k,q){cur=k;var p=PAGES.filter(function(x){return x.k===k})[0];
+  $('pt').textContent=p.n;$('ps').textContent=p.s;nav();history.replaceState(null,'','#/'+k+(q?'?'+q:''));R[k]();
+  window.scrollTo(0,0)}
+
+/* ---------------- modal helpers ---------------- */
+function openM(html,small){$('md').className='md'+(small?' sm':'');$('md').innerHTML=html;$('ov').classList.add('on')}
+function closeM(){$('ov').classList.remove('on')}
+function confirmM(msg,fn){window._cf=fn;openM('<h2>Are you sure?</h2><p class="ms">'+msg+'</p><div class="mf"><button class="btn ghost" onclick="closeM()">Cancel</button><button class="btn red" onclick="closeM();_cf()">Delete</button></div>',true)}
+function fld(id,label,val,type,opts,full){
+  var c='fld'+(full?' full':'');
+  if(type==='select')return '<div class="'+c+'"><label>'+label+'</label><select id="'+id+'">'+opts.map(function(o){return '<option'+(o===val?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>';
+  if(type==='textarea')return '<div class="'+c+'"><label>'+label+'</label><textarea id="'+id+'">'+esc(val||'')+'</textarea></div>';
+  return '<div class="'+c+'"><label>'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val||'')+'"></div>';
+}
+function sw(id,pro){return '<div class="sw'+(pro?' on':'')+' full" id="'+id+'" onclick="this.classList.toggle(\'on\')"><div class="tg"></div><div>Pro only<small>Free members see a lock and the upgrade popup</small></div></div>'}
+function isOn(id){return $(id).classList.contains('on')?1:0}
+function val(id){return $(id).value.trim()}
+function foot(save){return '<div class="mf"><button class="btn ghost" onclick="closeM()">Cancel</button><button class="btn" onclick="'+save+'">Save</button></div>'}
+function need(ids){var ok=true;ids.forEach(function(i){var e=$(i);if(!e.value.trim()){e.style.borderColor='var(--err)';ok=false}else e.style.borderColor=''});if(!ok)toast('Please fill the highlighted fields');return ok}
+
+/* ---------------- pages ---------------- */
+var R={};
+R.dashboard=function(){
+ var pro=S.users.filter(function(u){return u.pro}).length;
+ var bars=[38,52,45,71,64,88,96],days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],mx=100;
+ $('view').innerHTML=
+ '<div class="g4">'+
+ [['👥','Total members','1,248','+86 this week','#DCE8E2'],['💎','Pro members','312','+24 this week','#F6E7C9'],['📹','Videos','48','5 added this month','#E8E4F2'],['🧘','Live classes','14','this week','#FBE3DA']].map(function(s){
+  return '<div class="card stat"><div class="ic" style="background:'+s[4]+'">'+s[0]+'</div><div><span>'+s[1]+'</span><b>'+s[2]+'</b><em>'+s[3]+'</em></div></div>'}).join('')+'</div>'+
+ '<div class="g2"><div class="card"><h3>New sign-ups <small>Last 7 days</small></h3><div class="chart">'+
+  bars.map(function(b,i){return '<div class="'+(i===6?'tp':'on')+'"><i style="height:'+(b/mx*150)+'px"><b>'+b+'</b></i>'+days[i]+'</div>'}).join('')+'</div></div>'+
+ '<div class="card"><h3>Free vs Pro</h3><div class="donut"><div class="dn"><b>25%</b></div><div class="lg2"><div><i style="background:var(--saffron)"></i>Pro · 312</div><div><i style="background:var(--mist)"></i>Free · 936</div><div style="opacity:.6;font-size:12.5px;margin-top:10px">Sample numbers</div></div></div></div></div>'+
+ '<div class="g2b"><div class="card"><h3>Recent sign-ups <small onclick="go(\'users\')" style="cursor:pointer;color:var(--sage)">View all →</small></h3><div class="tw" style="box-shadow:none"><table><thead><tr><th>Member</th><th>Plan</th><th>Joined</th></tr></thead><tbody>'+
+  S.users.slice(0,5).map(function(u){return '<tr><td><div class="cell"><div class="av">'+u.n[0]+'</div><div><b>'+esc(u.n)+'</b><small>'+esc(u.e)+'</small></div></div></td><td>'+badge(u.pro)+'</td><td class="mut">'+u.j+'</td></tr>'}).join('')+'</tbody></table></div></div>'+
+ '<div class="card"><h3>Upcoming classes <small onclick="go(\'classes\')" style="cursor:pointer;color:var(--sage)">Manage →</small></h3>'+
+  S.classes.filter(function(c){return c.st!=='Completed'}).slice(0,4).map(function(c){var d=new Date(c.dt);return '<div class="upl"><div class="t"><span>'+d.toLocaleString('en',{month:'short'}).toUpperCase()+'</span>'+d.getDate()+'</div><div style="flex:1"><b>'+esc(c.t)+'</b><small>'+c.tm+' · '+esc(c.w)+'</small></div>'+badge(c.pro)+'</div>'}).join('')+'</div></div>';
+};
+
+R.users=function(){
+ var list=S.users.filter(function(u){return (uf==='All'||(uf==='Pro')===!!u.pro)&&(!uq||(u.n+u.e).toLowerCase().indexOf(uq)>-1)});
+ $('view').innerHTML='<div class="tb"><div class="sr">'+I.srch+'<input id="us" placeholder="Search name or email" value="'+esc(uq)+'" oninput="uq=this.value.toLowerCase();R.users();var e=$(\'us\');e.focus();e.setSelectionRange(99,99)"></div>'+
+  '<div class="seg">'+['All','Free','Pro'].map(function(f){return '<button class="'+(uf===f?'on':'')+'" onclick="uf=\''+f+'\';R.users()">'+f+'</button>'}).join('')+'</div>'+
+  '<span class="cnt">'+list.length+' members</span><button class="btn ghost push" onclick="toast(\'Exported users.csv\')">Export CSV</button></div>'+
+  '<div class="tw"><table><thead><tr><th>Member</th><th>Plan</th><th>Joined</th><th>Last active</th><th style="text-align:right">Change plan</th></tr></thead><tbody>'+
+  (list.length?list.map(function(u){var i=S.users.indexOf(u);return '<tr><td><div class="cell"><div class="av">'+u.n[0]+'</div><div><b>'+esc(u.n)+'</b><small>'+esc(u.e)+'</small></div></div></td><td>'+badge(u.pro)+'</td><td class="mut">'+u.j+'</td><td class="mut">'+u.a+'</td><td><div class="act"><button class="btn sm '+(u.pro?'ghost':'')+'" onclick="setPlan('+i+')">'+(u.pro?'Make Free':'Make Pro')+'</button></div></td></tr>'}).join(''):'<tr><td colspan="5" class="empty">No members found.</td></tr>')+'</tbody></table></div>';
+};
+function setPlan(i){var u=S.users[i];u.pro=u.pro?0:1;if(u.e==='priya@example.com')Store.setPlan(u.pro?'pro':'free');persist();toast(u.n+' is now a '+(u.pro?'Pro':'Free')+' member');nav();R.users()}
+
+function rowAct(edit,del){return '<div class="act"><button class="ib" title="Edit" onclick="'+edit+'">'+I.edit+'</button><button class="ib d" title="Delete" onclick="'+del+'">'+I.del+'</button></div>'}
+function search(id,ph,v,fn){return '<div class="sr">'+I.srch+'<input id="'+id+'" placeholder="'+ph+'" value="'+esc(v)+'" oninput="'+fn+'(this.value.toLowerCase());var e=document.getElementById(\''+id+'\');e.focus();e.setSelectionRange(99,99)"></div>'}
+
+/* ----- asanas ----- */
+R.asanas=function(){
+ var list=S.asanas.filter(function(a){return !aq||(a.n+a.sa+a.cat).toLowerCase().indexOf(aq)>-1});
+ $('view').innerHTML='<div class="tb">'+search('as','Search asanas',aq,'setAq')+'<span class="cnt">'+list.length+' asanas · '+S.asanas.filter(function(a){return !a.pro}).length+' free</span><button class="btn push" onclick="asanaM()">+ Add asana</button></div>'+
+ '<div class="tw"><table><thead><tr><th>Asana</th><th>Category</th><th>Level</th><th>Steps</th><th>Access</th><th style="text-align:right">Actions</th></tr></thead><tbody>'+
+ (list.length?list.map(function(a){var i=S.asanas.indexOf(a);return '<tr><td><div class="cell"><div class="th" style="background:linear-gradient(135deg,#9BC2B2,#5B8C7A)">🧘</div><div><b>'+esc(a.n)+'</b><small><i>'+esc(a.sa)+'</i></small></div></div></td><td>'+a.cat+'</td><td>'+a.lvl+' · '+a.min+'</td><td>'+a.steps+' steps</td><td>'+tgl(a.pro,'flipA('+i+')')+'</td><td>'+rowAct('asanaM('+i+')','delA('+i+')')+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No asanas found.</td></tr>')+'</tbody></table></div>';
+};
+function setAq(v){aq=v;R.asanas()}
+function flipA(i){var a=S.asanas[i];a.pro=a.pro?0:1;persist();toast(a.n+' is now '+(a.pro?'Pro':'Free'));R.asanas()}
+function delA(i){confirmM('Delete the asana “'+esc(S.asanas[i].n)+'”? It will disappear from the app.',function(){S.asanas.splice(i,1);persist();toast('Asana deleted');R.asanas()})}
+function asanaM(i){var a=i==null?{n:'',sa:'',cat:'Standing',lvl:'Beginner',min:'2 min',pro:0,steps:4,ben:'',tip:''}:S.asanas[i];
+ openM('<h2>'+(i==null?'Add asana':'Edit asana')+'</h2><p class="ms">Add the pose details and a picture for each step.</p><div class="fg">'+
+  fld('f_n','Name',a.n)+fld('f_sa','Sanskrit name',a.sa)+
+  fld('f_cat','Category',a.cat,'select',['Standing','Seated','Balance','Backbend','Strength','Rest'])+fld('f_lvl','Level',a.lvl,'select',['Beginner','Intermediate','Advanced'])+
+  fld('f_min','Duration',a.min)+fld('f_ben','Benefits (comma separated)',a.ben||'Balance, Focus')+
+  fld('f_tip','Safety tip',a.tip||'',  'textarea',null,true)+sw('f_pro',a.pro)+
+  '<div class="full"><label style="display:block;font:700 13px Nunito;margin:0 0 8px 4px;color:var(--forest)">Step-by-step pictures</label>'+
+  [1,2,3,4].map(function(n){return '<div class="stp"><i>'+n+'</i><input placeholder="Step '+n+' title, e.g. Stand with feet together"><button type="button" onclick="toast(\'Choose an image file (demo)\')">Upload image</button></div>'}).join('')+'</div></div>'+
+  foot('saveA('+(i==null?'null':i)+')'))}
+function saveA(i){if(!need(['f_n']))return;var o={n:val('f_n'),sa:val('f_sa'),cat:val('f_cat'),lvl:val('f_lvl'),min:val('f_min'),pro:isOn('f_pro'),steps:4,ben:val('f_ben'),tip:val('f_tip')};
+ if(i==null)S.asanas.unshift(o);else S.asanas[i]=Object.assign(S.asanas[i],o);persist();closeM();toast(i==null?'Asana added. It now appears in the app':'Asana updated');R.asanas()}
+
+/* ----- videos ----- */
+R.videos=function(){
+ var list=S.videos.filter(function(v){return !vq||(v.t+v.cat+v.w).toLowerCase().indexOf(vq)>-1});
+ $('view').innerHTML='<div class="tb">'+search('vs','Search videos',vq,'setVq')+'<span class="cnt">'+list.length+' videos · '+S.videos.filter(function(v){return !v.pro}).length+' free</span><button class="btn push" onclick="videoM()">+ Add video</button></div>'+
+ '<div class="tw"><table><thead><tr><th>Video</th><th>Category</th><th>Instructor</th><th>Length</th><th>Views</th><th>Access</th><th style="text-align:right">Actions</th></tr></thead><tbody>'+
+ (list.length?list.map(function(v){var i=S.videos.indexOf(v);return '<tr><td><div class="cell"><div class="th" style="'+grad(v.g)+'">▶</div><div><b>'+esc(v.t)+'</b><small>'+v.lvl+'</small></div></div></td><td>'+v.cat+'</td><td>'+esc(v.w)+'</td><td>'+v.d+'</td><td class="mut">'+v.v+'</td><td>'+tgl(v.pro,'flipV('+i+')')+'</td><td>'+rowAct('videoM('+i+')','delV('+i+')')+'</td></tr>'}).join(''):'<tr><td colspan="7" class="empty">No videos found.</td></tr>')+'</tbody></table></div>';
+};
+function setVq(v){vq=v;R.videos()}
+function flipV(i){var v=S.videos[i];v.pro=v.pro?0:1;persist();toast(v.t+' is now '+(v.pro?'Pro':'Free'));R.videos()}
+function delV(i){confirmM('Delete the video “'+esc(S.videos[i].t)+'”? It will disappear from the app.',function(){S.videos.splice(i,1);persist();toast('Video deleted');R.videos()})}
+function videoM(i){var v=i==null?{t:'',cat:'Yoga',w:'Anjali Rao',d:'',lvl:'Beginner',pro:0,url:'',x:''}:S.videos[i];
+ openM('<h2>'+(i==null?'Add video':'Edit video')+'</h2><p class="ms">Paste a YouTube, Vimeo or Bunny link. The video plays inside the app.</p><div class="fg">'+
+  fld('f_t','Title',v.t,'text',null,true)+fld('f_url','Video link',v.url,'url',null,true)+
+  fld('f_cat','Category',v.cat,'select',['Yoga','Meditation','Pranayama','Sleep'])+fld('f_w','Instructor',v.w,'select',['Anjali Rao','Ravi Kumar','Meera Nair'])+
+  fld('f_lvl','Level',v.lvl,'select',['Beginner','Intermediate','All levels'])+fld('f_d','Length (mm:ss)',v.d)+
+  fld('f_x','Description',v.x||'','textarea',null,true)+
+  '<div class="full"><div class="up2" onclick="toast(\'Choose a thumbnail image (demo)\')">⬆ Upload thumbnail<small>JPG or PNG, 16:9 works best</small></div></div>'+sw('f_pro',v.pro)+'</div>'+
+  foot('saveV('+(i==null?'null':i)+')'))}
+function saveV(i){if(!need(['f_t','f_url']))return;var gs=[['#6FA38F','#3F7265'],['#E8B9A3','#C98A72'],['#F3C677','#D98E3E'],['#8E8CB8','#5A5990']];
+ var o={t:val('f_t'),url:val('f_url'),cat:val('f_cat'),w:val('f_w'),lvl:val('f_lvl'),d:val('f_d')||'10:00',pro:isOn('f_pro'),x:val('f_x')};
+ if(i==null){o.v='0';o.g=gs[Math.floor(Math.random()*gs.length)];S.videos.unshift(o)}else S.videos[i]=Object.assign(S.videos[i],o);
+ persist();closeM();toast(i==null?'Video added. It now appears in the app':'Video updated');R.videos()}
+
+/* ----- classes ----- */
+function fdate(c){var d=new Date(c.dt+'T'+c.tm);return d.toLocaleDateString('en',{day:'2-digit',month:'short',year:'numeric'})}
+R.classes=function(){
+ $('view').innerHTML='<div class="tb"><span class="cnt">'+S.classes.length+' classes · all times IST</span><button class="btn push" onclick="classM()">+ Schedule class</button></div>'+
+ '<div class="tw"><table><thead><tr><th>Class</th><th>Date &amp; time</th><th>Length</th><th>Zoom link</th><th>Status</th><th>Access</th><th style="text-align:right">Actions</th></tr></thead><tbody>'+
+ S.classes.map(function(c,i){var st=c.st==='Live'?'live':c.st==='Upcoming'?'up':'done';
+ return '<tr><td><div class="cell"><div class="th" style="background:linear-gradient(135deg,#4A8272,#2A554D)">🎥</div><div><b>'+esc(c.t)+'</b><small>'+esc(c.w)+' · '+c.lvl+'</small></div></div></td><td>'+fdate(c)+'<br><small class="mut">'+c.tm+'</small></td><td>'+c.dur+' min</td><td><span class="lnk" title="'+esc(c.z)+'">'+esc(c.z.replace('https://',''))+'</span><button class="btn sm ghost" style="margin-top:4px;padding:3px 10px" onclick="toast(\'Zoom link copied\')">Copy</button></td><td><span class="bdg '+st+'">'+(c.st==='Live'?'● ':'')+c.st+'</span></td><td>'+tgl(c.pro,'flipC('+i+')')+'</td><td>'+rowAct('classM('+i+')','delC('+i+')')+'</td></tr>'}).join('')+'</tbody></table></div>';
+};
+function flipC(i){var c=S.classes[i];c.pro=c.pro?0:1;persist();toast(c.t+' is now '+(c.pro?'Pro':'Free'));R.classes()}
+function delC(i){confirmM('Delete the class “'+esc(S.classes[i].t)+'”?',function(){S.classes.splice(i,1);persist();toast('Class deleted');R.classes()})}
+function classM(i){var c=i==null?{t:'',w:'Anjali Rao',dt:Store.iso(2),tm:'07:00',dur:45,lvl:'Beginner',pro:0,z:''}:S.classes[i];
+ openM('<h2>'+(i==null?'Schedule live class':'Edit class')+'</h2><p class="ms">Paste the Zoom meeting link. Members tap Join and are sent straight to Zoom.</p><div class="fg">'+
+  fld('f_t','Class title',c.t,'text',null,true)+fld('f_w','Instructor',c.w,'select',['Anjali Rao','Ravi Kumar','Meera Nair'])+fld('f_lvl','Level',c.lvl,'select',['Beginner','Intermediate','All levels'])+
+  fld('f_dt','Date',c.dt,'date')+fld('f_tm','Start time',c.tm,'time')+fld('f_dur','Length (minutes)',c.dur,'number')+
+  fld('f_z','Zoom link',c.z,'url',null,true)+fld('f_st','Status (Live = shown as Live now in the app)',c.st||'Upcoming','select',['Upcoming','Live','Completed'],true)+sw('f_pro',c.pro)+'</div>'+foot('saveC('+(i==null?'null':i)+')'))}
+function saveC(i){if(!need(['f_t','f_z','f_dt','f_tm']))return;
+ var o={t:val('f_t'),w:val('f_w'),lvl:val('f_lvl'),dt:val('f_dt'),tm:val('f_tm'),dur:+val('f_dur')||45,z:val('f_z'),pro:isOn('f_pro'),st:val('f_st')||'Upcoming'};
+ if(i==null)S.classes.push(o);else{S.classes[i]=o}
+ S.classes.sort(function(a,b){return (a.dt+a.tm)<(b.dt+b.tm)?-1:1});persist();closeM();toast(i==null?'Class scheduled. It now appears in the app':'Class updated');R.classes()}
+
+/* ----- gallery ----- */
+R.gallery=function(){
+ var list=S.photos.filter(function(p){return galAl==='All'||p.al===galAl});
+ $('view').innerHTML='<div class="tb"><div class="seg">'+['All'].concat(S.albums).map(function(a){return '<button class="'+(galAl===a?'on':'')+'" onclick="galAl=\''+a+'\';R.gallery()">'+a+'</button>'}).join('')+'</div><span class="cnt">'+list.length+' photos</span>'+
+ '<button class="btn ghost push" onclick="albumM()">+ New album</button><button class="btn" onclick="photoM()">+ Upload photos</button></div>'+
+ (list.length?'<div class="gal">'+list.map(function(p){var i=S.photos.indexOf(p);return '<div class="gp" style="'+grad(p.g)+'"><div class="em">'+p.e+'</div><button class="x" title="Delete" onclick="delP('+i+')">✕</button><div class="cp">'+esc(p.c)+'<small>'+p.al+'</small></div></div>'}).join('')+'</div>':'<div class="card empty">No photos in this album yet.</div>');
+};
+function delP(i){confirmM('Delete this photo from the gallery?',function(){S.photos.splice(i,1);persist();toast('Photo deleted');R.gallery()})}
+function albumM(){openM('<h2>New album</h2><p class="ms">Albums appear as tabs in the app gallery.</p>'+fld('f_a','Album name','')+foot('saveAl()'),true)}
+function saveAl(){if(!need(['f_a']))return;S.albums.push(val('f_a'));persist();closeM();toast('Album created');R.gallery()}
+function photoM(){openM('<h2>Upload photos</h2><p class="ms">Photos show in the app gallery for everyone.</p><div class="fg">'+
+ '<div class="full"><div class="up2" onclick="toast(\'Choose image files (demo)\')">⬆ Drop photos here or click to browse<small>JPG or PNG, up to 5 MB each</small></div></div>'+
+ fld('f_c','Caption','')+fld('f_al','Album',galAl==='All'?S.albums[0]:galAl,'select',S.albums)+'</div>'+foot('saveP()'))}
+function saveP(){if(!need(['f_c']))return;var gs=[['#F3C677','#D98E3E'],['#9BC2B2','#5B8C7A'],['#E8B9A3','#C98A72'],['#8E8CB8','#5A5990']];
+ S.photos.unshift({c:val('f_c'),al:val('f_al'),g:gs[Math.floor(Math.random()*gs.length)],e:'📷'});persist();closeM();toast('Photo uploaded. It now appears in the app');R.gallery()}
+
+/* ---------------- start ---------------- */
+(function(){var h=location.hash.replace('#/','');var p=h.split('?'),k=p[0],q=p[1];
+ if(k&&k!=='login'&&R[k]){$('login').classList.add('hide');$('app').classList.remove('hide');go(k);
+  if(q==='add'){({asanas:asanaM,videos:videoM,classes:classM,gallery:photoM})[k]()}
+  if(q==='pro'){uf='Pro';R.users()}}
+})();
+</script>
+</body></html>
