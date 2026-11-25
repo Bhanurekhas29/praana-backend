@@ -9,6 +9,8 @@ from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
+from django.templatetags.static import static
+from django.urls import reverse_lazy
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -18,7 +20,7 @@ def env_bool(name, default=False):
 
 
 # ---------------------------------------------------------------- core
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
+SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-secret-key-change-me-0123456789-abcdef")
 DEBUG = env_bool("DEBUG", True)
 
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()]
@@ -29,6 +31,7 @@ if RENDER_HOST:
     CSRF_TRUSTED_ORIGINS = [f"https://{RENDER_HOST}"]
 
 INSTALLED_APPS = [
+    "unfold",  # the admin look (must come before django.contrib.admin)
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -38,6 +41,7 @@ INSTALLED_APPS = [
     # third party
     "rest_framework",
     "rest_framework_simplejwt",
+    "rest_framework_simplejwt.token_blacklist",  # lets logout cancel a refresh token
     "corsheaders",
     "anymail",
     # Praana apps
@@ -68,7 +72,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -110,14 +114,33 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
+    # Login, register and password-reset views use the "auth" limit (slows down password guessing).
+    "DEFAULT_THROTTLE_RATES": {"auth": "30/min"},
 }
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(hours=1),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=30),
+    "ROTATE_REFRESH_TOKENS": True,       # each refresh gives a new refresh token ...
+    "BLACKLIST_AFTER_ROTATION": True,    # ... and cancels the old one
 }
+
+# Demo payments: "paying" just starts the plan, with no real money. Fine on a laptop (DEBUG is on),
+# but it must stay OFF on a real server until Razorpay is connected, so it needs DEMO_PAYMENTS=1 there.
+DEMO_PAYMENTS = env_bool("DEMO_PAYMENTS", DEBUG)
+
+# Live classes: the Join button turns on this many minutes before the start
+LIVE_JOIN_EARLY_MINUTES = int(os.environ.get("LIVE_JOIN_EARLY_MINUTES", "10"))
+
+# Password reset: the email links to SITE_URL/reset-password/, which opens the app
+# (APP_DEEP_LINK) or lets the member set the password on the web page.
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24  # reset links work for 24 hours
+SITE_URL = os.environ.get("SITE_URL") or (f"https://{RENDER_HOST}" if RENDER_HOST else "http://localhost:8000")
+APP_DEEP_LINK = os.environ.get("APP_DEEP_LINK", "praana://reset-password")
 
 # The React Native app does not need CORS. This is for a future web admin or web app.
 CORS_ALLOWED_ORIGINS = [o.strip() for o in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",") if o.strip()]
+# While developing, let the web preview of the app (http://localhost:8081) call the API. Off on a real server.
+CORS_ALLOW_ALL_ORIGINS = DEBUG and not CORS_ALLOWED_ORIGINS
 
 # ---------------------------------------------------------------- time
 LANGUAGE_CODE = "en-us"
@@ -125,6 +148,72 @@ TIME_ZONE = "Asia/Kolkata"  # shown in IST ...
 USE_TZ = True               # ... but stored in UTC in MySQL
 
 # ---------------------------------------------------------------- static and media files
+# ---- Admin look (Unfold) in Praana's colours
+def _admin_link(name):
+    return reverse_lazy(f"admin:{name}_changelist")
+
+
+UNFOLD = {
+    "SITE_TITLE": "Praana admin",
+    "SITE_HEADER": "Praana",
+    "SITE_SUBHEADER": "Admin panel",
+    "SITE_URL": None,
+    "SITE_ICON": lambda request: static("praana/logo.png"),
+    "SITE_FAVICONS": [{"rel": "icon", "sizes": "32x32", "type": "image/png", "href": lambda request: static("praana/favicon.png")}],
+    "BORDER_RADIUS": "12px",
+    "DASHBOARD_CALLBACK": "core.dashboard.dashboard_callback",
+    "STYLES": [lambda request: static("praana/admin.css")],
+    "SCRIPTS": [lambda request: static("praana/admin.js")],
+    "COMMAND": {"search_models": True, "show_history": True},
+    "SHOW_HISTORY": True,
+    "COLORS": {
+        "primary": {
+            "50": "#f1f6f3", "100": "#e3eee8", "200": "#c7ddd2", "300": "#a3c4b4", "400": "#7ca892",
+            "500": "#5e8c79", "600": "#4a7261", "700": "#3d5c4f", "800": "#334a41", "900": "#2b3d37", "950": "#16221e",
+        },
+    },
+    "SIDEBAR": {
+        "show_search": False,  # the search box lives in the top bar instead
+        "show_all_applications": False,
+        "navigation": [
+            {
+                "title": "Members",
+                "items": [
+                    {"title": "Members", "icon": "group", "link": _admin_link("accounts_user")},
+                    {"title": "Subscriptions", "icon": "workspace_premium", "link": _admin_link("plans_subscription")},
+                    {"title": "Payments", "icon": "payments", "link": _admin_link("plans_payment")},
+                    {"title": "Plans", "icon": "sell", "link": _admin_link("plans_plan")},
+                ],
+            },
+            {
+                "title": "Content",
+                "items": [
+                    {"title": "Asanas", "icon": "self_improvement", "link": _admin_link("catalog_asana")},
+                    {"title": "Asana categories", "icon": "category", "link": _admin_link("catalog_asanacategory")},
+                    {"title": "Benefits", "icon": "spa", "link": _admin_link("catalog_benefit")},
+                    {"title": "Videos", "icon": "play_circle", "link": _admin_link("catalog_video")},
+                    {"title": "Video categories", "icon": "video_library", "link": _admin_link("catalog_videocategory")},
+                    {"title": "Instructors", "icon": "person", "link": _admin_link("catalog_instructor")},
+                    {"title": "Live classes", "icon": "videocam", "link": _admin_link("live_liveclass")},
+                    {"title": "Albums", "icon": "photo_album", "link": _admin_link("gallery_album")},
+                    {"title": "Photos", "icon": "photo_library", "link": _admin_link("gallery_photo")},
+                ],
+            },
+            {
+                "title": "Activity",
+                "items": [
+                    {"title": "Practice log", "icon": "timeline", "link": _admin_link("activity_practicelog")},
+                    {"title": "Badges", "icon": "military_tech", "link": _admin_link("activity_badge")},
+                    {"title": "Member badges", "icon": "emoji_events", "link": _admin_link("activity_userbadge")},
+                    {"title": "Video progress", "icon": "hourglass_bottom", "link": _admin_link("activity_videoprogress")},
+                    {"title": "Favourite asanas", "icon": "favorite", "link": _admin_link("activity_favoriteasana")},
+                    {"title": "Favourite videos", "icon": "favorite", "link": _admin_link("activity_favoritevideo")},
+                ],
+            },
+        ],
+    },
+}
+
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"

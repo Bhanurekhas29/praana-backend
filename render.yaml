@@ -18,6 +18,8 @@ services:
         generateValue: true
       - key: DATABASE_URL
         sync: false          # paste your MySQL URL in the Render dashboard
+      - key: DEMO_PAYMENTS
+        value: "0"          # set to 1 ONLY for a client demo: it lets anyone start a plan without paying
       - key: DEFAULT_FROM_EMAIL
         sync: false
       - key: BREVO_API_KEY

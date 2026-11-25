@@ -2,8 +2,9 @@ from datetime import timedelta
 
 from django.contrib import admin, messages
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from django.utils import timezone
+from unfold.admin import ModelAdmin, StackedInline
+from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
 from plans.models import Plan, Subscription
 
@@ -23,16 +24,17 @@ class ChangeUserForm(UserChangeForm):
         fields = "__all__"
 
 
-class SettingsInline(admin.StackedInline):
+class SettingsInline(StackedInline):
     model = UserSettings
     extra = 0
     can_delete = False
 
 
 @admin.register(User)
-class UserAdmin(BaseUserAdmin):
+class UserAdmin(BaseUserAdmin, ModelAdmin):
     form = ChangeUserForm
     add_form = AddUserForm
+    change_password_form = AdminPasswordChangeForm
     ordering = ("-date_joined",)
     list_display = ("email", "name", "plan", "date_joined", "last_login", "is_active")
     list_filter = ("is_active", "is_staff")

@@ -6,6 +6,10 @@ from django.utils import timezone
 class UserManager(BaseUserManager):
     use_in_migrations = True
 
+    def get_by_natural_key(self, email):
+        """Sign in by email without caring about capital letters (ASHA@x.com = asha@x.com)."""
+        return self.get(email__iexact=email.strip())
+
     def create_user(self, email, password=None, **extra):
         if not email:
             raise ValueError("An email address is required")

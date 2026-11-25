@@ -16,68 +16,95 @@ Every asana, video and live class has `access: "free"` or `"pro"`.
 
 ## Member app
 
-### Account
+### Account  (built, Step 1 and Step 4)
 | Method | Path | What it does |
 |---|---|---|
-| POST | `/auth/register` | Create account (name, email, password). Returns token |
-| POST | `/auth/login` | Email and password. Returns token and user |
-| POST | `/auth/logout` | Delete the current token |
-| POST | `/auth/forgot-password` | Send the reset email through Brevo |
-| POST | `/auth/reset-password` | Set new password with the token |
-| GET | `/me` | Profile, plan (`free` or `pro`), trial end date |
-| PUT | `/me` | Edit name and email |
-| GET | `/me/stats` | Minutes, streak, classes joined, 7-day chart |
-| GET | `/me/badges` | Earned and locked badges |
-| GET | `/me/settings` · PUT | Reminder switches |
+| POST | `/auth/register/` | Create account (name, email, password). Returns tokens and the user |
+| POST | `/auth/login/` | Email and password. Returns tokens and the user |
+| POST | `/auth/refresh/` | New access and refresh tokens |
+| POST | `/auth/logout/` | Cancel the refresh token |
+| POST | `/auth/forgot-password/` | Send the reset email through Brevo |
+| POST | `/auth/reset-password/` | Set new password with the token |
+| GET | `/me/` | Profile, plan (`free` or `pro`), `pro_until`, trial end date |
+| PUT, PATCH | `/me/` | Edit name, email and phone |
+| GET | `/me/stats/` | `total_minutes`, `today_minutes`, `week_minutes`, `classes_joined`, `streak` (`current`, `longest`, `practiced_today`), and `week`: seven Mon to Sun entries with `minutes`, `is_today`, `is_future` |
+| GET | `/me/badges/` | Every badge with `earned` and `earned_at` |
+| GET, PUT, PATCH | `/me/settings/` | `class_reminders`, `daily_reminder`, `daily_reminder_time` (HH:MM) |
 
-### Home
+Streak rule: days in a row counted back from today. If today is not practised yet, yesterday still counts, so a streak is only lost after a whole missed day. All days are Indian days.
+
+Badges are given automatically when a practice is logged: `first_breath` (first practice), `streak_3`, `streak_7`, `early_bird` (practice logged before 7 AM IST), `classes_10`, `zen_master` (1000 minutes).
+
+### Home  (built, Step 4)
 | Method | Path | What it does |
 |---|---|---|
-| GET | `/home` | One call for the Home screen: next 3 classes, 4 asanas, 3 videos, 3 photos, streak |
+| GET | `/home/` | One call for the Home screen: `user`, `plan`, `streak` (with the week bars), the next 3 `live_classes` (on now or coming, not cancelled), 4 `asanas`, 3 `videos` (featured first), 3 `photos`. Locks work as everywhere else |
 
-### Asanas
+### Asanas  (built, Step 2)
 | Method | Path | What it does |
 |---|---|---|
-| GET | `/asanas?category=&q=&access=` | Library grid and search. Each item has `locked` |
-| GET | `/asanas/{id}` | Detail with steps, benefits, safety tip. `403` if locked |
-| GET | `/asana-categories` | Filter chips |
+| GET | `/asanas/?category=&q=&access=&limit=&offset=` | Library grid and search. Each item has `locked`. `category` is an id or a name. `q` searches English and Sanskrit names |
+| GET | `/asanas/{id}/` | Detail with steps (in order), benefits, safety tip. `403 pro_required` if locked |
+| GET | `/asana-categories/` | Filter chips, each with the number of published poses |
 
-### Videos
+### Videos  (built, Step 2)
 | Method | Path | What it does |
 |---|---|---|
-| GET | `/videos?category=&q=&access=` | Library, featured video, continue watching |
-| GET | `/videos/{id}` | Detail with `video_url`. `403` if locked |
-| POST | `/videos/{id}/progress` | Save `seconds_watched` and `completed` |
-| GET | `/video-categories` | Filter chips |
+| GET | `/videos/?category=&q=&access=&limit=&offset=` | Library. `q` searches title, instructor and category. The list never contains video links |
+| GET | `/videos/featured/` | The banner video (`data: null` if none) |
+| GET | `/videos/continue-watching/` | This member's unfinished videos, newest first, with `seconds_watched` and `percent` |
+| GET | `/videos/{id}/` | Detail with `video_url`, `provider`, saved position, and 3 `up_next` videos. `403 pro_required` if locked |
+| POST | `/videos/{id}/progress/` | `{seconds_watched, completed}`. Remembers the position. Counts a view the first time a member plays it. Marks it complete at 95% |
+| GET | `/video-categories/` | Filter chips |
 
-### Live classes
+List answers look like `{ "data": [...], "meta": { "total", "free", "limit", "offset" } }`. `limit` defaults to 50 (at most 100). `free` counts all free items that match the filters.
+
+### Live classes  (built, Step 3)
 | Method | Path | What it does |
 |---|---|---|
-| GET | `/live-classes?from=&to=` | Classes for the 7-day strip |
-| GET | `/live-classes/{id}` | Includes `zoom_url`. `403` if locked |
+| GET | `/live-classes/?from=YYYY-MM-DD&to=YYYY-MM-DD` | Classes for the 7-day strip. Days are Indian days and both ends are included. With no dates: today and the next 6 days. At most 31 days. `meta` has `from`, `to`, `total`, `free` |
+| GET | `/live-classes/{id}/` | One class. `403 pro_required` if locked |
 
-The app opens `zoom_url` in the browser or Zoom app. Nothing else happens in the app.
+Each class has `status` (`upcoming`, `live`, `completed`, `cancelled`), `ends_at`, `locked`, `can_join`, `join_opens_at` and `zoom_url`. Times carry the +05:30 offset.
 
-### Gallery
+- `zoom_url` is `null` for a locked Pro class and for a cancelled class. It is never sent for a locked class, in the list or in the detail.
+- `can_join` is true from 10 minutes before the start until the class ends, for classes the member may open. The 10 minutes comes from `LIVE_JOIN_EARLY_MINUTES`.
+- The app opens `zoom_url` in the browser or the Zoom app. Nothing else happens in the app.
+
+### Gallery  (built, Step 3)
 | Method | Path | What it does |
 |---|---|---|
-| GET | `/albums` | Album tabs with photo counts |
-| GET | `/photos?album=` | Photos. Open to everyone |
+| GET | `/albums/` | Album tabs with photo counts (empty albums included, with `count: 0`) |
+| GET | `/photos/?album=&limit=&offset=` | Photos, `album` is an id or a name. Same for Free and Pro members. A photo with no file has `image: null` |
 
-### Favourites and practice
+### Favourites and practice  (built, Step 4)
 | Method | Path | What it does |
 |---|---|---|
-| GET | `/me/favorites` | Saved videos and asanas |
-| POST | `/me/favorites` | `{ item_type, item_id }` |
-| DELETE | `/me/favorites/{type}/{id}` | Remove |
-| POST | `/me/practice` | Log a practice (minutes, source). Updates streak and badges |
+| GET | `/me/favorites/` | `{ videos: [...], asanas: [...] }`, newest first, with `locked` flags |
+| POST | `/me/favorites/` | `{ item_type: "video"|"asana", item_id }`. `201` when saved, `200` if it already was |
+| DELETE | `/me/favorites/{video|asana}/{id}/` | Remove. `204` even if it was not saved |
+| POST | `/me/practice/` | Log a practice. Returns the record, updated `stats`, and any `new_badges` |
 
-### Plans
+The video and asana detail pages now include `is_favorite`.
+
+Practice rules: `kind` is `video`, `asana`, `live_class` or `breathing`, and it needs the matching `video_id`, `asana_id` or `live_class_id` (breathing needs none). `minutes` is 1 to 240. `practiced_on` defaults to today and can go back at most 7 days, never forward. A day cannot add up to more than 24 hours. A locked item gives `403 pro_required`. A live class can be logged only after it has started (or within the join window) and only once.
+
+### Plans and subscriptions  (built, Step 5)
 | Method | Path | What it does |
 |---|---|---|
-| GET | `/plans` | Monthly, quarterly, yearly with prices |
-| POST | `/subscriptions` | Start a plan and free trial. **Demo:** just makes the member Pro. **Later:** Razorpay checkout |
-| POST | `/subscriptions/cancel` | Stop renewal |
+| GET | `/plans/` | The plan cards: `price` (a number), `months`, `price_per_month`, `savings_percent`, `is_best_value`, `trial_days`. `meta.trial_available` says whether this member can still use the free trial |
+| GET | `/subscriptions/` | This member's plan history, newest first |
+| GET | `/subscriptions/current/` | The running plan, or `data: null` (for the Manage plan screen) |
+| POST | `/subscriptions/` | `{ "plan": "yearly" }` (code or id). Starts the plan. `201` with `subscription` and `user` |
+| POST | `/subscriptions/cancel/` | Stops renewal. Pro stays until the end of the period already covered. Cancelling twice is fine |
+
+Rules:
+- **Savings** are measured against the Monthly plan: a 90-day plan counts as 3 months, a 365-day plan as 12. Yearly 1999 is about 167 a month, 44% less than 299.
+- **Free trial:** only a member who has never had any plan gets it. The trial days come first, then the paid period (`current_period_end` = trial end + plan length). Nothing is charged during the trial.
+- **One plan at a time:** starting a plan while one is running gives `409 already_subscribed` (this also stops a double tap creating two). A cancelled plan counts as running until it ends.
+- **Status** (`trialing`, `active`, `cancelled`, `expired`) is worked out from the dates.
+- **Demo payments:** until Razorpay is connected, subscribing just starts the plan. This is on by default on a laptop and **off on a real server** (`503 payments_unavailable`) unless `DEMO_PAYMENTS=1` is set on purpose. Without that switch, a deployed server would hand out free Pro to everyone.
+- **Razorpay (later):** `POST /subscriptions/` will create the checkout, and a webhook will start or end the plan.
 
 ## Admin panel
 

@@ -21,3 +21,9 @@ Thumbs.db
 
 # Local demo helpers
 design-mockups/_backup/
+
+# Frontend env files (never commit)
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+frontend/expo-env.d.ts

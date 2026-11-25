@@ -1,0 +1,70 @@
+{% extends 'admin/base.html' %}
+
+{% load i18n %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="pz-dash">
+    <div class="pz-hello">
+        <h2>Hello, {{ request.user.name|default:request.user.email }}</h2>
+        <p>Here is how Praana is doing today.</p>
+    </div>
+
+    <div class="pz-grid pz-grid-4">
+        {% for c in pz_cards %}
+        <a class="pz-stat pz-{{ c.tone }}" href="{% url c.url %}">
+            <span class="pz-stat-icon material-symbols-outlined">{{ c.icon }}</span>
+            <span class="pz-stat-label">{{ c.label }}</span>
+            <span class="pz-stat-value">{{ c.value }}</span>
+            <span class="pz-stat-note">{{ c.note }}</span>
+        </a>
+        {% endfor %}
+    </div>
+
+    <h3 class="pz-h">Content</h3>
+    <div class="pz-grid pz-grid-4">
+        {% for c in pz_content %}
+        <div class="pz-tile pz-{{ c.tone }}-soft">
+            <a class="pz-tile-top" href="{% url c.url %}">
+                <span class="pz-tile-icon pz-{{ c.tone }} material-symbols-outlined">{{ c.icon }}</span>
+                <span class="pz-tile-value">{{ c.value }}</span>
+                <span class="pz-tile-label">{{ c.label }}</span>
+            </a>
+            <a class="pz-tile-add pz-{{ c.tone }}" href="{% url c.add %}"><span class="material-symbols-outlined">add</span> Add</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="pz-grid pz-grid-2">
+        <div class="pz-panel">
+            <h3 class="pz-h">New members</h3>
+            {% for m in pz_recent_members %}
+            <a class="pz-row" href="{% url 'admin:accounts_user_change' m.pk %}">
+                <span class="pz-avatar">{{ m.name|default:m.email|slice:":1"|upper }}</span>
+                <span class="pz-row-main"><b>{{ m.name|default:m.email }}</b><small>{{ m.email }}</small></span>
+                <span class="pz-chip {% if m.is_pro %}pz-gold{% else %}pz-sage{% endif %}">{% if m.is_pro %}Pro{% else %}Free{% endif %}</span>
+            </a>
+            {% empty %}
+            <p class="pz-empty">No members yet.</p>
+            {% endfor %}
+        </div>
+        <div class="pz-panel">
+            <h3 class="pz-h">Coming up</h3>
+            {% for c in pz_upcoming %}
+            <a class="pz-row" href="{% url 'admin:live_liveclass_change' c.pk %}">
+                <span class="pz-avatar pz-sky">{{ c.starts_at|date:"d" }}</span>
+                <span class="pz-row-main"><b>{{ c.title }}</b><small>{{ c.starts_at|date:"D, H:i" }} IST{% if c.instructor %} - {{ c.instructor.name }}{% endif %}</small></span>
+                <span class="pz-chip {% if c.access == 'pro' %}pz-gold{% else %}pz-sage{% endif %}">{{ c.get_access_display }}</span>
+            </a>
+            {% empty %}
+            <p class="pz-empty">No live classes scheduled.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
