@@ -23,6 +23,12 @@ class PaymentsUnavailable(APIException):
     default_code = "payments_unavailable"
 
 
+class EmailNotVerified(APIException):
+    status_code = 403
+    default_code = "email_not_verified"
+    default_detail = {"error": "email_not_verified", "message": "Please verify your email first."}
+
+
 class AlreadySubscribed(APIException):
     status_code = 409
     default_code = "already_subscribed"
@@ -73,6 +79,8 @@ class SubscriptionListView(APIView):
         # off on a real server unless DEMO_PAYMENTS=1 is set on purpose.
         if not settings.DEMO_PAYMENTS:
             raise PaymentsUnavailable()
+        if not request.user.email_verified:
+            raise EmailNotVerified()  # one free trial per real email
 
         serializer = SubscribeSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)

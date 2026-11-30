@@ -36,14 +36,14 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     add_form = AddUserForm
     change_password_form = AdminPasswordChangeForm
     ordering = ("-date_joined",)
-    list_display = ("email", "name", "plan", "date_joined", "last_login", "is_active")
-    list_filter = ("is_active", "is_staff")
+    list_display = ("email", "name", "plan", "date_joined", "last_login", "email_verified", "is_active")
+    list_filter = ("is_active", "is_staff", "email_verified")
     search_fields = ("email", "name")
     inlines = [SettingsInline]
     fieldsets = (
         (None, {"fields": ("email", "password")}),
         ("Profile", {"fields": ("name", "phone", "avatar")}),
-        ("Access", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
+        ("Access", {"fields": ("email_verified", "is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
         ("Dates", {"fields": ("last_login", "date_joined")}),
     )
     add_fieldsets = ((None, {"classes": ("wide",), "fields": ("email", "name", "password1", "password2")}),)

@@ -48,6 +48,8 @@ export const api = {
   },
   forgotPassword: (email: string) => client.post<{ detail: string }>('/auth/forgot-password/', { email: email.trim() }, { auth: false }),
   resetPassword: (input: { uid: string; token: string; password: string }) => client.post<{ detail: string }>('/auth/reset-password/', input, { auth: false }),
+  sendEmailCode: () => client.post<{ detail: string }>('/auth/email-code/', {}),
+  verifyEmail: (code: string) => client.post<{ user: User }>('/auth/verify-email/', { code: code.trim() }),
   me: () => client.get<User>('/me/'),
   updateMe: (input: Partial<Pick<User, 'name' | 'email' | 'phone'>>) => client.patch<User>('/me/', input),
 

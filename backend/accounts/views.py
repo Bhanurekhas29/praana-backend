@@ -12,6 +12,7 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
+from . import verification
 from .emails import send_password_reset_email
 from .serializers import (
     ForgotPasswordSerializer, LoginSerializer, LogoutSerializer, RegisterSerializer,
@@ -36,6 +37,10 @@ class RegisterView(AuthThrottleMixin, APIView):
         serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
+        try:
+            verification.send_code(user)
+        except Exception:  # sign-up still works; the member can ask for the code again
+            log.exception("Could not send the verification code")
         data = tokens_for(user)
         data["user"] = UserSerializer(user, context={"request": request}).data
         return Response(data, status=status.HTTP_201_CREATED)
@@ -79,8 +84,49 @@ class MeView(generics.RetrieveUpdateAPIView):
     def update(self, request, *args, **kwargs):
         serializer = UpdateMeSerializer(self.get_object(), data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
+        old_email = self.get_object().email
         user = serializer.save()
+        if user.email != old_email:  # a new address has to be proven again
+            user.email_verified = False
+            user.save(update_fields=["email_verified"])
+            try:
+                verification.send_code(user, skip_wait=True)
+            except Exception:
+                log.exception("Could not send the verification code")
         return Response(UserSerializer(user, context={"request": request}).data)
+
+
+class SendEmailCodeView(APIView):
+    """POST /auth/email-code/  ->  emails a new 6-digit code (at most one a minute)."""
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        if request.user.email_verified:
+            return Response({"detail": "Your email is already verified.", "user": UserSerializer(request.user, context={"request": request}).data})
+        try:
+            verification.send_code(request.user)
+        except verification.TooSoon as soon:
+            return Response({"error": "too_soon", "message": f"Please wait {soon.wait} seconds before asking for another code.", "wait": soon.wait},
+                            status=status.HTTP_429_TOO_MANY_REQUESTS)
+        except Exception:
+            log.exception("Could not send the verification code")
+            return Response({"error": "email_failed", "message": "We could not send the email. Please try again in a moment."},
+                            status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        return Response({"detail": f"We sent a 6-digit code to {request.user.email}."})
+
+
+class VerifyEmailView(APIView):
+    """POST /auth/verify-email/  {code}  ->  marks the email verified and returns the member."""
+    permission_classes = [IsAuthenticated]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth"
+
+    def post(self, request):
+        code = str(request.data.get("code", ""))
+        if not request.user.email_verified and not verification.check_code(request.user, code):
+            return Response({"error": "wrong_code", "message": "That code is wrong or has expired. Check it, or ask for a new one."},
+                            status=status.HTTP_400_BAD_REQUEST)
+        return Response({"user": UserSerializer(request.user, context={"request": request}).data})
 
 
 class MeSettingsView(generics.RetrieveUpdateAPIView):

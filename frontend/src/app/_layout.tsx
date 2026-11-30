@@ -8,6 +8,7 @@ import { Image, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AuthProvider, useAuth } from '@/auth/AuthContext';
+import { VerifyEmail } from '@/components/VerifyEmail';
 import { AppText, Button, Centered, Loading } from '@/components/ui';
 
 SplashScreen.preventAutoHideAsync();
@@ -41,7 +42,7 @@ export default function RootLayout() {
 
 /** Shows the right screens for the member's state: signed in, signed out, or checking. */
 function Gate() {
-  const { status, retry } = useAuth();
+  const { status, user, retry } = useAuth();
 
   if (status === 'loading') return <Loading />;
 
@@ -55,6 +56,9 @@ function Gate() {
       </Centered>
     );
   }
+
+  // A new member (or one who changed their email) must enter the 6-digit code before using the app.
+  if (status === 'signedIn' && user && !user.email_verified) return <VerifyEmail />;
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
@@ -75,6 +79,9 @@ function Gate() {
       </Stack.Protected>
       {/* opened from the password reset email (praana://reset-password?uid=..&token=..), signed in or not */}
       <Stack.Screen name="reset-password" />
+      {/* the legal pages open from the sign-up screen and from Profile, so they are always available */}
+      <Stack.Screen name="terms" />
+      <Stack.Screen name="privacy" />
     </Stack>
   );
 }

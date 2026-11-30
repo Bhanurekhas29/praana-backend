@@ -12,6 +12,7 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  email_verified: boolean;
   phone: string;
   avatar: string | null;
   date_joined: string;

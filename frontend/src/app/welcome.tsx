@@ -3,7 +3,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText, Button } from '@/components/ui';
-import { colors, space } from '@/theme';
+import { colors, fonts, space } from '@/theme';
 
 export default function Welcome() {
   const router = useRouter();
@@ -24,6 +24,12 @@ export default function Welcome() {
         </AppText>
         <Button title="Create an account" onPress={() => router.push('/register')} />
         <Button title="Log in" variant="secondary" onPress={() => router.push('/login')} style={{ marginTop: space.md }} />
+        <AppText variant="small" style={{ textAlign: 'center', marginTop: space.lg, lineHeight: 19 }}>
+          By continuing you agree to our{' '}
+          <AppText variant="small" accessibilityRole="link" style={{ fontFamily: fonts.bold, color: colors.forest, textDecorationLine: 'underline' }} onPress={() => router.push('/terms')}>Terms</AppText>
+          {' '}and{' '}
+          <AppText variant="small" accessibilityRole="link" style={{ fontFamily: fonts.bold, color: colors.forest, textDecorationLine: 'underline' }} onPress={() => router.push('/privacy')}>Privacy Policy</AppText>.
+        </AppText>
       </SafeAreaView>
     </View>
   );

@@ -27,7 +27,7 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env        # then set DATABASE_URL and SECRET_KEY
 python manage.py migrate
-python manage.py seed_demo    # loads database/data.json
+python manage.py seed_demo    # loads database/data.json (in this backend folder)
 python manage.py createsuperuser
 python manage.py runserver
 ```

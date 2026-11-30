@@ -1,5 +1,5 @@
 """
-Load the demo data from database/data.json.
+Load the demo data from backend/database/data.json.
 
     python manage.py seed_demo
 
@@ -28,11 +28,11 @@ LEVELS = {label: value for value, label in Level.choices}
 
 
 class Command(BaseCommand):
-    help = "Load the demo data from database/data.json"
+    help = "Load the demo data from backend/database/data.json"
 
     @transaction.atomic
     def handle(self, *args, **options):
-        path = settings.BASE_DIR.parent / "database" / "data.json"
+        path = settings.BASE_DIR / "database" / "data.json"
         d = json.loads(path.read_text(encoding="utf8"))
         now = timezone.now()
         today = timezone.localdate()
@@ -51,7 +51,7 @@ class Command(BaseCommand):
             VideoCategory.objects.update_or_create(name=name, defaults=dict(sort_order=n))
 
         for u in d["users"]:
-            user, created = User.objects.get_or_create(email=u["email"], defaults=dict(name=u["name"]))
+            user, created = User.objects.get_or_create(email=u["email"], defaults=dict(name=u["name"], email_verified=True))
             if created:
                 user.set_password(u["password"])
                 user.date_joined = now - timedelta(days=u.get("joined_days_ago", 0))

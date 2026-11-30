@@ -14,6 +14,7 @@ BASE = "/api/v1"
 
 
 def make_user(email="asha@example.com", password=STRONG, **extra):
+    extra.setdefault("email_verified", True)
     return User.objects.create_user(email=email, password=password, name=extra.pop("name", "Asha"), **extra)
 
 

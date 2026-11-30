@@ -5,7 +5,9 @@ import { View } from 'react-native';
 import { ApiError } from '@/api';
 import { useAuth } from '@/auth/AuthContext';
 import { AuthLogo, AppText, Button, Checkbox, ErrorBanner, LinkText, Screen, TextField } from '@/components/ui';
-import { space } from '@/theme';
+import { colors, fonts, space } from '@/theme';
+
+const linkStyle = { fontFamily: fonts.bold, color: colors.forest, textDecorationLine: 'underline' as const };
 
 type Errors = { name?: string; email?: string; password?: string; terms?: string };
 
@@ -59,7 +61,12 @@ export default function Register() {
         secure autoCapitalize="none" autoComplete="new-password" textContentType="newPassword" />
 
       <Checkbox checked={agreed} onChange={setAgreed}>
-        <AppText variant="small" style={{ opacity: 0.85, lineHeight: 19 }}>I agree to Praana's Terms &amp; Conditions and acknowledge the Privacy Policy.</AppText>
+        <AppText variant="small" style={{ opacity: 0.85, lineHeight: 19 }}>
+          I agree to Praana's{' '}
+          <AppText variant="small" accessibilityRole="link" style={linkStyle} onPress={(e) => { e?.stopPropagation?.(); router.push('/terms'); }}>Terms &amp; Conditions</AppText>
+          {' '}and acknowledge the{' '}
+          <AppText variant="small" accessibilityRole="link" style={linkStyle} onPress={(e) => { e?.stopPropagation?.(); router.push('/privacy'); }}>Privacy Policy</AppText>.
+        </AppText>
       </Checkbox>
       {!!errors.terms && <AppText variant="small" style={{ color: '#C4553F', marginTop: 6, opacity: 1 }}>{errors.terms}</AppText>}
 

@@ -27,7 +27,7 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ("id", "name", "email", "phone", "avatar", "date_joined")
+        fields = ("id", "name", "email", "email_verified", "phone", "avatar", "date_joined")
         read_only_fields = fields
 
     def to_representation(self, user):

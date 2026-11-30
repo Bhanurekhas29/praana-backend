@@ -15,7 +15,7 @@ SOON = timedelta(seconds=30)  # allowed wobble when comparing "now + N days"
 
 
 def member(email="free@example.com"):
-    return User.objects.create_user(email=email, password="Lotus-Flow-2026", name="Member")
+    return User.objects.create_user(email=email, password="Lotus-Flow-2026", name="Member", email_verified=True)
 
 
 class PlanTestCase(APITestCase):
