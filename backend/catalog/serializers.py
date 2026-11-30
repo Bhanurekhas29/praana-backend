@@ -79,24 +79,24 @@ class VideoListSerializer(LockedMixin, serializers.ModelSerializer):
     level_label = serializers.CharField(source="get_level_display")
     duration_text = serializers.SerializerMethodField()
     thumbnail = serializers.ImageField(read_only=True)
+    provider = serializers.CharField(read_only=True)  # "youtube", "vimeo", "bunny" or "other": only the name, never the link
 
     class Meta:
         model = Video
         fields = ("id", "title", "category", "category_id", "instructor", "level", "level_label",
-                  "duration_seconds", "duration_text", "access", "locked", "thumbnail", "is_featured")
+                  "duration_seconds", "duration_text", "access", "locked", "thumbnail", "is_featured", "provider")
 
     def get_duration_text(self, obj):
         return mmss(obj.duration_seconds)
 
 
 class VideoDetailSerializer(VideoListSerializer):
-    provider = serializers.CharField(read_only=True)
     progress = serializers.SerializerMethodField()
     up_next = serializers.SerializerMethodField()
     is_favorite = serializers.SerializerMethodField()
 
     class Meta(VideoListSerializer.Meta):
-        fields = VideoListSerializer.Meta.fields + ("description", "video_url", "provider", "view_count", "progress", "up_next", "is_favorite")
+        fields = VideoListSerializer.Meta.fields + ("description", "video_url", "view_count", "progress", "up_next", "is_favorite")
 
     def get_is_favorite(self, obj):
         return bool(self.context.get("is_favorite", False))

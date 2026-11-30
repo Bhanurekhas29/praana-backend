@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { ALL, asanaQuery, countLine, FREE } from './asanaQuery.ts';
+import { ALL, asanaQuery, countLine, FREE, YOUTUBE } from './asanaQuery.ts';
 import { poseFigure, poseStep, stepCount } from './poseArt.ts';
 
 // ---------------------------------------------------------------- pose drawings
@@ -58,7 +58,7 @@ test('unknown poses and steps give null, not an error', () => {
 
 // ---------------------------------------------------------------- library filters
 test('the All chip sends no filter', () => {
-  assert.deepEqual(asanaQuery(ALL, ''), { category: undefined, access: undefined, q: undefined, limit: 100, offset: 0 });
+  assert.deepEqual(asanaQuery(ALL, ''), { category: undefined, access: undefined, provider: undefined, q: undefined, limit: 100, offset: 0 });
 });
 
 test('the Free chip filters by access, a category chip filters by name', () => {
@@ -66,6 +66,15 @@ test('the Free chip filters by access, a category chip filters by name', () => {
   assert.equal(asanaQuery(FREE, '').category, undefined);
   assert.equal(asanaQuery('Standing', '').category, 'Standing');
   assert.equal(asanaQuery('Standing', '').access, undefined);
+});
+
+test('the YouTube chip filters by player, not by category', () => {
+  const q = asanaQuery(YOUTUBE, '');
+  assert.equal(q.provider, 'youtube');
+  assert.equal(q.category, undefined);
+  assert.equal(q.access, undefined);
+  assert.equal(asanaQuery('Standing', '').provider, undefined);
+  assert.equal(asanaQuery(FREE, '').provider, undefined);
 });
 
 test('search text is trimmed, and blank search is not sent', () => {

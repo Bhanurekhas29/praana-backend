@@ -22,6 +22,9 @@ export function VideoThumb({
           <Ionicons name="play" size={18} color={colors.forest} style={{ marginLeft: 2 }} />
         </View>
       )}
+      {item.provider === 'youtube' && (
+        <View style={styles.yt} accessibilityLabel="YouTube video"><Ionicons name="logo-youtube" size={14} color={colors.white} /></View>
+      )}
       <View style={styles.duration}><Text style={{ color: colors.white, fontFamily: fonts.bold, fontSize: 11 }}>{item.duration_text}</Text></View>
       {item.locked && (
         <View style={styles.lock}><Ionicons name="lock-closed" size={13} color={colors.ink} /></View>
@@ -58,6 +61,17 @@ export function ContinueCard({ item, onPress }: { item: ContinueItem; onPress: (
   );
 }
 
+/** A video in a sideways shelf (for example "From YouTube"). */
+export function ShelfCard({ item, onPress }: { item: VideoItem; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [{ width: 176 }, pressed && { transform: [{ scale: 0.98 }] }]} accessibilityRole="button" accessibilityLabel={`${item.title}${item.locked ? ', Pro' : ''}`}>
+      <VideoThumb item={item} height={100} />
+      <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
+      <Text style={styles.meta} numberOfLines={1}>{by(item)}</Text>
+    </Pressable>
+  );
+}
+
 /** The big banner at the top of the Videos screen. */
 export function FeaturedCard({ item, onPress }: { item: VideoItem; onPress: () => void }) {
   return (
@@ -77,6 +91,7 @@ export function FeaturedCard({ item, onPress }: { item: VideoItem; onPress: () =
 }
 
 const styles = StyleSheet.create({
+  yt: { position: 'absolute', left: 8, top: 8, backgroundColor: '#E0392D', borderRadius: 8, paddingHorizontal: 6, paddingVertical: 3 },
   thumb: { borderRadius: 18, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   play: { width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(255,255,255,0.9)', alignItems: 'center', justifyContent: 'center' },
   duration: { position: 'absolute', right: 8, bottom: 8, backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },

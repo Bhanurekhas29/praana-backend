@@ -50,7 +50,7 @@ Badges are given automatically when a practice is logged: `first_breath` (first 
 ### Videos  (built, Step 2)
 | Method | Path | What it does |
 |---|---|---|
-| GET | `/videos/?category=&q=&access=&limit=&offset=` | Library. `q` searches title, instructor and category. The list never contains video links |
+| GET | `/videos/?category=&q=&access=&provider=&limit=&offset=` | Library. `q` searches title, instructor and category. `provider` is `youtube`, `vimeo` or `bunny` (worked out from the link's host; anything else is ignored). Each item has `provider` (the player's name only). The list never contains video links |
 | GET | `/videos/featured/` | The banner video (`data: null` if none) |
 | GET | `/videos/continue-watching/` | This member's unfinished videos, newest first, with `seconds_watched` and `percent` |
 | GET | `/videos/{id}/` | Detail with `video_url`, `provider`, saved position, and 3 `up_next` videos. `403 pro_required` if locked |

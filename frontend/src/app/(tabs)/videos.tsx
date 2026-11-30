@@ -7,8 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { api, ApiError, type CategoryItem, type ContinueItem, type VideoItem } from '@/api';
 import { ProNotice } from '@/components/Notice';
 import { AppText, Button } from '@/components/ui';
-import { ContinueCard, FeaturedCard, VideoTile } from '@/components/video';
-import { ALL, asanaQuery as videoQuery, FREE } from '@/lib/asanaQuery';
+import { ContinueCard, FeaturedCard, ShelfCard, VideoTile } from '@/components/video';
+import { ALL, asanaQuery as videoQuery, FREE, YOUTUBE } from '@/lib/asanaQuery';
 import { videoCountLine } from '@/lib/video';
 import { colors, fonts, radius, shadow, space } from '@/theme';
 
@@ -24,6 +24,7 @@ export default function VideoLibrary() {
   const [meta, setMeta] = useState({ total: 0, free: 0 });
   const [featured, setFeatured] = useState<VideoItem | null>(null);
   const [resume, setResume] = useState<ContinueItem[]>([]);
+  const [youtube, setYoutube] = useState<VideoItem[]>([]); // free videos that play from YouTube
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -43,10 +44,11 @@ export default function VideoLibrary() {
   }, []);
 
   const loadExtras = useCallback(async () => {
-    // both are optional extras: if they fail the list still works
-    const [f, c] = await Promise.allSettled([api.featuredVideo(), api.continueWatching()]);
+    // these are optional extras: if they fail the list still works
+    const [f, c, y] = await Promise.allSettled([api.featuredVideo(), api.continueWatching(), api.videos({ provider: 'youtube', access: 'free', limit: 8 })]);
     if (f.status === 'fulfilled') setFeatured(f.value.data);
     if (c.status === 'fulfilled') setResume(c.value.data);
+    if (y.status === 'fulfilled') setYoutube(y.value.data);
   }, []);
 
   const load = useCallback(async (mode: 'first' | 'refresh') => {
@@ -93,7 +95,7 @@ export default function VideoLibrary() {
   }
 
   const open = (v: VideoItem) => (v.locked ? setPro(true) : router.push(`/video/${v.id}`));
-  const chips = [ALL, FREE, ...categories.map((c) => c.name)];
+  const chips = [ALL, FREE, ...(youtube.length || filter === YOUTUBE ? [YOUTUBE] : []), ...categories.map((c) => c.name)];
 
   const header = home ? (
     <View>
@@ -103,6 +105,22 @@ export default function VideoLibrary() {
           <AppText variant="heading" style={{ fontSize: 18, marginTop: space.lg, marginBottom: space.md }}>Continue watching</AppText>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -space.xl }} contentContainerStyle={{ paddingHorizontal: space.xl, gap: space.md }}>
             {resume.map((v) => <ContinueCard key={v.id} item={v} onPress={() => open(v)} />)}
+          </ScrollView>
+        </>
+      )}
+      {youtube.length > 0 && (
+        <>
+          <View style={styles.shelfHead}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Ionicons name="logo-youtube" size={22} color="#E0392D" />
+              <AppText variant="heading" style={{ fontSize: 18 }}>From YouTube</AppText>
+            </View>
+            <Pressable onPress={() => setFilter(YOUTUBE)} hitSlop={8} accessibilityRole="button" accessibilityLabel="See all YouTube videos">
+              <Text style={{ fontFamily: fonts.bold, fontSize: 13.5, color: colors.sage }}>See all</Text>
+            </Pressable>
+          </View>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -space.xl }} contentContainerStyle={{ paddingHorizontal: space.xl, gap: space.md }}>
+            {youtube.map((v) => <ShelfCard key={v.id} item={v} onPress={() => open(v)} />)}
           </ScrollView>
         </>
       )}
@@ -176,5 +194,6 @@ const styles = StyleSheet.create({
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.white, borderWidth: 2, borderColor: colors.mist, borderRadius: radius.pill, paddingHorizontal: 16, marginTop: space.lg, height: 50 },
   searchInput: { flex: 1, fontFamily: fonts.semi, fontSize: 16, color: colors.ink, height: 46, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}) },
   chip: { backgroundColor: colors.white, borderRadius: radius.pill, paddingHorizontal: 16, paddingVertical: 9, ...shadow },
+  shelfHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: space.xl, marginBottom: space.md },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xxl },
 });

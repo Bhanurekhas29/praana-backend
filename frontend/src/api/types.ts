@@ -148,6 +148,7 @@ export interface VideoItem {
   locked: boolean;
   thumbnail: string | null;
   is_featured: boolean;
+  provider: 'youtube' | 'vimeo' | 'bunny' | 'other'; // which player it uses (never the link itself)
 }
 
 export interface VideoDetail extends VideoItem {

@@ -18,7 +18,7 @@ Expo SDK 58, Expo Router (file-based screens in `src/app/`), TypeScript. It talk
 | Gallery (album tabs with counts, two-column photo wall, full-screen viewer with swipe, arrows and arrow keys; opened from Home's Gallery section) | `src/app/gallery.tsx`, `src/components/PhotoViewer.tsx` |
 | Plans (3 plan cards with Best value and Save labels, Free vs Pro table, confirm sheet with a demo payment, "You are Pro" screen; for Pro members it becomes Manage plan with days left, Cancel plan and plan history; opened from every Pro lock and from Profile) | `src/app/plans.tsx`, `src/components/plans.tsx`, `src/lib/plans.ts` |
 | Live classes (7-day strip, Live now card, Join on Zoom, Pro locks, rest days) | `src/app/(tabs)/live.tsx` |
-| Video Library (featured video, Continue watching, search, chips, Free/Pro locks, paging) | `src/app/(tabs)/videos.tsx` |
+| Video Library (featured video, Continue watching, a "From YouTube" shelf of free YouTube videos, search, chips including YouTube, Free/Pro locks, paging) | `src/app/(tabs)/videos.tsx` |
 | Video Player (plays the admin's link, remembers where you stopped, Mark done, favourite, Up next) | `src/app/video/[id].tsx` |
 
 Video playback: the admin pastes a normal YouTube, Vimeo or Bunny Stream link. `src/lib/video.ts` turns it into the embed address (and refuses any other website). On a phone the video plays in a web view (`react-native-webview`, `VideoEmbed.tsx`); in a browser it plays in an iframe (`VideoEmbed.web.tsx`).

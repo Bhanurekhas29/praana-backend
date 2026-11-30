@@ -24,6 +24,20 @@ def filter_by_category(qs, value):
     return qs.filter(category_id=int(value)) if value.isdigit() else qs.filter(category__name__iexact=value)
 
 
+# Matches the link's host (so "notyoutube.com" or a "?ref=youtube.com" in the query do not count).
+PROVIDER_PATTERNS = {
+    "youtube": r"^https?://([^/?#@:]*\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)([:/?#]|$)",
+    "vimeo": r"^https?://([^/?#@:]*\.)?vimeo\.com([:/?#]|$)",
+    "bunny": r"^https?://([^/?#@:]*\.)?(mediadelivery\.net|bunnycdn\.com|b-cdn\.net|bunny\.net)([:/?#]|$)",
+}
+
+
+def filter_by_provider(qs, value):
+    """?provider=youtube (or vimeo, bunny). Anything else is ignored."""
+    pattern = PROVIDER_PATTERNS.get(value)
+    return qs.filter(video_url__iregex=pattern) if pattern else qs
+
+
 def filter_by_access(qs, value):
     return qs.filter(access=value) if value in (Access.FREE, Access.PRO) else qs
 
@@ -103,7 +117,7 @@ class VideoCategoryListView(APIView):
 
 
 class VideoListView(LibraryListView):
-    """GET /videos/?category=&q=&access=&limit=&offset=   (the list never contains video links)"""
+    """GET /videos/?category=&q=&access=&provider=&limit=&offset=   (the list never contains video links)"""
     serializer_class = VideoListSerializer
 
     def get_queryset(self):
@@ -111,6 +125,7 @@ class VideoListView(LibraryListView):
         qs = published_videos()
         qs = filter_by_category(qs, p.get("category", "").strip())
         qs = filter_by_access(qs, p.get("access", "").strip().lower())
+        qs = filter_by_provider(qs, p.get("provider", "").strip().lower())
         q = p.get("q", "").strip()
         if q:
             qs = qs.filter(Q(title__icontains=q) | Q(instructor__name__icontains=q) | Q(category__name__icontains=q))

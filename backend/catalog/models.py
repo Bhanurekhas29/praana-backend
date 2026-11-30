@@ -116,12 +116,16 @@ class Video(TimeStamped):
 
     @property
     def provider(self):
-        """Worked out from the link, so it is never stored twice."""
+        """Worked out from the link's host, so it is never stored twice."""
         host = (urlparse(self.video_url).hostname or "").lower()
-        if "youtube" in host or "youtu.be" in host:
+
+        def on(*domains):  # youtube.com and www.youtube.com match; notyoutube.com does not
+            return any(host == d or host.endswith("." + d) for d in domains)
+
+        if on("youtube.com", "youtu.be", "youtube-nocookie.com"):
             return "youtube"
-        if "vimeo" in host:
+        if on("vimeo.com"):
             return "vimeo"
-        if "bunny" in host or "b-cdn" in host:
+        if on("mediadelivery.net", "bunnycdn.com", "b-cdn.net", "bunny.net"):
             return "bunny"
         return "other"

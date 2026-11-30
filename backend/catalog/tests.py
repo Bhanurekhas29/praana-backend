@@ -139,6 +139,44 @@ class AsanaListTests(CatalogTestCase):
         self.assertEqual(len(page["data"]), 1)
         self.assertEqual(page["meta"]["total"], 3)
 
+    def test_each_video_says_which_player_it_uses_but_not_the_link(self):
+        self.as_free()
+        titles = {v["title"]: v for v in self.client.get(f"{BASE}/videos/").data["data"]}
+        self.assertEqual(titles["Gentle Morning Stretch"]["provider"], "youtube")
+        self.assertEqual(titles["Deep Sleep Nidra"]["provider"], "vimeo")
+        self.assertNotIn("video_url", titles["Gentle Morning Stretch"])
+
+    def test_filter_by_provider(self):
+        self.as_free()
+        youtube = self.client.get(f"{BASE}/videos/?provider=youtube")
+        self.assertEqual({v["title"] for v in youtube.data["data"]}, {"Gentle Morning Stretch", "Yoga for Back Relief", "Power Yoga Flow"})
+        self.assertEqual((youtube.data["meta"]["total"], youtube.data["meta"]["free"]), (3, 2))
+        self.assertEqual({v["title"] for v in self.client.get(f"{BASE}/videos/?provider=vimeo").data["data"]}, {"Deep Sleep Nidra"})
+        # free YouTube videos only (what the shelf on the Videos screen asks for)
+        shelf = self.client.get(f"{BASE}/videos/?provider=youtube&access=free")
+        self.assertEqual({v["title"] for v in shelf.data["data"]}, {"Gentle Morning Stretch", "Yoga for Back Relief"})
+        # an unknown provider is ignored, like an unknown access value
+        self.assertEqual(self.client.get(f"{BASE}/videos/?provider=tiktok").data["meta"]["total"], 4)
+
+    def test_lookalike_links_are_not_youtube(self):
+        for url in ("https://notyoutube.com/abc", "https://vimeo.com/1?ref=youtube.com", "https://youtube.com.evil.example/abc", "http://example.com/youtu.be/x"):
+            Video.objects.create(title=f"Fake {url}", category=self.yoga, video_url=url)
+        self.as_free()
+        res = self.client.get(f"{BASE}/videos/?provider=youtube")
+        self.assertEqual(res.data["meta"]["total"], 3)  # still only the three real YouTube videos
+        fakes = [v for v in self.client.get(f"{BASE}/videos/?limit=100").data["data"] if v["title"].startswith("Fake")]
+        self.assertTrue(fakes and all(v["provider"] != "youtube" for v in fakes))
+
+    def test_youtube_filter_matches_the_provider_label_for_common_links(self):
+        for i, url in enumerate(("https://www.youtube.com/watch?v=abc", "https://youtube.com/embed/abc", "https://m.youtube.com/watch?v=a",
+                                 "https://www.youtube-nocookie.com/embed/abc", "https://youtu.be/abc?t=5")):
+            Video.objects.create(title=f"Real {i}", category=self.yoga, video_url=url)
+        self.as_free()
+        data = self.client.get(f"{BASE}/videos/?provider=youtube&limit=100").data["data"]
+        real = [v for v in data if v["title"].startswith("Real")]
+        self.assertEqual(len(real), 5)
+        self.assertTrue(all(v["provider"] == "youtube" for v in real))
+
     def test_a_long_list_does_not_run_a_query_per_item(self):
         for i in range(30):
             Asana.objects.create(name=f"Pose {i}", category=self.standing, access="pro" if i % 2 else "free")
