@@ -13,6 +13,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from . import verification
+from .erase import erase_member
 from .emails import send_password_reset_email
 from .serializers import (
     ForgotPasswordSerializer, LoginSerializer, LogoutSerializer, RegisterSerializer,
@@ -94,6 +95,27 @@ class MeView(generics.RetrieveUpdateAPIView):
             except Exception:
                 log.exception("Could not send the verification code")
         return Response(UserSerializer(user, context={"request": request}).data)
+
+
+class DeleteAccountView(APIView):
+    """
+    POST /me/delete/  {password}  ->  deletes the member's account.
+    Their personal data is removed. If they ever had a plan, the empty account row stays (with no name or
+    email) so that payment records can be kept for tax, as the Privacy Policy says.
+    """
+    permission_classes = [IsAuthenticated]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth"
+
+    def post(self, request):
+        user = request.user
+        if user.is_staff:
+            return Response({"error": "staff_account", "message": "Admin accounts are removed from the admin panel."},
+                            status=status.HTTP_403_FORBIDDEN)
+        if not user.check_password(str(request.data.get("password", ""))):
+            return Response({"error": "wrong_password", "message": "That password is not right."}, status=status.HTTP_400_BAD_REQUEST)
+        erase_member(user)
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class SendEmailCodeView(APIView):

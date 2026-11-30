@@ -3,7 +3,7 @@
  * Edit the three constants below, then have a lawyer read both texts before the app goes public.
  */
 export const COMPANY = 'Praana';
-export const SUPPORT_EMAIL = 'support@praana.app'; // replace with a real, working inbox before release
+export const SUPPORT_EMAIL = 'prettythingsbyb.2023@gmail.com'; // TEST address: replace with a real support inbox before release
 export const LEGAL_UPDATED = '30 November 2026';
 
 export interface LegalSection {
@@ -87,7 +87,7 @@ export const TERMS: LegalDoc = {
     {
       title: 'Ending your account',
       body: [
-        `You can stop using Praana at any time. To delete your account and data, email ${SUPPORT_EMAIL} from the email you signed up with. See the Privacy Policy for what is removed.`,
+        'You can stop using Praana at any time. To delete your account, open Profile and tap Delete account. You will be asked for your password. See the Privacy Policy for what is removed.',
       ],
     },
     {
@@ -146,7 +146,7 @@ export const PRIVACY: LegalDoc = {
     {
       title: 'How long we keep it',
       body: [
-        'We keep your data while your account is open. When you ask us to delete your account, we remove your profile, practice history, favourites and settings. We may keep payment records for as long as tax and accounting law requires.',
+        'We keep your data while your account is open. When you delete your account, we remove your profile, practice history, favourites and settings, and sign you out of every device. We may keep payment records for as long as tax and accounting law requires.',
       ],
     },
     {
@@ -162,7 +162,8 @@ export const PRIVACY: LegalDoc = {
         '- See and change your name, email and phone on the Profile screen.',
         '- Switch reminders on or off on the Profile screen.',
         '- Remove favourites at any time.',
-        `- Ask us for a copy of your data, to correct it, or to delete your account and data, by emailing ${SUPPORT_EMAIL} from your sign-up email.`,
+        '- Delete your account and data yourself: Profile, then Delete account.',
+        `- Ask us for a copy of your data, or for help correcting it, by emailing ${SUPPORT_EMAIL} from your sign-up email.`,
         '- Withdraw your consent at any time. Some features will stop working without it.',
         'If you are not happy with our answer, you may complain to the Data Protection Board of India.',
       ],

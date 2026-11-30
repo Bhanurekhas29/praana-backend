@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { api, ApiError, type BadgeItem, type Stats, type UserSettings } from '@/api';
 import { useAuth } from '@/auth/AuthContext';
+import { DeleteAccount } from '@/components/DeleteAccount';
 import { EditProfile } from '@/components/EditProfile';
 import { Notice } from '@/components/Notice';
 import { BadgeRow, MenuCard, MenuRow, PlanPanel, ProfileHero, SectionTitle, StatsCard, Toggle } from '@/components/profile';
@@ -29,6 +30,7 @@ export default function Profile() {
   const [askLogout, setAskLogout] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [about, setAbout] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const latest = useRef(0);
 
   // Reload every time the Profile tab is opened, so a pose finished a minute ago shows up.
@@ -143,6 +145,7 @@ export default function Profile() {
               <MenuRow icon="information-circle-outline" title="About Praana" onPress={() => setAbout(true)} right="arrow" />
               <MenuRow icon="document-text-outline" title="Terms & Conditions" onPress={() => router.push('/terms')} right="arrow" />
               <MenuRow icon="shield-checkmark-outline" title="Privacy Policy" onPress={() => router.push('/privacy')} right="arrow" />
+              <MenuRow icon="trash-outline" title="Delete account" subtitle="Remove your account and data" danger onPress={() => setDeleting(true)} />
               <MenuRow icon="log-out-outline" title="Log out" danger last onPress={() => setAskLogout(true)} />
             </MenuCard>
 
@@ -158,6 +161,8 @@ export default function Profile() {
           onSaved={(u) => { setMember(u); setEditing(false); setSaved('Profile updated.'); }}
         />
       )}
+
+      {deleting && <DeleteAccount onClose={() => setDeleting(false)} />}
 
       <Notice
         visible={askLogout}

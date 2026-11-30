@@ -55,7 +55,7 @@ export function Button({
   title, onPress, loading, disabled, variant = 'primary', style,
 }: {
   title: string; onPress: () => void; loading?: boolean; disabled?: boolean;
-  variant?: 'primary' | 'secondary' | 'gold' | 'ghost'; style?: StyleProp<ViewStyle>;
+  variant?: 'primary' | 'secondary' | 'gold' | 'ghost' | 'danger'; style?: StyleProp<ViewStyle>;
 }) {
   const off = disabled || loading;
   return (
@@ -65,7 +65,7 @@ export function Button({
       disabled={off}
       style={({ pressed }) => [styles.button, buttonColors[variant], off && { opacity: 0.5 }, pressed && { transform: [{ scale: 0.98 }] }, style]}
     >
-      {loading ? <ActivityIndicator color={variant === 'primary' ? colors.white : colors.forest} /> : <Text style={[styles.buttonText, { color: buttonText[variant] }]}>{title}</Text>}
+      {loading ? <ActivityIndicator color={variant === 'primary' || variant === 'danger' ? colors.white : colors.forest} /> : <Text style={[styles.buttonText, { color: buttonText[variant] }]}>{title}</Text>}
     </Pressable>
   );
 }
@@ -74,8 +74,9 @@ const buttonColors: Record<string, ViewStyle> = {
   secondary: { backgroundColor: colors.mist },
   gold: { backgroundColor: colors.saffron },
   ghost: { backgroundColor: 'transparent' },
+  danger: { backgroundColor: colors.error },
 };
-const buttonText: Record<string, string> = { primary: colors.white, secondary: colors.forest, gold: colors.ink, ghost: colors.forest };
+const buttonText: Record<string, string> = { primary: colors.white, secondary: colors.forest, gold: colors.ink, ghost: colors.forest, danger: colors.white };
 
 export function LinkText({ children, onPress }: { children: ReactNode; onPress: () => void }) {
   return (

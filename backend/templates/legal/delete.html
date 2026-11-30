@@ -1,0 +1,38 @@
+{% extends "legal/base.html" %}
+{% block title %}Delete your account{% endblock %}
+{% block body %}
+<h1>Delete your {{ company }} account</h1>
+<p class="meta">{{ company }} app · Last updated {{ updated }}</p>
+<p>You can delete your {{ company }} account and your data at any time. Choose the option that suits you.</p>
+
+<h2>Option 1: in the app (fastest)</h2>
+<ol>
+  <li>Open the {{ company }} app and log in.</li>
+  <li>Go to the <strong>Profile</strong> tab.</li>
+  <li>Tap <strong>Delete account</strong>.</li>
+  <li>Type your password and tap <strong>Delete my account</strong>.</li>
+</ol>
+<p>Your account is deleted straight away, and you are signed out on all your devices.</p>
+
+<h2>Option 2: by email (if you cannot open the app)</h2>
+<p>Send us an email from the address you signed up with, and we will delete the account.</p>
+<p><a class="btn" href="{{ mailto }}">Email a deletion request</a></p>
+<p>Or write to <a href="mailto:{{ email }}">{{ email }}</a> with the subject <em>Delete my {{ company }} account</em>. We may reply to the sign-up email to confirm it is really you. We aim to finish within 30 days.</p>
+
+<h2>What is deleted</h2>
+<ul>
+  <li>Your name, email address and phone number.</li>
+  <li>Your profile photo, if you added one.</li>
+  <li>Your practice history, streaks, badges and video progress.</li>
+  <li>Your favourites and your reminder settings.</li>
+  <li>Your password and any saved sign-in on your devices.</li>
+</ul>
+
+<h2>What we may keep</h2>
+<ul>
+  <li>Records of payments for a Pro plan, kept without your name or email for as long as tax and accounting law requires. We do not store card or bank details.</li>
+</ul>
+
+<div class="note">After deletion you can sign up again with the same email. You will start with a new, empty account. Deleted data cannot be brought back.<br>
+Read more in our <a href="/privacy/">Privacy Policy</a>.</div>
+{% endblock %}

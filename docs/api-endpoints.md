@@ -27,6 +27,7 @@ Every asana, video and live class has `access: "free"` or `"pro"`.
 | POST | `/auth/reset-password/` | Set new password with the token |
 | GET | `/me/` | Profile, plan (`free` or `pro`), `pro_until`, trial end date |
 | PUT, PATCH | `/me/` | Edit name, email and phone |
+| POST | `/me/delete/` | `{ password }`. Deletes the account (`204`). Personal data is removed; if the member ever had a plan, an empty shell row stays so payment records can be kept. `400 wrong_password`, `403` for admin accounts |
 | GET | `/me/stats/` | `total_minutes`, `today_minutes`, `week_minutes`, `classes_joined`, `streak` (`current`, `longest`, `practiced_today`), and `week`: seven Mon to Sun entries with `minutes`, `is_today`, `is_future` |
 | GET | `/me/badges/` | Every badge with `earned` and `earned_at` |
 | GET, PUT, PATCH | `/me/settings/` | `class_reminders`, `daily_reminder`, `daily_reminder_time` (HH:MM) |

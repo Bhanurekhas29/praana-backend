@@ -1,0 +1,14 @@
+{% extends "legal/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block body %}
+<h1>{{ title }}</h1>
+<p class="meta">{{ company }} · Last updated {{ updated }}</p>
+<p>{{ intro }}</p>
+{% for s in sections %}
+<h2>{{ s.n }}. {{ s.title }}</h2>
+{% for b in s.blocks %}{% if b.list %}<ul>{% for i in b.items %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p>{{ b.text }}</p>{% endif %}{% endfor %}
+{% endfor %}
+<div class="note">Questions? Write to <a href="mailto:{{ email }}">{{ email }}</a>.<br>
+To delete your account, see <a href="/delete-account/">how to delete your account</a>.<br>
+Also read our <a href="{{ other_path }}">{{ other_label }}</a>.</div>
+{% endblock %}

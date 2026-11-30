@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from django.urls import include, path
 
 from accounts.views import reset_password_page
+from core.legal_views import delete_account_page, privacy_page, terms_page
 
 
 def health(request):
@@ -16,6 +17,9 @@ urlpatterns = [
     path("health/", health),
     path("admin/", admin.site.urls),
     path("reset-password/", reset_password_page),  # page opened from the password reset email
+    path("privacy/", privacy_page),                # public pages for the Play Store and App Store listings
+    path("terms/", terms_page),
+    path("delete-account/", delete_account_page),
     path("api/v1/", include("accounts.urls")),
     path("api/v1/", include("catalog.urls")),
     path("api/v1/", include("live.urls")),
