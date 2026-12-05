@@ -119,6 +119,11 @@ if "mysql" in DATABASES["default"]["ENGINE"]:
     options = DATABASES["default"].setdefault("OPTIONS", {})
     options["charset"] = "utf8mb4"
     options["init_command"] = "SET sql_mode='STRICT_TRANS_TABLES'"
+    if os.environ.get("DATABASE_SSL", "0").strip().lower() in ("1", "true", "yes"):
+        # Hosted databases such as TiDB Cloud only accept secure connections. certifi carries the public root certificates.
+        import certifi
+
+        options["ssl"] = {"ca": certifi.where()}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

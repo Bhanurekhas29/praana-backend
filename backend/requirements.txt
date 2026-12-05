@@ -11,3 +11,4 @@ django-storages[s3]>=1.14
 Pillow>=10.4
 django-unfold~=0.110.1
 cryptography>=43
+certifi
