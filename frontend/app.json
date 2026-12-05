@@ -11,6 +11,7 @@
       "supportsTablet": false
     },
     "android": {
+      "package": "app.praana.wellness",
       "adaptiveIcon": {
         "backgroundColor": "#5B8C7A",
         "foregroundImage": "./assets/icon.png"
