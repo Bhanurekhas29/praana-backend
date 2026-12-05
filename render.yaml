@@ -6,7 +6,7 @@ services:
     runtime: python
     rootDir: backend
     plan: free
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate && python manage.py seed_demo --content-only && python manage.py ensure_admin
     startCommand: gunicorn config.wsgi:application
     healthCheckPath: /health/
     envVars:
@@ -20,6 +20,18 @@ services:
         sync: false          # paste your MySQL URL in the Render dashboard
       - key: DATABASE_SSL
         value: "1"          # TiDB Cloud only accepts secure connections
+      - key: ADMIN_EMAIL
+        sync: false          # your admin login; created on the first deploy (see backend/core/management/commands/ensure_admin.py)
+      - key: ADMIN_PASSWORD
+        sync: false          # a long password; used only if the account does not exist yet. Remove it after the first deploy
+      - key: ADMIN_NAME
+        value: Admin
+      - key: CASHFREE_ENV
+        value: sandbox       # "production" only when you are ready for real money
+      - key: CASHFREE_APP_ID
+        sync: false
+      - key: CASHFREE_SECRET_KEY
+        sync: false
       - key: DEMO_PAYMENTS
         value: "0"          # set to 1 ONLY for a client demo: it lets anyone start a plan without paying
       - key: DEFAULT_FROM_EMAIL
