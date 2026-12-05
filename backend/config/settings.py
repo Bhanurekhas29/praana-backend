@@ -135,6 +135,9 @@ if "mysql" in DATABASES["default"]["ENGINE"]:
 
         options["ssl"] = {"ca": certifi.where()}
 
+# simplejwt's own migration adds a UNIQUE column with ALTER TABLE, which TiDB refuses; this copy creates it inline.
+MIGRATION_MODULES = {"token_blacklist": "core.jwt_migrations"}
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # ---------------------------------------------------------------- users and login
