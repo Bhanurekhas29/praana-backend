@@ -298,7 +298,8 @@ STORAGES = {
 # Render's disk is wiped on every deploy, so uploaded photos, thumbnails and
 # step pictures must go to outside storage. Any S3-compatible bucket works
 # (Cloudflare R2, Backblaze B2, AWS S3). Set these variables to turn it on.
-if os.environ.get("AWS_STORAGE_BUCKET_NAME"):
+AWS_STORAGE_BUCKET_NAME_SET = bool(os.environ.get("AWS_STORAGE_BUCKET_NAME"))
+if AWS_STORAGE_BUCKET_NAME_SET:
     STORAGES["default"] = {"BACKEND": "storages.backends.s3.S3Storage"}
     AWS_STORAGE_BUCKET_NAME = os.environ["AWS_STORAGE_BUCKET_NAME"]
     AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")
