@@ -34,6 +34,16 @@
         }
       ],
       "expo-web-browser"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "087e02d9-6ca2-45b3-9fdc-2b78ce43e451"
+      }
+    }
   }
 }

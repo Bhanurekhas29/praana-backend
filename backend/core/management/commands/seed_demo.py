@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
@@ -43,6 +44,7 @@ class Command(BaseCommand):
         content_only = options["content_only"]
         if content_only and Plan.objects.exists():
             self.stdout.write("Content is already loaded; nothing to do.")
+            call_command("attach_media")  # still fills in pictures that were added to backend/media since
             return
         path = settings.BASE_DIR / "database" / "data.json"
         d = json.loads(path.read_text(encoding="utf8"))
@@ -135,3 +137,5 @@ class Command(BaseCommand):
                                                practiced_on=today - timedelta(days=log["days_ago"]))
 
         self.stdout.write(self.style.SUCCESS("Content loaded." if content_only else "Demo data loaded."))
+        if content_only:
+            call_command("attach_media")
