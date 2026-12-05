@@ -1,13 +1,11 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { ApiError } from '@/api';
 import { useAuth } from '@/auth/AuthContext';
-import { AuthLogo, AppText, Button, Checkbox, ErrorBanner, LinkText, Screen, TextField } from '@/components/ui';
+import { AuthLogo, AppText, Button, ErrorBanner, LinkText, Screen, TextField } from '@/components/ui';
 import { colors, fonts, space } from '@/theme';
-
-const linkStyle = { fontFamily: fonts.bold, color: colors.forest, textDecorationLine: 'underline' as const };
 
 type Errors = { name?: string; email?: string; password?: string; terms?: string };
 
@@ -60,14 +58,23 @@ export default function Register() {
       <TextField label="Password" value={password} onChangeText={setPassword} error={errors.password} placeholder="At least 8 characters"
         secure autoCapitalize="none" autoComplete="new-password" textContentType="newPassword" />
 
-      <Checkbox checked={agreed} onChange={setAgreed}>
-        <AppText variant="small" style={{ opacity: 0.85, lineHeight: 19 }}>
-          I agree to Praana's{' '}
-          <AppText variant="small" accessibilityRole="link" style={linkStyle} onPress={(e) => { e?.stopPropagation?.(); router.push('/terms'); }}>Terms &amp; Conditions</AppText>
-          {' '}and acknowledge the{' '}
-          <AppText variant="small" accessibilityRole="link" style={linkStyle} onPress={(e) => { e?.stopPropagation?.(); router.push('/privacy'); }}>Privacy Policy</AppText>.
-        </AppText>
-      </Checkbox>
+      <View style={{ backgroundColor: colors.white, borderRadius: 16, borderWidth: 1.5, borderColor: errors.terms ? '#C4553F' : agreed ? colors.sage : '#E9E0D0', padding: 14 }}>
+        <Pressable onPress={() => { setAgreed(!agreed); setErrors((e) => ({ ...e, terms: undefined })); }} accessibilityRole="checkbox" accessibilityState={{ checked: agreed }}
+          accessibilityLabel="I agree to Praana's terms" style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <View style={{ width: 24, height: 24, borderRadius: 7, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.sage, backgroundColor: agreed ? colors.sage : colors.white }}>
+            {agreed && <Text style={{ color: colors.white, fontSize: 15, fontFamily: fonts.bold }}>✓</Text>}
+          </View>
+          <AppText style={{ flex: 1, fontSize: 15 }}>I agree to Praana's terms</AppText>
+        </Pressable>
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 10, marginLeft: 36 }}>
+          {([['Terms', '/terms'], ['Privacy', '/privacy']] as const).map(([label, path]) => (
+            <Pressable key={label} onPress={() => router.push(path)} accessibilityRole="link" accessibilityLabel={`Read the ${label}`} hitSlop={6}
+              style={{ backgroundColor: colors.mist, paddingHorizontal: 14, paddingVertical: 6, borderRadius: 14 }}>
+              <Text style={{ fontFamily: fonts.bold, fontSize: 13, color: colors.forest }}>{label}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </View>
       {!!errors.terms && <AppText variant="small" style={{ color: '#C4553F', marginTop: 6, opacity: 1 }}>{errors.terms}</AppText>}
 
       <Button title="Create account" onPress={submit} loading={busy} style={{ marginTop: space.xl }} />

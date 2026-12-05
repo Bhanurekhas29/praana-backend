@@ -1,0 +1,190 @@
+{% extends 'admin/base.html' %}
+
+{% load i18n %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<style>
+    .eh { max-width: 1040px; color: #1F3A33; }
+    .eh h2 { font-size: 20px; font-weight: 600; margin: 0; }
+    .eh .sub { color: #5C6F66; font-size: 13px; margin: 2px 0 16px; }
+    .eh-card { background: #fff; border: 1px solid rgba(0,0,0,.07); border-radius: 14px; padding: 16px 18px; }
+    .eh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin: 14px 0; align-items: start; }
+    .eh-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .eh-num { width: 28px; height: 28px; border-radius: 14px; background: #5C8D79; color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
+    .eh-tt { font-size: 16px; font-weight: 600; flex: 1; }
+    .eh-pill { font-size: 11px; font-weight: 600; padding: 3px 11px; border-radius: 10px; }
+    .eh-ok { background: #E3EDE7; color: #2F5D4C; } .eh-off { background: #EEE; color: #777; } .eh-warn { background: #FBEBD2; color: #8A5A12; }
+    .eh-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; font-size: 13px; }
+    .eh-mut { font-size: 12px; color: #5C6F66; margin: 6px 0 0; }
+    .eh label { display: block; font-size: 12px; font-weight: 500; color: #3D5C4F; margin: 10px 0 4px; }
+    .eh select, .eh input[type=text], .eh input[type=time], .eh textarea { border: 1.5px solid #DDE8E1; border-radius: 10px; padding: 7px 10px; font-size: 14px; background: #F7F0E4; max-width: 100%; }
+    .eh input[type=text], .eh textarea { width: 100%; box-sizing: border-box; }
+    .eh textarea { min-height: 120px; resize: vertical; }
+    .eh-btn { border: 0; border-radius: 20px; padding: 8px 18px; font-size: 13px; font-weight: 600; cursor: pointer; background: #5C8D79; color: #fff; text-decoration: none; display: inline-block; }
+    .eh-alt { background: #E3EEE8; color: #3D5C4F; }
+    .eh-btn[disabled] { opacity: .5; cursor: default; }
+    .eh-sw { border: 0; cursor: pointer; width: 40px; height: 22px; border-radius: 11px; position: relative; padding: 0; flex: none; }
+    .eh-sw i { position: absolute; top: 3px; width: 16px; height: 16px; border-radius: 8px; background: #fff; }
+    .eh-free { background: #E3EDE7; color: #2F5D4C; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 10px; }
+    .eh-chip { display: inline-block; background: #E3EDE7; color: #2F5D4C; border-radius: 10px; padding: 3px 11px; font-size: 12px; font-weight: 500; margin: 0 6px 6px 0; }
+    .eh-prev { background: #F7F0E4; border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.55; white-space: pre-line; margin-top: 10px; }
+    .eh-log { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 7px 0; border-top: 1px solid rgba(0,0,0,.06); }
+    .eh-log:first-of-type { border-top: 0; }
+    .eh-banner { background: #FBEBD2; border: 1px solid #E0AA64; border-radius: 12px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px; }
+</style>
+
+<div class="eh">
+    <h2>Email settings</h2>
+    <p class="sub">Three steps. Nothing is sent until you press a send button.</p>
+
+    <!-- 1. connect -->
+    <div class="eh-card">
+        <div class="eh-top">
+            <div class="eh-num">1</div><div class="eh-tt">Connect your email</div>
+            {% if smtp_on %}<span class="eh-pill eh-ok">Connected</span>{% elif smtp_unreadable %}<span class="eh-pill eh-warn">Password needs re-entering</span>{% else %}<span class="eh-pill eh-off">Not connected</span>{% endif %}
+        </div>
+        {% if smtp_on %}
+        <p class="eh-mut" style="margin:0">Sending as <b>{{ row.smtp_username }}</b>. Every email from the app uses this account.</p>
+        {% else %}
+        <p class="eh-mut" style="margin:0">Emails currently go through the app's own email service. To send from your Gmail instead, choose Change account and add your Gmail address and app password.</p>
+        {% endif %}
+        <div class="eh-row">
+            <form method="post" style="margin:0">{% csrf_token %}<button class="eh-btn eh-alt" name="action" value="test_connection" type="submit">Test connection</button></form>
+            <a class="eh-btn eh-alt" href="{% url 'admin:activity_emailsettings_change' row.pk %}">Change account</a>
+            <span class="eh-mut" style="margin:0">Gmail allows about 500 emails a day.</span>
+        </div>
+    </div>
+
+    <div class="eh-grid">
+        <!-- 2. send a message -->
+        <form method="post" class="eh-card">
+            {% csrf_token %}
+            <div class="eh-top"><div class="eh-num">2</div><div class="eh-tt">Send a message</div></div>
+
+            <div class="eh-row" style="margin-top:0">
+                <span class="eh-mut" style="margin:0">Bulk email</span>
+                <input type="hidden" name="on" value="{% if row.bulk_enabled %}0{% else %}1{% endif %}">
+                <button type="submit" name="action" value="toggle_bulk" class="eh-sw" style="background:{% if row.bulk_enabled %}#5C8D79{% else %}#C9C9C9{% endif %}" aria-label="Turn bulk email {% if row.bulk_enabled %}off{% else %}on{% endif %}"><i style="{% if row.bulk_enabled %}right{% else %}left{% endif %}:3px"></i></button>
+                <span class="eh-pill {% if row.bulk_enabled %}eh-ok{% else %}eh-off{% endif %}">{% if row.bulk_enabled %}On{% else %}Off{% endif %}</span>
+            </div>
+            {% if not row.bulk_enabled %}<p class="eh-mut">While off, you can write and send yourself a test, but sending to a group is blocked.</p>{% endif %}
+
+            <div class="eh-row">
+                <select name="plan" aria-label="Who" onchange="this.form.requestSubmit(this.form.querySelector('[value=refresh]'))">{% for value, label in plans %}<option value="{{ value }}"{% if value == plan %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+                <select name="days" aria-label="Not seen for" onchange="this.form.requestSubmit(this.form.querySelector('[value=refresh]'))">{% for d in day_choices %}<option value="{{ d }}"{% if d == days %} selected{% endif %}>Quiet for {{ d }}+ days</option>{% endfor %}</select>
+                <button type="submit" name="action" value="refresh" class="eh-btn eh-alt" style="display:none">Refresh</button>
+            </div>
+            <p class="eh-mut"><b>{{ total }} member{{ total|pluralize }}</b> will get it{% if skipped %}. {{ skipped }} skipped (email not verified){% endif %}.{% if names %} First few: {{ names|join:", " }}.{% endif %}</p>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" maxlength="190" value="{{ subject }}">
+            <label for="message">Message</label>
+            <textarea id="message" name="message">{{ message }}</textarea>
+            <p class="eh-mut">Write {name} to put each member's first name in.</p>
+            <div class="eh-prev"><b>Preview</b>{{ "\n" }}{{ preview }}</div>
+
+            <div class="eh-row">
+                <button class="eh-btn eh-alt" type="submit" name="action" value="bulk_test">Send me a test</button>
+                <button class="eh-btn" type="submit" name="action" value="bulk_send"{% if not total or not row.bulk_enabled %} disabled{% endif %}
+                    onclick="return confirm('Send this email to {{ total }} member(s)?');">Send to {{ total }}</button>
+            </div>
+            <p class="eh-mut">Each member gets their own email. One batch sends to at most {{ max_send }} members. Staff are never included.</p>
+        </form>
+
+        <!-- 3. automatic upgrade email -->
+        <div class="eh-card">
+            <div class="eh-top"><div class="eh-num">3</div><div class="eh-tt">Automatic upgrade email</div></div>
+            <form method="post" class="eh-row" style="margin-top:0">
+                {% csrf_token %}
+                <span class="eh-free">Free members only</span>
+                <input type="hidden" name="on" value="{% if row.recurring_enabled %}0{% else %}1{% endif %}">
+                <button type="submit" name="action" value="toggle_recurring" class="eh-sw" style="background:{% if row.recurring_enabled %}#5C8D79{% else %}#C9C9C9{% endif %}" aria-label="Turn the automatic email {% if row.recurring_enabled %}off{% else %}on{% endif %}"><i style="{% if row.recurring_enabled %}right{% else %}left{% endif %}:3px"></i></button>
+                <span class="eh-pill {% if row.recurring_enabled %}eh-ok{% else %}eh-off{% endif %}">{% if row.recurring_enabled %}On{% else %}Off{% endif %}</span>
+            </form>
+            <p class="eh-mut">{% if row.recurring_enabled %}Next send: <b>{{ next_at|default:"set when you save" }}</b> (Indian time).{% else %}Switched off. Nothing is sent automatically.{% endif %}
+                Last sent: {{ last_at|default:"never" }}. Free members who would get it today: <b>{{ free_count }}</b>.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="eh-row">
+                    <span>Send</span>
+                    <select name="r_every" aria-label="How often">{% for n, label in frequencies %}<option value="{{ n }}"{% if n == row.recurring_every_days %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+                    <span>on</span>
+                    <select name="r_weekday" aria-label="Which day"><option value="">any day</option>{% for i, name in weekdays %}<option value="{{ i }}"{% if row.recurring_weekday == i %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+                    <span>at</span>
+                    <input type="time" name="r_time" value="{{ row.recurring_time|time:'H:i' }}" aria-label="Time">
+                </div>
+                <p class="eh-mut">The day only applies to weekly options. Time is Indian time.</p>
+                <label for="r_subject">Subject</label>
+                <input type="text" id="r_subject" name="r_subject" maxlength="190" value="{{ row.recurring_subject }}">
+                <label for="r_message">Message</label>
+                <textarea id="r_message" name="r_message">{{ row.recurring_message }}</textarea>
+                <div class="eh-prev"><b>Preview</b>{{ "\n" }}{{ recurring_preview }}</div>
+                <div class="eh-row"><button class="eh-btn" type="submit" name="action" value="save_recurring">Save</button></div>
+            </form>
+
+            <form method="post" class="eh-row">
+                {% csrf_token %}
+                <button class="eh-btn eh-alt" type="submit" name="action" value="recurring_test">Send me a test (saved version)</button>
+                <button class="eh-btn eh-alt" type="submit" name="action" value="recurring_send_now"{% if not row.recurring_enabled %} disabled{% endif %}
+                    onclick="return confirm('Send the saved email to {{ free_count }} free member(s) right now?');">Send now</button>
+            </form>
+        </div>
+
+        <!-- 4. Zoom link before each live class -->
+        <div class="eh-card">
+            <div class="eh-top"><div class="eh-num">4</div><div class="eh-tt">Zoom link before each class</div></div>
+            <form method="post" class="eh-row" style="margin-top:0">
+                {% csrf_token %}
+                <span class="eh-free">Members allowed in</span>
+                <input type="hidden" name="on" value="{% if row.class_reminder_enabled %}0{% else %}1{% endif %}">
+                <button type="submit" name="action" value="toggle_class_reminders" class="eh-sw" style="background:{% if row.class_reminder_enabled %}#5C8D79{% else %}#C9C9C9{% endif %}" aria-label="Turn the Zoom link emails {% if row.class_reminder_enabled %}off{% else %}on{% endif %}"><i style="{% if row.class_reminder_enabled %}right{% else %}left{% endif %}:3px"></i></button>
+                <span class="eh-pill {% if row.class_reminder_enabled %}eh-ok{% else %}eh-off{% endif %}">{% if row.class_reminder_enabled %}On{% else %}Off{% endif %}</span>
+            </form>
+            <p class="eh-mut">{% if row.class_reminder_enabled %}Each class's link is emailed once, {{ row.class_reminder_minutes }} minutes before it starts.{% else %}Switched off. Members only see the link inside the app.{% endif %}
+                Free classes go to every member allowed in; Pro classes go to Pro members only. You can also send one by hand from <a href="{% url 'admin:live_liveclass_changelist' %}">Live classes</a>.</p>
+
+            <form method="post" class="eh-row">
+                {% csrf_token %}
+                <span>Send the link</span>
+                <select name="c_minutes" aria-label="How long before the class">{% for n, label in reminder_choices %}<option value="{{ n }}"{% if n == row.class_reminder_minutes %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+                <button class="eh-btn" type="submit" name="action" value="save_class_reminders">Save</button>
+            </form>
+
+            <p class="eh-mut" style="margin-top:14px"><b>Coming up</b></p>
+            {% for r in class_rows %}
+            <div class="eh-log"><span>{{ r.klass.title }}<span class="eh-mut"> &middot; {{ r.when }} &middot; {{ r.klass.get_access_display }} &middot; {{ r.count }} member{{ r.count|pluralize }}</span></span>
+                <span class="eh-pill {% if r.state == 'sent' %}eh-ok{% elif r.state == 'skipped' %}eh-off{% else %}eh-warn{% endif %}" style="white-space:nowrap;align-self:center">{{ r.label }}</span></div>
+            {% empty %}
+            <p class="eh-mut" style="margin:0">No classes in the next 7 days.</p>
+            {% endfor %}
+
+            <div class="eh-banner" style="margin:12px 0 0">
+                {% if not cron_ready %}The scheduler link is switched off because <code>CRON_SECRET</code> is not set, so nothing is sent automatically yet. The Send button on each class still works.
+                {% elif checked_recently %}The scheduler last checked: <b>{{ checked_at }}</b>.
+                {% else %}Runs when the scheduler link is called. Last checked: <b>{{ checked_at|default:"never" }}</b>. If this is old, check that the scheduler is set up.{% endif %}
+            </div>
+            <form method="post" class="eh-row">
+                {% csrf_token %}
+                <button class="eh-btn eh-alt" type="submit" name="action" value="class_reminders_check"{% if not row.class_reminder_enabled %} disabled{% endif %}
+                    onclick="return confirm('Check now and email the link for any class that is inside the time you chose?');">Check now</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="eh-card">
+        <div class="eh-top"><div class="eh-tt">Recently sent</div><a class="eh-mut" style="margin:0" href="{% url 'admin:activity_outreachlog_changelist' %}">Open the email log</a></div>
+        {% for r in recent %}
+        <div class="eh-log"><span>{{ r.subject }}<span class="eh-mut"> &middot; {{ r.audience }}</span></span><span class="eh-mut" style="margin:0">{{ r.sent }} sent{% if r.failed %}, {{ r.failed }} failed{% endif %} &middot; {{ r.created_at|date:"d M, H:i" }}</span></div>
+        {% empty %}
+        <p class="eh-mut" style="margin:0">Nothing sent yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

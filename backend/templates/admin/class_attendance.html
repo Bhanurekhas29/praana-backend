@@ -1,0 +1,61 @@
+{% extends 'admin/base.html' %}
+
+{% load i18n %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<style>
+    .ca-head { margin-bottom: 14px; }
+    .ca-head h2 { font-size: 18px; font-weight: 600; margin: 0; }
+    .ca-head p { margin: 2px 0 0; color: #7a8a83; font-size: 13px; }
+    .ca-sum { display: flex; gap: 10px; margin: 12px 0 16px; flex-wrap: wrap; }
+    .ca-chip { padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 500; }
+    .ca-ok { background: #E3EDE7; color: #2F5D4C; }
+    .ca-no { background: #F6DAD3; color: #8A2F1E; }
+    .ca-wrap { border: 1px solid rgba(0,0,0,.08); border-radius: 12px; background: #fff; overflow: hidden; max-width: 640px; }
+    .ca-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid rgba(0,0,0,.06); }
+    .ca-row:first-child { border-top: 0; }
+    .ca-row small { display: block; color: #7a8a83; }
+    .ca-btn { border: 0; border-radius: 10px; padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer; min-width: 88px; }
+    .ca-link { display: inline-block; margin-top: 16px; font-size: 13px; color: #3D5C4F; }
+</style>
+
+<div class="ca-head">
+    <h2>{{ klass.title }}</h2>
+    <p>{{ klass.starts_at|date:"d M Y, H:i" }} &middot; {{ klass.get_access_display }} class &middot; {{ klass.duration_min }} min</p>
+</div>
+
+<div class="ca-sum">
+    <span class="ca-chip ca-ok">{{ present }} present</span>
+    <span class="ca-chip ca-no">{{ absent }} absent</span>
+</div>
+
+<div class="ca-wrap">
+    {% for row in rows %}
+    <form method="post" class="ca-row">
+        {% csrf_token %}
+        <input type="hidden" name="user" value="{{ row.member.pk }}">
+        <input type="hidden" name="page" value="{{ page_obj.number }}">
+        <span><b>{{ row.member.name|default:row.member.email }}</b><small>{{ row.member.email }}</small></span>
+        <button type="submit" class="ca-btn {% if row.absent %}ca-no{% else %}ca-ok{% endif %}"
+            title="Click to mark {% if row.absent %}present{% else %}absent{% endif %}">{% if row.absent %}Absent{% else %}Present{% endif %}</button>
+    </form>
+    {% empty %}
+    <div class="ca-row">No members could have joined this class.</div>
+    {% endfor %}
+</div>
+{% if page_obj.paginator.num_pages > 1 %}
+<div style="display:flex;gap:12px;align-items:center;margin-top:14px;font-size:13px">
+    {% if page_obj.has_previous %}<a class="ca-link" style="margin:0" href="?page={{ page_obj.previous_page_number }}">&larr; Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} &middot; {{ page_obj.paginator.count }} members</span>
+    {% if page_obj.has_next %}<a class="ca-link" style="margin:0" href="?page={{ page_obj.next_page_number }}">Next &rarr;</a>{% endif %}
+</div>
+{% endif %}
+<p class="pa-note" style="color:#7a8a83;font-size:12px;margin-top:10px">Everyone starts as Present. Click a member to mark them Absent, and click again to undo.{% if klass.access == "pro" %} Only members who had a Pro plan at the class time are listed.{% endif %}</p>
+<a class="ca-link" href="{% url 'admin:live_liveclass_changelist' %}">&larr; Back to live classes</a>
+{% endblock %}

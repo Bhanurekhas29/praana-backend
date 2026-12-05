@@ -142,6 +142,8 @@ export default function Profile() {
 
             <SectionTitle title="Support" />
             <MenuCard>
+              <MenuRow icon="help-buoy-outline" title="Help & support" subtitle="Questions, or write to us" onPress={() => router.push('/help')} right="arrow" />
+              <MenuRow icon="receipt-outline" title="Payment history" onPress={() => router.push('/payments')} right="arrow" />
               <MenuRow icon="information-circle-outline" title="About Praana" onPress={() => setAbout(true)} right="arrow" />
               <MenuRow icon="document-text-outline" title="Terms & Conditions" onPress={() => router.push('/terms')} right="arrow" />
               <MenuRow icon="shield-checkmark-outline" title="Privacy Policy" onPress={() => router.push('/privacy')} right="arrow" />

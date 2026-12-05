@@ -162,7 +162,7 @@ function AsanaTile({ item, onPress }: { item: AsanaItem; onPress: () => void }) 
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.tile, pressed && { transform: [{ scale: 0.98 }] }]} accessibilityRole="button" accessibilityLabel={`${item.name}${item.locked ? ', Pro' : ''}`}>
       <View style={[styles.pic, item.locked && { backgroundColor: '#E4E7E5' }]}>
-        <PoseArt name={item.name} size={92} imageUri={item.cover_image} dim={item.locked} />
+        <PoseArt name={item.name} size={92} imageUri={item.cover_image} dim={item.locked} fill />
         {item.locked && (
           <View style={styles.lock}><Ionicons name="lock-closed" size={14} color={colors.ink} /></View>
         )}
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   chip: { backgroundColor: colors.white, borderRadius: radius.pill, paddingHorizontal: 16, paddingVertical: 9, ...shadow },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xxl },
   tile: { flex: 1, backgroundColor: colors.white, borderRadius: radius.card, padding: 10, ...shadow, maxWidth: '50%' },
-  pic: { height: 126, borderRadius: 15, backgroundColor: colors.mist, alignItems: 'center', justifyContent: 'center' },
+  pic: { height: 126, borderRadius: 15, backgroundColor: colors.mist, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   lock: { position: 'absolute', top: 8, right: 8, width: 30, height: 30, borderRadius: 15, backgroundColor: colors.saffron, alignItems: 'center', justifyContent: 'center' },
   name: { fontFamily: fonts.heading, fontSize: 15, color: colors.ink, marginTop: 10, marginHorizontal: 2 },
   sanskrit: { fontFamily: fonts.semi, fontStyle: 'italic', fontSize: 12, color: colors.ink, opacity: 0.6, marginHorizontal: 2, marginBottom: 8 },

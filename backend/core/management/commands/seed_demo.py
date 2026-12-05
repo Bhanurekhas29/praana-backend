@@ -22,6 +22,7 @@ from core.models import Access, Level
 from gallery.models import Album, Photo
 from live.models import LiveClass
 from plans.models import Plan, Subscription
+from support.models import Faq
 
 IST = ZoneInfo("Asia/Kolkata")
 LEVELS = {label: value for value, label in Level.choices}
@@ -41,6 +42,9 @@ class Command(BaseCommand):
             Plan.objects.update_or_create(code=p["code"], defaults=dict(
                 name=p["name"], price=p["price"], currency=p["currency"], duration_days=p["duration_days"],
                 trial_days=p["trial_days"], is_best_value=p["is_best_value"], sort_order=p["sort_order"]))
+
+        for n, f in enumerate(d.get("faqs", [])):
+            Faq.objects.update_or_create(question=f["question"], defaults=dict(answer=f["answer"], sort_order=n))
 
         for i in d["instructors"]:
             Instructor.objects.update_or_create(name=i["name"], defaults=dict(title=i["title"], bio=i["bio"]))
@@ -80,13 +84,14 @@ class Command(BaseCommand):
             asana.benefits.set([Benefit.objects.get_or_create(name=b)[0] for b in a["benefits"]])
             for s in a["steps"]:
                 AsanaStep.objects.update_or_create(asana=asana, step_no=s["step_no"], defaults=dict(
-                    title=s["title"], instruction=s["instruction"], breathing_cue=s["breathing_cue"]))
+                    title=s["title"], instruction=s["instruction"], breathing_cue=s["breathing_cue"],
+                    hold_seconds=s.get("hold_seconds")))
 
         for v in d["videos"]:
             Video.objects.update_or_create(title=v["title"], defaults=dict(
                 description=v["description"], category=VideoCategory.objects.get(name=v["category"]),
-                instructor=Instructor.objects.get(name=v["instructor"]), level=LEVELS[v["level"]],
-                duration_seconds=v["duration_seconds"], video_url=v["video_url"],
+                instructor=Instructor.objects.get(name=v["instructor"]) if v.get("instructor") else None, level=LEVELS[v["level"]],
+                duration_seconds=v["duration_seconds"], video_url=v["video_url"], credit=v.get("credit", ""),
                 access=Access(v["access"]), is_featured=v["is_featured"]))
 
         for c in d["live_classes"]:

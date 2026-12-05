@@ -3,15 +3,15 @@
   "_timezone": "Class times are Indian Standard Time (IST). Store as UTC in the database.",
 
   "plans": [
-    { "code": "monthly",   "name": "Monthly",   "price": 299,  "currency": "INR", "duration_days": 30,  "trial_days": 7, "is_best_value": false,         "sort_order": 1 },
-    { "code": "quarterly", "name": "Quarterly", "price": 699,  "currency": "INR", "duration_days": 90,  "trial_days": 7, "is_best_value": false,   "sort_order": 2 },
-    { "code": "yearly",    "name": "Yearly",    "price": 1999, "currency": "INR", "duration_days": 365, "trial_days": 7, "is_best_value": true, "sort_order": 3 }
+    { "code": "monthly", "name": "Monthly", "price": 299, "currency": "INR", "duration_days": 30, "trial_days": 0, "is_best_value": false, "sort_order": 1 },
+    { "code": "quarterly", "name": "Quarterly", "price": 699, "currency": "INR", "duration_days": 90, "trial_days": 0, "is_best_value": false, "sort_order": 2 },
+    { "code": "yearly", "name": "Yearly", "price": 1999, "currency": "INR", "duration_days": 365, "trial_days": 0, "is_best_value": true, "sort_order": 3 }
   ],
 
   "instructors": [
-    { "name": "Anjali Rao",  "title": "Senior instructor", "bio": "Vinyasa and Hatha teacher with 12 years of experience." },
-    { "name": "Ravi Kumar",  "title": "Yin and strength coach", "bio": "Specialises in Yin yoga, core strength and pranayama." },
-    { "name": "Meera Nair",  "title": "Breathwork coach", "bio": "Guides meditation, breathwork and sleep practices." }
+    { "name": "Anjali Rao", "title": "Senior instructor", "bio": "Vinyasa and Hatha teacher with 12 years of experience." },
+    { "name": "Ravi Kumar", "title": "Yin and strength coach", "bio": "Specialises in Yin yoga, core strength and pranayama." },
+    { "name": "Meera Nair", "title": "Breathwork coach", "bio": "Guides meditation, breathwork and sleep practices." }
   ],
 
   "categories": {
@@ -20,24 +20,24 @@
   },
 
   "users": [
-    { "name": "Admin",         "email": "admin@praana.app",        "password": "demo-password", "role": "admin",  "tier": "free" },
-    { "name": "Priya Sharma",  "email": "priya@example.com",       "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 2,  "last_active": "today" },
-    { "name": "Karthik Raja",  "email": "karthik.r@example.com",   "password": "demo1234", "role": "member", "tier": "pro",  "joined_days_ago": 21, "last_active": "today" },
-    { "name": "Divya Menon",   "email": "divya.m@example.com",     "password": "demo1234", "role": "member", "tier": "pro",  "joined_days_ago": 26, "last_active": "yesterday" },
-    { "name": "Arun Kumar",    "email": "arun.k@example.com",      "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 4,  "last_active": "2 days ago" },
-    { "name": "Sneha Iyer",    "email": "sneha.iyer@example.com",  "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 5,  "last_active": "today" },
-    { "name": "Rahul Verma",   "email": "rahul.v@example.com",     "password": "demo1234", "role": "member", "tier": "pro",  "joined_days_ago": 45, "last_active": "3 days ago" },
-    { "name": "Lakshmi Nair",  "email": "lakshmi.n@example.com",   "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 8,  "last_active": "5 days ago" },
-    { "name": "Vikram Singh",  "email": "vikram.s@example.com",    "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 11, "last_active": "today" },
-    { "name": "Anitha Das",    "email": "anitha.d@example.com",    "password": "demo1234", "role": "member", "tier": "pro",  "joined_days_ago": 54, "last_active": "yesterday" },
-    { "name": "Mohan Raj",     "email": "mohan.raj@example.com",   "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 13, "last_active": "1 week ago" }
+    { "name": "Admin", "email": "admin@praana.app", "password": "demo-password", "role": "admin", "tier": "free" },
+    { "name": "Priya Sharma", "email": "priya@example.com", "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 2, "last_active": "today" },
+    { "name": "Karthik Raja", "email": "karthik.r@example.com", "password": "demo1234", "role": "member", "tier": "pro", "joined_days_ago": 21, "last_active": "today" },
+    { "name": "Divya Menon", "email": "divya.m@example.com", "password": "demo1234", "role": "member", "tier": "pro", "joined_days_ago": 26, "last_active": "yesterday" },
+    { "name": "Arun Kumar", "email": "arun.k@example.com", "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 4, "last_active": "2 days ago" },
+    { "name": "Sneha Iyer", "email": "sneha.iyer@example.com", "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 5, "last_active": "today" },
+    { "name": "Rahul Verma", "email": "rahul.v@example.com", "password": "demo1234", "role": "member", "tier": "pro", "joined_days_ago": 45, "last_active": "3 days ago" },
+    { "name": "Lakshmi Nair", "email": "lakshmi.n@example.com", "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 8, "last_active": "5 days ago" },
+    { "name": "Vikram Singh", "email": "vikram.s@example.com", "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 11, "last_active": "today" },
+    { "name": "Anitha Das", "email": "anitha.d@example.com", "password": "demo1234", "role": "member", "tier": "pro", "joined_days_ago": 54, "last_active": "yesterday" },
+    { "name": "Mohan Raj", "email": "mohan.raj@example.com", "password": "demo1234", "role": "member", "tier": "free", "joined_days_ago": 13, "last_active": "1 week ago" }
   ],
 
   "subscriptions": [
-    { "user": "karthik.r@example.com", "plan": "yearly",    "status": "active",   "source": "payment" },
-    { "user": "divya.m@example.com",   "plan": "monthly",   "status": "active",   "source": "payment" },
-    { "user": "rahul.v@example.com",   "plan": "quarterly", "status": "active",   "source": "payment" },
-    { "user": "anitha.d@example.com",  "plan": "yearly",    "status": "trialing", "source": "trial" }
+    { "user": "karthik.r@example.com", "plan": "yearly", "status": "active", "source": "payment" },
+    { "user": "divya.m@example.com", "plan": "monthly", "status": "active", "source": "payment" },
+    { "user": "rahul.v@example.com", "plan": "quarterly", "status": "active", "source": "payment" },
+    { "user": "anitha.d@example.com", "plan": "yearly", "status": "trialing", "source": "trial" }
   ],
 
   "asanas": [
@@ -46,10 +46,10 @@
       "benefits": ["Better posture", "Calm focus", "Strong legs"],
       "safety_tip": "Skip the overhead reach if you have shoulder pain or feel dizzy.",
       "steps": [
-        { "step_no": 1, "title": "Stand with feet together", "instruction": "Place your feet together or hip-width apart and spread your toes. Feel your weight even on both feet.", "breathing_cue": "Breathe naturally" },
-        { "step_no": 2, "title": "Lengthen your spine", "instruction": "Stand tall, lift the crown of your head toward the ceiling and relax your shoulders.", "breathing_cue": "Inhale to grow tall" },
-        { "step_no": 3, "title": "Arms by your sides", "instruction": "Let your arms rest beside you with palms facing forward. Keep your chin level.", "breathing_cue": "Exhale and soften" },
-        { "step_no": 4, "title": "Reach up and breathe", "instruction": "Sweep your arms overhead with palms facing each other. Hold for 5 slow breaths.", "breathing_cue": "Inhale up, exhale down" }
+        { "step_no": 1, "title": "Stand with feet together", "instruction": "Place your feet together or hip-width apart and spread your toes. Feel your weight even on both feet.", "breathing_cue": "Breathe naturally", "hold_seconds": 10 },
+        { "step_no": 2, "title": "Lengthen your spine", "instruction": "Stand tall, lift the crown of your head toward the ceiling and relax your shoulders.", "breathing_cue": "Inhale to grow tall", "hold_seconds": 10 },
+        { "step_no": 3, "title": "Arms by your sides", "instruction": "Let your arms rest beside you with palms facing forward. Keep your chin level.", "breathing_cue": "Exhale and soften", "hold_seconds": 10 },
+        { "step_no": 4, "title": "Reach up and breathe", "instruction": "Sweep your arms overhead with palms facing each other. Hold for 5 slow breaths.", "breathing_cue": "Inhale up, exhale down", "hold_seconds": 30 }
       ]
     },
     {
@@ -57,10 +57,12 @@
       "benefits": ["Balance", "Focus", "Hip opening"],
       "safety_tip": "Rest your foot on the calf or ankle, never on the knee. Stand near a wall if you wobble.",
       "steps": [
-        { "step_no": 1, "title": "Stand on one leg", "instruction": "Shift your weight onto your left foot and press it firmly into the floor. Pick a point ahead to look at.", "breathing_cue": "Breathe slowly" },
-        { "step_no": 2, "title": "Foot to inner leg", "instruction": "Bring your right foot to your left ankle, calf or inner thigh. Press the foot and leg gently together.", "breathing_cue": "Exhale as you lift" },
-        { "step_no": 3, "title": "Hands at your chest", "instruction": "Press your palms together at your heart. Keep your hips level and your spine tall.", "breathing_cue": "Inhale and lengthen" },
-        { "step_no": 4, "title": "Raise your arms", "instruction": "Reach your arms overhead like branches. Hold for 5 breaths, then switch sides.", "breathing_cue": "Steady, even breaths" }
+        { "step_no": 1, "title": "Stand on one leg", "instruction": "Shift your weight onto your left foot and press it firmly into the floor. Pick a point ahead to look at.", "breathing_cue": "Breathe slowly", "hold_seconds": 10 },
+        { "step_no": 2, "title": "Foot to inner leg", "instruction": "Bring your right foot to your left ankle, calf or inner thigh. Press the foot and leg gently together.", "breathing_cue": "Exhale as you lift", "hold_seconds": 10 },
+        { "step_no": 3, "title": "Hands at your chest", "instruction": "Press your palms together at your heart. Keep your hips level and your spine tall.", "breathing_cue": "Inhale and lengthen", "hold_seconds": 10 },
+        { "step_no": 4, "title": "Raise your arms", "instruction": "Reach your arms overhead like branches. Hold for 5 breaths.", "breathing_cue": "Steady, even breaths", "hold_seconds": 30 },
+        { "step_no": 5, "title": "Switch sides", "instruction": "Lower your arms and foot slowly. Shift onto your right foot and bring your left foot to your right ankle, calf or inner thigh.", "breathing_cue": "Exhale as you lower", "hold_seconds": 20 },
+        { "step_no": 6, "title": "Raise your arms again", "instruction": "Press your palms together at your heart, then reach up overhead. Hold for 5 breaths and lower with control.", "breathing_cue": "Steady, even breaths", "hold_seconds": 40 }
       ]
     },
     {
@@ -85,60 +87,122 @@
         { "step_no": 4, "title": "Stretch your arms", "instruction": "Reach your arms forward on the mat. Stay for 5 to 10 breaths.", "breathing_cue": "Breathe into your back" }
       ]
     },
-    { "name": "Warrior II",   "sanskrit_name": "Virabhadrasana II",     "category": "Standing", "level": "Intermediate", "duration_min": 3, "access": "pro", "benefits": ["Leg strength", "Stamina", "Focus"],            "safety_tip": "Keep your front knee over your ankle, not past it.", "steps": [] },
-    { "name": "Downward Dog", "sanskrit_name": "Adho Mukha Svanasana",  "category": "Strength", "level": "Beginner",     "duration_min": 2, "access": "pro", "benefits": ["Full-body stretch", "Strong arms", "Energy"], "safety_tip": "Bend your knees if your hamstrings feel tight.",       "steps": [] },
-    { "name": "Cobra",        "sanskrit_name": "Bhujangasana",          "category": "Backbend", "level": "Beginner",     "duration_min": 2, "access": "pro", "benefits": ["Spine strength", "Open chest", "Posture"],     "safety_tip": "Keep your elbows slightly bent and your hips on the mat.", "steps": [] },
-    { "name": "Bridge",       "sanskrit_name": "Setu Bandhasana",       "category": "Backbend", "level": "Beginner",     "duration_min": 2, "access": "pro", "benefits": ["Strong glutes", "Open hips", "Back relief"],   "safety_tip": "Do not turn your head while your hips are lifted.", "steps": [] },
-    { "name": "Chair",        "sanskrit_name": "Utkatasana",            "category": "Standing", "level": "Intermediate", "duration_min": 2, "access": "pro", "benefits": ["Leg strength", "Core", "Heat"],                 "safety_tip": "Keep your knees behind your toes.", "steps": [] },
-    { "name": "Plank",        "sanskrit_name": "Phalakasana",           "category": "Strength", "level": "Intermediate", "duration_min": 1, "access": "pro", "benefits": ["Core strength", "Shoulders", "Endurance"],      "safety_tip": "Lower your knees if your lower back sags.", "steps": [] }
+    {
+      "name": "Warrior II", "sanskrit_name": "Virabhadrasana II", "category": "Standing", "level": "Intermediate", "duration_min": 3, "access": "pro",
+      "benefits": ["Leg strength", "Stamina", "Focus"],
+      "safety_tip": "Keep your front knee over your ankle, not past it.",
+      "steps": [
+        { "step_no": 1, "title": "Step your feet wide", "instruction": "Stand with your feet about a leg's length apart. Turn your front foot out and keep your back foot slightly in. Bend your front knee over your ankle.", "breathing_cue": "Breathe naturally", "hold_seconds": 20 },
+        { "step_no": 2, "title": "Stack your torso", "instruction": "Keep your hips open to the side and your spine tall. Your shoulders stay over your hips.", "breathing_cue": "Inhale and lengthen", "hold_seconds": 20 },
+        { "step_no": 3, "title": "Arms to shoulder height", "instruction": "Reach both arms out, palms down, in line with your shoulders. Keep your shoulders soft.", "breathing_cue": "Exhale and relax your shoulders", "hold_seconds": 20 },
+        { "step_no": 4, "title": "Gaze over your front hand", "instruction": "Turn your head and look past your front fingertips. Hold for 5 breaths, pressing evenly through both feet.", "breathing_cue": "Steady, even breaths", "hold_seconds": 40 },
+        { "step_no": 5, "title": "Switch sides", "instruction": "Straighten your legs, then turn your other foot out and bend that knee over your ankle.", "breathing_cue": "Exhale as you switch", "hold_seconds": 30 },
+        { "step_no": 6, "title": "Gaze over your other hand", "instruction": "Look past your front fingertips again. Hold for 5 breaths, then step your feet together and rest.", "breathing_cue": "Steady, even breaths", "hold_seconds": 50 }
+      ]
+    },
+    {
+      "name": "Downward Dog", "sanskrit_name": "Adho Mukha Svanasana", "category": "Strength", "level": "Beginner", "duration_min": 2, "access": "pro",
+      "benefits": ["Full-body stretch", "Strong arms", "Energy"],
+      "safety_tip": "Bend your knees if your hamstrings feel tight.",
+      "steps": [
+        { "step_no": 1, "title": "Place your hands", "instruction": "Start on hands and knees. Spread your fingers wide and press your palms into the mat, with your hands under your shoulders.", "breathing_cue": "Breathe naturally", "hold_seconds": 15 },
+        { "step_no": 2, "title": "Tuck your toes and lift your hips", "instruction": "Curl your toes under and lift your hips up and back, making an upside-down V.", "breathing_cue": "Exhale as you lift", "hold_seconds": 15 },
+        { "step_no": 3, "title": "Straighten your legs", "instruction": "Press your heels toward the floor. Bend your knees as much as you need to keep your back long.", "breathing_cue": "Inhale and lengthen your spine", "hold_seconds": 20 },
+        { "step_no": 4, "title": "Relax your head and neck", "instruction": "Let your head hang between your arms. Look toward your feet or knees.", "breathing_cue": "Soft, slow breaths", "hold_seconds": 20 },
+        { "step_no": 5, "title": "Hold and breathe", "instruction": "Stay for 5 to 8 breaths, pressing evenly through both hands. Lower your knees to the mat to rest.", "breathing_cue": "Breathe into your back", "hold_seconds": 50 }
+      ]
+    },
+    {
+      "name": "Cobra", "sanskrit_name": "Bhujangasana", "category": "Backbend", "level": "Beginner", "duration_min": 2, "access": "pro",
+      "benefits": ["Spine strength", "Open chest", "Posture"],
+      "safety_tip": "Keep your elbows slightly bent and your hips on the mat.",
+      "steps": [
+        { "step_no": 1, "title": "Lie on your belly", "instruction": "Lie face down with your legs together and the tops of your feet on the mat. Rest your forehead on the mat.", "breathing_cue": "Breathe naturally", "hold_seconds": 15 },
+        { "step_no": 2, "title": "Hands under your shoulders", "instruction": "Place your palms flat beside your chest and hug your elbows close to your sides.", "breathing_cue": "Exhale and settle", "hold_seconds": 15 },
+        { "step_no": 3, "title": "Lift your chest", "instruction": "Press into your hands and lift your chest, keeping your elbows slightly bent and your hips on the mat. Look straight ahead.", "breathing_cue": "Inhale as you lift", "hold_seconds": 50 },
+        { "step_no": 4, "title": "Relax your shoulders", "instruction": "Draw your shoulders away from your ears and keep your neck long. Hold for 5 breaths, then lower slowly.", "breathing_cue": "Slow, steady breaths", "hold_seconds": 40 }
+      ]
+    },
+    {
+      "name": "Bridge", "sanskrit_name": "Setu Bandhasana", "category": "Backbend", "level": "Beginner", "duration_min": 2, "access": "pro",
+      "benefits": ["Strong glutes", "Open hips", "Back relief"],
+      "safety_tip": "Do not turn your head while your hips are lifted.",
+      "steps": [
+        { "step_no": 1, "title": "Lie on your back", "instruction": "Lie down with your arms by your sides, palms down. Rest your head and shoulders on the mat.", "breathing_cue": "Breathe naturally", "hold_seconds": 15 },
+        { "step_no": 2, "title": "Bend your knees", "instruction": "Bend your knees and place your feet flat on the mat, hip-width apart and close to your hips.", "breathing_cue": "Exhale and settle", "hold_seconds": 15 },
+        { "step_no": 3, "title": "Lift your hips", "instruction": "Press into your feet and arms and lift your hips toward the ceiling. Keep your knees over your ankles.", "breathing_cue": "Inhale as you lift", "hold_seconds": 50 },
+        { "step_no": 4, "title": "Hold and breathe", "instruction": "Keep your neck still and your chin away from your chest. Hold for 5 breaths, then lower slowly, one bone at a time.", "breathing_cue": "Steady, even breaths", "hold_seconds": 40 }
+      ]
+    },
+    {
+      "name": "Chair", "sanskrit_name": "Utkatasana", "category": "Standing", "level": "Intermediate", "duration_min": 2, "access": "pro",
+      "benefits": ["Leg strength", "Core", "Heat"],
+      "safety_tip": "Keep your knees behind your toes.",
+      "steps": [
+        { "step_no": 1, "title": "Bend your knees", "instruction": "Stand with your feet together or hip-width apart. Bend your knees as if sitting back into a chair.", "breathing_cue": "Exhale as you bend", "hold_seconds": 20 },
+        { "step_no": 2, "title": "Sit your hips back", "instruction": "Keep your knees behind your toes and your chest lifted. Lean forward from your hips, not your waist.", "breathing_cue": "Inhale and lengthen", "hold_seconds": 20 },
+        { "step_no": 3, "title": "Raise your arms", "instruction": "Reach your arms up beside your ears, palms facing each other. Keep your shoulders away from your ears.", "breathing_cue": "Inhale as you reach", "hold_seconds": 40 },
+        { "step_no": 4, "title": "Hold and breathe", "instruction": "Hold for 5 breaths, pressing your weight into your heels. Then straighten your legs and lower your arms.", "breathing_cue": "Steady, even breaths", "hold_seconds": 40 }
+      ]
+    },
+    {
+      "name": "Plank", "sanskrit_name": "Phalakasana", "category": "Strength", "level": "Intermediate", "duration_min": 1, "access": "pro",
+      "benefits": ["Core strength", "Shoulders", "Endurance"],
+      "safety_tip": "Lower your knees if your lower back sags.",
+      "steps": [
+        { "step_no": 1, "title": "Hands under shoulders", "instruction": "Start on hands and knees with your hands directly under your shoulders and your fingers spread wide.", "breathing_cue": "Breathe naturally", "hold_seconds": 10 },
+        { "step_no": 2, "title": "Step your feet back", "instruction": "Tuck your toes and step your feet back, hip-width apart.", "breathing_cue": "Exhale as you step", "hold_seconds": 10 },
+        { "step_no": 3, "title": "Make one long line", "instruction": "Straighten your legs. Hold your body in a straight line from head to heels and draw your belly in.", "breathing_cue": "Inhale and lengthen", "hold_seconds": 10 },
+        { "step_no": 4, "title": "Keep your neck long", "instruction": "Look at the floor just ahead of your hands. Keep your shoulders over your wrists.", "breathing_cue": "Soft, slow breaths", "hold_seconds": 10 },
+        { "step_no": 5, "title": "Hold and breathe", "instruction": "Hold for 5 breaths. If your lower back sags, lower your knees. Then rest in Child's Pose.", "breathing_cue": "Steady, even breaths", "hold_seconds": 20 }
+      ]
+    }
   ],
 
   "videos": [
-    { "title": "Gentle Morning Stretch",     "category": "Yoga",       "instructor": "Anjali Rao", "level": "Beginner",     "duration_seconds": 750,  "access": "free", "is_featured": true,  "video_url": "https://youtu.be/REPLACE_ME_01", "video_provider": "youtube", "description": "A soft wake-up flow to loosen your neck, shoulders and spine. No experience needed." },
-    { "title": "Box Breathing Basics",       "category": "Pranayama",  "instructor": "Ravi Kumar", "level": "All levels",   "duration_seconds": 525,  "access": "free", "is_featured": false, "video_url": "https://youtu.be/REPLACE_ME_02", "video_provider": "youtube", "description": "Learn the 4-4-4-4 breathing pattern used to calm the nervous system in minutes." },
-    { "title": "10-Minute Calm Meditation",  "category": "Meditation", "instructor": "Meera Nair", "level": "Beginner",     "duration_seconds": 600,  "access": "free", "is_featured": false, "video_url": "https://vimeo.com/REPLACE_ME_03", "video_provider": "vimeo",   "description": "A simple guided sitting practice to settle a busy mind. Sit comfortably and follow along." },
-    { "title": "Power Yoga Flow",            "category": "Yoga",       "instructor": "Anjali Rao", "level": "Intermediate", "duration_seconds": 1800, "access": "pro",  "is_featured": false, "video_url": "https://youtu.be/REPLACE_ME_04", "video_provider": "youtube", "description": "A strong, flowing practice that builds heat, strength and stamina." },
-    { "title": "Deep Sleep Yoga Nidra",      "category": "Sleep",      "instructor": "Meera Nair", "level": "All levels",   "duration_seconds": 1500, "access": "pro",  "is_featured": false, "video_url": "https://vimeo.com/REPLACE_ME_05", "video_provider": "vimeo",   "description": "A guided body-scan to melt tension and help you drift into deep rest." },
-    { "title": "Evening Wind Down",          "category": "Sleep",      "instructor": "Meera Nair", "level": "Beginner",     "duration_seconds": 920,  "access": "free", "is_featured": false, "video_url": "https://youtu.be/REPLACE_ME_06", "video_provider": "youtube", "description": "Slow stretches and breathing to switch off after a long day." },
-    { "title": "Alternate Nostril Breathing","category": "Pranayama",  "instructor": "Ravi Kumar", "level": "Beginner",     "duration_seconds": 550,  "access": "pro",  "is_featured": false, "video_url": "https://youtu.be/REPLACE_ME_07", "video_provider": "youtube", "description": "Nadi Shodhana to balance energy and sharpen focus." },
-    { "title": "Yoga for Back Relief",       "category": "Yoga",       "instructor": "Anjali Rao", "level": "Beginner",     "duration_seconds": 1080, "access": "free", "is_featured": false, "video_url": "https://youtu.be/REPLACE_ME_08", "video_provider": "youtube", "description": "Gentle poses to ease stiffness and strengthen your lower back." },
-    { "title": "Mindful Body Scan",          "category": "Meditation", "instructor": "Meera Nair", "level": "All levels",   "duration_seconds": 720,  "access": "pro",  "is_featured": false, "video_url": "https://vimeo.com/REPLACE_ME_09", "video_provider": "vimeo",   "description": "Move your attention slowly through the body and release what you find." },
-    { "title": "Yoga for Seniors",           "category": "Yoga",       "instructor": "Ravi Kumar", "level": "Beginner",     "duration_seconds": 1200, "access": "pro",  "is_featured": false, "video_url": "https://youtu.be/REPLACE_ME_10", "video_provider": "youtube", "description": "Chair-friendly movements for balance, joints and gentle strength." }
+    { "title": "Hatha Yoga for Beginners: Easy Ground Work", "category": "Yoga", "level": "Beginner", "duration_seconds": 2567, "access": "free", "is_featured": true, "video_url": "https://www.youtube.com/watch?v=o3kA7G3hZbg", "video_provider": "youtube", "description": "A complete, relaxing 43-minute Hatha class of simple floor-based poses. Good for beginners.", "credit": "Video by Relax24 · CC BY" },
+    { "title": "Restorative Yoga, 60 Minutes (props needed)", "category": "Yoga", "level": "Beginner", "duration_seconds": 3982, "access": "pro", "is_featured": false, "video_url": "https://www.youtube.com/watch?v=OE6gXyveuY4", "video_provider": "youtube", "description": "A slow, full-body restorative class with long, supported holds. You will need props such as a bolster, blocks and blankets.", "credit": "Video by Caitlin Coan · CC BY" },
+    { "title": "10 Minute Anxiety Relief Practice", "category": "Meditation", "level": "Beginner", "duration_seconds": 583, "access": "free", "is_featured": false, "video_url": "https://www.youtube.com/watch?v=LBEAJcp0lTs", "video_provider": "youtube", "description": "A short guided practice to calm anxious thoughts.", "credit": "Video by Mindful Moments · CC BY" },
+    { "title": "10-Minute Guided Meditation for Positive Energy", "category": "Meditation", "level": "Beginner", "duration_seconds": 753, "access": "pro", "is_featured": false, "video_url": "https://www.youtube.com/watch?v=GQFrk6KPRfg", "video_provider": "youtube", "description": "A morning meditation to start the day with steady, positive energy.", "credit": "Video by Meditation Motivation With Marie · CC BY" },
+    { "title": "Kapalbhati Pranayama (Breath of Fire)", "category": "Pranayama", "level": "Intermediate", "duration_seconds": 825, "access": "free", "is_featured": false, "video_url": "https://www.youtube.com/watch?v=k3kNuxe1Np8", "video_provider": "youtube", "description": "Learn Kapalbhati, the quick cleansing breath. Skip it if you are pregnant or have high blood pressure.", "credit": "Video by Prashantj yoga · CC BY" },
+    { "title": "Chest Expansion and Deep Breathing Exercise", "category": "Pranayama", "level": "Beginner", "duration_seconds": 325, "access": "pro", "is_featured": false, "video_url": "https://www.youtube.com/watch?v=_mRXt43cKo4", "video_provider": "youtube", "description": "A short breathing exercise to open the chest and deepen your breath.", "credit": "Video by Jagat Singh Bisht · CC BY" },
+    { "title": "Yoga Nidra: Guided Relaxation", "category": "Sleep", "level": "Beginner", "duration_seconds": 2952, "access": "free", "is_featured": false, "video_url": "https://www.youtube.com/watch?v=e9dEWqyi27s", "video_provider": "youtube", "description": "A calm guided yoga nidra for deep relaxation and sleep.", "credit": "Video by Konstantin Rubinov · CC BY" },
+    { "title": "NSDR Yoga Nidra: Intentions in Meditation", "category": "Sleep", "level": "Beginner", "duration_seconds": 2965, "access": "pro", "is_featured": false, "video_url": "https://www.youtube.com/watch?v=CYLwyd_L2Es", "video_provider": "youtube", "description": "A guided NSDR yoga nidra session, with time to set an intention.", "credit": "Video by The Alembic · CC BY" }
   ],
 
   "live_classes": [
-    { "title": "Morning Vinyasa Flow",    "instructor": "Anjali Rao", "level": "Beginner",     "day_offset": 0, "time_ist": "07:00", "duration_min": 45, "access": "free", "status": "live",      "zoom_url": "https://zoom.us/j/REPLACE_ME_01" },
-    { "title": "Evening Yin & Restore",   "instructor": "Ravi Kumar", "level": "All levels",   "day_offset": 0, "time_ist": "18:30", "duration_min": 60, "access": "pro",  "status": "scheduled", "zoom_url": "https://zoom.us/j/REPLACE_ME_02" },
-    { "title": "Pranayama & Breathwork",  "instructor": "Meera Nair", "level": "Beginner",     "day_offset": 1, "time_ist": "06:00", "duration_min": 30, "access": "free", "status": "scheduled", "zoom_url": "https://zoom.us/j/REPLACE_ME_03" },
-    { "title": "Hatha Basics",            "instructor": "Anjali Rao", "level": "Beginner",     "day_offset": 3, "time_ist": "06:30", "duration_min": 50, "access": "free", "status": "scheduled", "zoom_url": "https://zoom.us/j/REPLACE_ME_04" },
-    { "title": "Core Strength Flow",      "instructor": "Ravi Kumar", "level": "Intermediate", "day_offset": 3, "time_ist": "19:00", "duration_min": 40, "access": "pro",  "status": "scheduled", "zoom_url": "https://zoom.us/j/REPLACE_ME_05" },
-    { "title": "Weekend Flow",            "instructor": "Anjali Rao", "level": "All levels",   "day_offset": -2, "time_ist": "08:00", "duration_min": 60, "access": "free", "status": "completed", "zoom_url": "https://zoom.us/j/REPLACE_ME_06" }
+    { "title": "Morning Vinyasa Flow", "instructor": "Anjali Rao", "level": "Beginner", "day_offset": 0, "time_ist": "07:00", "duration_min": 45, "access": "free", "status": "live", "zoom_url": "https://zoom.us/j/REPLACE_ME_01" },
+    { "title": "Evening Yin & Restore", "instructor": "Ravi Kumar", "level": "All levels", "day_offset": 0, "time_ist": "18:30", "duration_min": 60, "access": "pro", "status": "scheduled", "zoom_url": "https://zoom.us/j/REPLACE_ME_02" },
+    { "title": "Pranayama & Breathwork", "instructor": "Meera Nair", "level": "Beginner", "day_offset": 1, "time_ist": "06:00", "duration_min": 30, "access": "free", "status": "scheduled", "zoom_url": "https://zoom.us/j/REPLACE_ME_03" },
+    { "title": "Hatha Basics", "instructor": "Anjali Rao", "level": "Beginner", "day_offset": 3, "time_ist": "06:30", "duration_min": 50, "access": "free", "status": "scheduled", "zoom_url": "https://zoom.us/j/REPLACE_ME_04" },
+    { "title": "Core Strength Flow", "instructor": "Ravi Kumar", "level": "Intermediate", "day_offset": 3, "time_ist": "19:00", "duration_min": 40, "access": "pro", "status": "scheduled", "zoom_url": "https://zoom.us/j/REPLACE_ME_05" },
+    { "title": "Weekend Flow", "instructor": "Anjali Rao", "level": "All levels", "day_offset": -2, "time_ist": "08:00", "duration_min": 60, "access": "free", "status": "completed", "zoom_url": "https://zoom.us/j/REPLACE_ME_06" }
   ],
 
   "albums": ["Events", "Retreats", "Studio", "Stories"],
 
   "photos": [
-    { "album": "Events",   "caption": "Sunrise yoga on the terrace", "image_url": null },
-    { "album": "Events",   "caption": "Group meditation circle",     "image_url": null },
-    { "album": "Retreats", "caption": "Mountain retreat day 1",      "image_url": null },
-    { "album": "Retreats", "caption": "Tree pose by the lake",       "image_url": null },
-    { "album": "Studio",   "caption": "The Praana studio",           "image_url": null },
-    { "album": "Studio",   "caption": "Mats ready for class",        "image_url": null },
-    { "album": "Events",   "caption": "Anjali leading Vinyasa",      "image_url": null },
-    { "album": "Retreats", "caption": "Sunset breathwork",           "image_url": null },
-    { "album": "Stories",  "caption": "\"I sleep better now\"",      "image_url": null },
-    { "album": "Stories",  "caption": "Back pain relief journey",    "image_url": null },
-    { "album": "Events",   "caption": "Teacher training day",        "image_url": null },
-    { "album": "Studio",   "caption": "Quiet studio corner",         "image_url": null }
+    { "album": "Events", "caption": "Sunrise yoga on the terrace", "image_url": null },
+    { "album": "Events", "caption": "Group meditation circle", "image_url": null },
+    { "album": "Retreats", "caption": "Mountain retreat day 1", "image_url": null },
+    { "album": "Retreats", "caption": "Tree pose by the lake", "image_url": null },
+    { "album": "Studio", "caption": "The Praana studio", "image_url": null },
+    { "album": "Studio", "caption": "Mats ready for class", "image_url": null },
+    { "album": "Events", "caption": "Vinyasa class in the studio", "image_url": null },
+    { "album": "Retreats", "caption": "Sunset breathwork", "image_url": null },
+    { "album": "Stories", "caption": "Rest and recovery", "image_url": null },
+    { "album": "Stories", "caption": "Gentle back care", "image_url": null },
+    { "album": "Events", "caption": "Teacher training day", "image_url": null },
+    { "album": "Studio", "caption": "Quiet studio corner", "image_url": null }
   ],
 
   "badges": [
-    { "code": "first_breath", "name": "First breath",  "description": "Finish your first practice", "icon": "seedling" },
-    { "code": "streak_3",     "name": "3-day streak",  "description": "Practise 3 days in a row",   "icon": "flame" },
-    { "code": "early_bird",   "name": "Early bird",    "description": "Practise before 7 AM",       "icon": "sunrise" },
-    { "code": "streak_7",     "name": "7-day streak",  "description": "Practise 7 days in a row",   "icon": "star" },
-    { "code": "classes_10",   "name": "10 classes",    "description": "Join 10 live classes",       "icon": "target" },
-    { "code": "zen_master",   "name": "Zen master",    "description": "Reach 1000 minutes",         "icon": "lotus" }
+    { "code": "first_breath", "name": "First breath", "description": "Finish your first practice", "icon": "seedling" },
+    { "code": "streak_3", "name": "3-day streak", "description": "Practise 3 days in a row", "icon": "flame" },
+    { "code": "early_bird", "name": "Early bird", "description": "Practise before 7 AM", "icon": "sunrise" },
+    { "code": "streak_7", "name": "7-day streak", "description": "Practise 7 days in a row", "icon": "star" },
+    { "code": "classes_10", "name": "10 classes", "description": "Join 10 live classes", "icon": "target" },
+    { "code": "zen_master", "name": "Zen master", "description": "Reach 1000 minutes", "icon": "lotus" }
   ],
 
   "demo_member_activity": {
@@ -146,9 +210,22 @@
     "user": "priya@example.com",
     "badges": ["first_breath", "streak_3", "early_bird"],
     "practice_logs": [
-      { "days_ago": 3, "source_type": "video",      "minutes": 34 },
+      { "days_ago": 3, "source_type": "video", "minutes": 34 },
       { "days_ago": 2, "source_type": "live_class", "minutes": 58 },
-      { "days_ago": 1, "source_type": "asana",      "minutes": 50 }
+      { "days_ago": 1, "source_type": "asana", "minutes": 50 }
     ]
-  }
+  },
+
+  "faqs": [
+    { "question": "How do I start a free trial?", "answer": "Open Profile, tap your plan card, choose a plan and confirm. New members get a free trial on their first plan. No payment is taken for the trial." },
+    { "question": "What do I get with Pro?", "answer": "Every pose with step-by-step guidance, the full video library and all live classes. Free members can open the poses and videos that are not marked with a lock." },
+    { "question": "How do I pay, and is it safe?", "answer": "Payments are made on the secure Cashfree page with UPI, a card or net banking. Praana never sees or stores your card or bank details." },
+    { "question": "I paid but my plan did not start.", "answer": "Wait a minute, then open Plans again. If it still shows Free, send us a message from this screen with the date and amount, and we will fix it. If money left your account without a plan, it is returned automatically in a few working days." },
+    { "question": "How do I cancel my plan?", "answer": "Open Profile, tap your plan, then Cancel plan. You keep Pro until the end of the period you already paid for, then your account goes back to Free." },
+    { "question": "I did not get my verification code.", "answer": "Check your spam folder, then tap Resend on the verification screen. You can ask for a new code once a minute. If you typed the wrong email, tap Change it." },
+    { "question": "I forgot my password.", "answer": "On the login screen tap Forgot password and enter your email. We send a link that lets you choose a new password. The link works for 24 hours." },
+    { "question": "How do I change my name, email or photo?", "answer": "Open Profile and tap your name or the edit button. If you change your email you will be asked to verify the new one." },
+    { "question": "How do I delete my account?", "answer": "Open Profile, tap Delete account and enter your password. Your personal data is removed straight away. You can also read how it works on our delete account page." },
+    { "question": "A video or live class is not playing.", "answer": "Check your internet connection and try again. Live classes open a few minutes before the start time. If a video still does not play, send us a message with the video name." }
+  ]
 }

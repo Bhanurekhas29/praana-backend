@@ -12,6 +12,8 @@ import { ALL, asanaQuery as videoQuery, FREE, YOUTUBE } from '@/lib/asanaQuery';
 import { videoCountLine } from '@/lib/video';
 import { colors, fonts, radius, shadow, space } from '@/theme';
 
+const DEMO_NOTE = "The videos shown here are for the app's demo only, to show to the client. Once the app is finalised, the respective videos will be used.";
+
 const PAGE = 20;
 
 export default function VideoLibrary() {
@@ -134,6 +136,12 @@ export default function VideoLibrary() {
         <AppText variant="title">Videos</AppText>
         <AppText variant="small" style={{ marginTop: 2, fontSize: 14 }}>{loading && !items.length ? ' ' : videoCountLine(meta.total, meta.free)}</AppText>
 
+        {/* demo notice: remove this block (and DEMO_NOTE) once the real videos are in */}
+        <View style={styles.demoNote} accessibilityRole="text">
+          <Ionicons name="information-circle-outline" size={20} color={colors.forest} style={{ marginTop: 1 }} />
+          <Text style={styles.demoText}>{DEMO_NOTE}</Text>
+        </View>
+
         <View style={styles.search}>
           <Ionicons name="search" size={20} color={colors.sage} />
           <TextInput value={typed} onChangeText={setTyped} placeholder="Search videos" placeholderTextColor={colors.lock} autoCapitalize="none" autoCorrect={false}
@@ -191,6 +199,8 @@ export default function VideoLibrary() {
 }
 
 const styles = StyleSheet.create({
+  demoNote: { flexDirection: 'row', gap: 8, backgroundColor: colors.mist, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, marginTop: space.md },
+  demoText: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18, color: colors.forest },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.white, borderWidth: 2, borderColor: colors.mist, borderRadius: radius.pill, paddingHorizontal: 16, marginTop: space.lg, height: 50 },
   searchInput: { flex: 1, fontFamily: fonts.semi, fontSize: 16, color: colors.ink, height: 46, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}) },
   chip: { backgroundColor: colors.white, borderRadius: radius.pill, paddingHorizontal: 16, paddingVertical: 9, ...shadow },

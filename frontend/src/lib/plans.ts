@@ -112,8 +112,16 @@ export function planErrorMessage(code: string | undefined, fallback: string): st
   switch (code) {
     case 'already_subscribed': return 'You already have a plan. Open Manage plan to see it.';
     case 'payments_unavailable': return 'Payments are not switched on yet. Please try again later.';
+    case 'payment_required': return 'This plan has to be paid for. Please pay to continue.';
+    case 'payment_gateway': return 'We could not reach the payment service. Please try again.';
+    case 'email_not_verified': return 'Please verify your email first.';
     case 'no_active_subscription': return 'You do not have an active plan.';
     case 'network': return 'No connection. Check your internet and try again.';
     default: return fallback || 'Something went wrong. Please try again.';
   }
+}
+
+/** Words for a receipt row */
+export function receiptStatus(status: string): string {
+  return status === 'paid' ? 'Paid' : 'Not completed';
 }

@@ -16,19 +16,27 @@ test('every pose in the seed data has a drawing', () => {
   }
 });
 
-test('the free poses have four drawn steps, like the seed data', () => {
-  for (const name of FREE_POSES) assert.equal(stepCount(name), 4, name);
-  assert.equal(stepCount('Warrior II'), 0);
+// How many steps each pose has in the seed data. Tree and Warrior II are held on both sides, so their steps are
+// longer; the first side is finished after FIRST_SIDE steps (default: all of them).
+const STEPS: Record<string, number> = { Tree: 6, 'Warrior II': 6, 'Downward Dog': 5, Plank: 5 };
+const stepsOf = (name: string) => STEPS[name] ?? 4;
+const FIRST_SIDE: Record<string, number> = { Tree: 4, 'Warrior II': 4 };
+const firstSide = (name: string) => FIRST_SIDE[name] ?? stepsOf(name);
+// Mountain and Tree swap one arm drawing for another in step 4, so only their first three steps just add
+const onlyAdds = (name: string) => (name === 'Mountain' || name === 'Tree' ? 3 : firstSide(name));
+
+test('every pose has drawn steps, like the seed data', () => {
+  for (const name of ALL_POSES) assert.equal(stepCount(name), stepsOf(name), name);
 });
 
 test('each step adds something new and never removes what was already drawn', () => {
-  for (const name of FREE_POSES) {
-    for (let i = 0; i < 4; i++) {
+  for (const name of ALL_POSES) {
+    for (let i = 0; i < stepsOf(name); i++) {
       const step = poseStep(name, i);
       assert.ok(step && step.hi.length > 0, `${name} step ${i + 1} adds nothing`);
     }
-    // from step 2 on, everything the previous step drew is still there
-    for (let i = 1; i < 3; i++) {
+    // up to the end of the first side, everything the previous step drew is still there
+    for (let i = 1; i < onlyAdds(name); i++) {
       const before = poseStep(name, i - 1)!;
       const now = poseStep(name, i)!;
       const drawnBefore = [...before.base, ...before.hi];
@@ -37,12 +45,13 @@ test('each step adds something new and never removes what was already drawn', ()
   }
 });
 
-test('the last step of a free pose finishes the figure', () => {
-  for (const name of FREE_POSES) {
-    const last = poseStep(name, 3)!;
+test('the last step of the first side finishes the figure', () => {
+  for (const name of ALL_POSES) {
+    const last = poseStep(name, firstSide(name) - 1)!;
     const drawn = new Set([...last.base, ...last.hi]);
     const figure = poseFigure(name)!;
-    // the library figure uses the arms-down version for Mountain and arms-up for Tree, so allow one arm part to differ
+    // the library figure uses the arms-down version for Mountain and arms-up for Tree, and one joined line for
+    // Downward Dog and Bridge, so allow one part to differ
     const missing = figure.filter((d) => !drawn.has(d));
     assert.ok(missing.length <= 1, `${name}: ${missing.length} parts of the figure are never drawn in the steps`);
   }

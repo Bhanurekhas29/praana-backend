@@ -10,7 +10,7 @@ from pathlib import Path
 
 import dj_database_url
 from django.templatetags.static import static
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -72,6 +72,7 @@ INSTALLED_APPS = [
     "live",
     "gallery",
     "activity",
+    "support",
 ]
 
 MIDDLEWARE = [
@@ -148,6 +149,13 @@ SIMPLE_JWT = {
 # but it must stay OFF on a real server until Razorpay is connected, so it needs DEMO_PAYMENTS=1 there.
 DEMO_PAYMENTS = env_bool("DEMO_PAYMENTS", DEBUG)
 
+# Cashfree payments. Test keys come from the Cashfree dashboard (Developers > API keys > Test). Put them in
+# backend/.env, never in this file. CASHFREE_ENV is "sandbox" for test money and "production" for real money.
+CASHFREE_APP_ID = os.environ.get("CASHFREE_APP_ID", "").strip()
+CASHFREE_SECRET_KEY = os.environ.get("CASHFREE_SECRET_KEY", "").strip()
+CASHFREE_ENV = "production" if os.environ.get("CASHFREE_ENV", "sandbox").strip().lower() == "production" else "sandbox"
+CASHFREE_API_VERSION = "2023-08-01"
+
 # Live classes: the Join button turns on this many minutes before the start
 LIVE_JOIN_EARLY_MINUTES = int(os.environ.get("LIVE_JOIN_EARLY_MINUTES", "10"))
 
@@ -203,6 +211,26 @@ UNFOLD = {
                     {"title": "Subscriptions", "icon": "workspace_premium", "link": _admin_link("plans_subscription")},
                     {"title": "Payments", "icon": "payments", "link": _admin_link("plans_payment")},
                     {"title": "Plans", "icon": "sell", "link": _admin_link("plans_plan")},
+                    {"title": "Payment orders", "icon": "receipt_long", "link": _admin_link("plans_paymentorder")},
+                ],
+            },
+            {
+                "title": "Email settings",
+                "items": [
+                    {"title": "Overview", "icon": "mark_email_unread", "link": _admin_link("activity_emailsettings"),
+                     "permission": lambda request: request.user.is_superuser,
+                     "active": lambda request: request.path == reverse("admin:activity_emailsettings_changelist")},
+                    {"title": "Advanced settings", "icon": "tune", "link": reverse_lazy("admin:activity_emailsettings_change", args=[1]),
+                     "permission": lambda request: request.user.is_superuser,
+                     "active": lambda request: request.path.startswith(reverse("admin:activity_emailsettings_change", args=[1]))},
+                    {"title": "Email log", "icon": "outgoing_mail", "link": _admin_link("activity_outreachlog")},
+                ],
+            },
+            {
+                "title": "Help",
+                "items": [
+                    {"title": "Support requests", "icon": "support_agent", "link": _admin_link("support_supportrequest")},
+                    {"title": "FAQs", "icon": "help", "link": _admin_link("support_faq")},
                 ],
             },
             {
@@ -222,6 +250,12 @@ UNFOLD = {
             {
                 "title": "Activity",
                 "items": [
+                    {"title": "Attendance", "icon": "event_available", "link": reverse_lazy("admin:activity_attendance_grid"),
+                     "active": lambda request: request.path == reverse("admin:activity_attendance_grid")},
+                    {"title": "Attendance records", "icon": "fact_check", "link": _admin_link("activity_dailyattendance"),
+                     # the week grid lives under the same web address, so say which one is open
+                     "active": lambda request: request.path.startswith(reverse("admin:activity_dailyattendance_changelist"))
+                     and request.path not in (reverse("admin:activity_attendance_grid"), reverse("admin:activity_reach_out"))},
                     {"title": "Practice log", "icon": "timeline", "link": _admin_link("activity_practicelog")},
                     {"title": "Badges", "icon": "military_tech", "link": _admin_link("activity_badge")},
                     {"title": "Member badges", "icon": "emoji_events", "link": _admin_link("activity_userbadge")},
@@ -257,16 +291,22 @@ if os.environ.get("AWS_STORAGE_BUCKET_NAME"):
     AWS_QUERYSTRING_AUTH = False
 
 # ---------------------------------------------------------------- email (Brevo)
+CRON_SECRET = os.environ.get("CRON_SECRET", "")  # lets a scheduler trigger the recurring email; blank = trigger disabled
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Praana <no-reply@example.com>")  # must be a sender verified in Brevo
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
+# Every email goes through this backend. It uses the SMTP details an admin saved under Email settings (if switched on),
+# and otherwise falls back to the server's own choice below.
+EMAIL_BACKEND = "core.mail_backend.AdminConfigurableBackend"
+FIELD_ENCRYPTION_KEY = os.environ.get("FIELD_ENCRYPTION_KEY", "")  # encrypts the Gmail app password saved in the database
+
 if os.environ.get("BREVO_API_KEY"):
     # Brevo's web API over HTTPS. Recommended on Render.
-    EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
+    FALLBACK_EMAIL_BACKEND = "anymail.backends.brevo.EmailBackend"
     ANYMAIL = {"BREVO_API_KEY": os.environ["BREVO_API_KEY"]}
 elif os.environ.get("BREVO_SMTP_KEY"):
     # Brevo SMTP relay (some hosts block SMTP ports, so prefer the API above).
-    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    FALLBACK_EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
     EMAIL_HOST = "smtp-relay.brevo.com"
     EMAIL_PORT = 587
     EMAIL_USE_TLS = True
@@ -274,7 +314,7 @@ elif os.environ.get("BREVO_SMTP_KEY"):
     EMAIL_HOST_PASSWORD = os.environ["BREVO_SMTP_KEY"]
 else:
     # Local development: emails are printed in the terminal.
-    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+    FALLBACK_EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 # ---------------------------------------------------------------- production security
 if not DEBUG:

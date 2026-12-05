@@ -7,7 +7,7 @@ from datetime import timedelta
 from django.db.models import Sum
 from django.utils import timezone
 
-from .models import Badge, PracticeLog, UserBadge
+from .models import Badge, DailyAttendance, PracticeLog, UserBadge
 
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 ONE_DAY = timedelta(days=1)
@@ -34,6 +34,34 @@ def streaks(days, today):
     return current, longest
 
 
+def mark_present(user, today=None):
+    """Called when a member signs in or opens the app: today counts as present.
+    An admin's choice for today (even absent) is never overwritten."""
+    today = today or timezone.localdate()
+    DailyAttendance.objects.get_or_create(user=user, day=today, defaults={"status": "present", "source": "login"})
+
+
+def day_status(day, today, joined, recorded, minutes):
+    """
+    present / absent / pending (today, not signed in yet) / upcoming (future) / none (before joining).
+    recorded = the saved status for that day, or None. A past day with no row is present only if the
+    member practised that day (older data), otherwise absent.
+    """
+    if day > today:
+        return "upcoming"
+    if day < joined:
+        return "none"
+    if recorded:
+        return recorded
+    if day == today:
+        return "pending"
+    return "present" if minutes else "absent"
+
+
+def joined_day(user):
+    return timezone.localtime(user.date_joined).date()
+
+
 def compute_stats(user, today=None):
     today = today or timezone.localdate()
     by_day = {
@@ -43,12 +71,15 @@ def compute_stats(user, today=None):
     current, longest = streaks(set(by_day), today)
 
     monday = today - timedelta(days=today.weekday())
+    recorded = dict(DailyAttendance.objects.filter(user=user, day__gte=monday, day__lte=monday + timedelta(days=6)).values_list("day", "status"))
+    joined = joined_day(user)
     week = []
     for i in range(7):
         d = monday + timedelta(days=i)
         week.append({
             "date": d.isoformat(), "weekday": WEEKDAYS[i], "minutes": by_day.get(d, 0),
             "is_today": d == today, "is_future": d > today,
+            "status": day_status(d, today, joined, recorded.get(d), by_day.get(d, 0)),
         })
 
     return {

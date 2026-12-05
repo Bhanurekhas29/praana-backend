@@ -1,0 +1,12 @@
+{% extends "legal/base.html" %}
+{% block title %}Email preferences{% endblock %}
+{% block body %}
+{% if ok %}
+<h1>You are unsubscribed</h1>
+<p>You will not get these reminder and offer emails from Praana any more. You will still get important emails about your account, such as password resets.</p>
+<div class="note">Changed your mind? Write to us from Help &amp; support in the app and we will switch them back on.</div>
+{% else %}
+<h1>This link is not valid</h1>
+<p>The link may be incomplete. Please use the unsubscribe link from the most recent email, or write to us from Help &amp; support in the app.</p>
+{% endif %}
+{% endblock %}

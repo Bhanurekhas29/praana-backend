@@ -28,7 +28,7 @@ Every asana, video and live class has `access: "free"` or `"pro"`.
 | GET | `/me/` | Profile, plan (`free` or `pro`), `pro_until`, trial end date |
 | PUT, PATCH | `/me/` | Edit name, email and phone |
 | POST | `/me/delete/` | `{ password }`. Deletes the account (`204`). Personal data is removed; if the member ever had a plan, an empty shell row stays so payment records can be kept. `400 wrong_password`, `403` for admin accounts |
-| GET | `/me/stats/` | `total_minutes`, `today_minutes`, `week_minutes`, `classes_joined`, `streak` (`current`, `longest`, `practiced_today`), and `week`: seven Mon to Sun entries with `minutes`, `is_today`, `is_future` |
+| GET | `/me/stats/` | `total_minutes`, `today_minutes`, `week_minutes`, `classes_joined`, `streak` (`current`, `longest`, `practiced_today`), and `week`: seven Mon to Sun entries with `minutes`, `is_today`, `is_future`, and `status` (`present`, `absent`, `pending`, `upcoming`, `none`). Opening this or `/me/`, or signing in, marks today present; a past day with no sign-in is `absent` unless an admin set it |
 | GET | `/me/badges/` | Every badge with `earned` and `earned_at` |
 | GET, PUT, PATCH | `/me/settings/` | `class_reminders`, `daily_reminder`, `daily_reminder_time` (HH:MM) |
 
@@ -105,7 +105,19 @@ Rules:
 - **One plan at a time:** starting a plan while one is running gives `409 already_subscribed` (this also stops a double tap creating two). A cancelled plan counts as running until it ends.
 - **Status** (`trialing`, `active`, `cancelled`, `expired`) is worked out from the dates.
 - **Demo payments:** until Razorpay is connected, subscribing just starts the plan. This is on by default on a laptop and **off on a real server** (`503 payments_unavailable`) unless `DEMO_PAYMENTS=1` is set on purpose. Without that switch, a deployed server would hand out free Pro to everyone.
-- **Razorpay (later):** `POST /subscriptions/` will create the checkout, and a webhook will start or end the plan.
+- **Cashfree:** with `CASHFREE_APP_ID` and `CASHFREE_SECRET_KEY` set, `POST /subscriptions/` only starts the free trial (a paid plan gets `402 payment_required`). Paid plans use:
+  - `POST /payments/orders/` `{plan}` -> `{order_id, checkout_url}`. The app opens `checkout_url` (the Cashfree page, served by Django at `/pay/<order_id>/`).
+  - `POST /payments/orders/<order_id>/verify/` -> asks Cashfree, and gives the plan once if it was paid (`status`: `created`, `paid`, `expired`). The return page `/pay/<order_id>/done/` and the webhook `POST /payments/webhook/` (signed by Cashfree) do the same check, so the plan is never given twice.
+  - `GET /payments/` -> the member's receipts.
+  - `CASHFREE_ENV=sandbox` is test money; `production` is real money.
+
+## Help and support
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/support/faqs/` | Public. `{data: [{id, question, answer}], meta: {support_email}}`. Edited in the admin (FAQs). |
+| GET | `/support/requests/` | The member's messages and our replies. |
+| POST | `/support/requests/` | `{topic, message}` (10 to 2000 characters). Emailed to the support inbox. 5 per hour, then `429 too_many`. |
 
 ## Admin panel
 

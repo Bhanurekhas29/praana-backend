@@ -13,7 +13,7 @@ export const tint = (categoryId: number) => TINTS[Math.abs(categoryId) % TINTS.l
 /** The picture area of a video: thumbnail (or colour), play button, length, padlock, progress bar. */
 export function VideoThumb({
   item, height, progress, showPlay = true,
-}: { item: VideoItem; height: number; progress?: number; showPlay?: boolean }) {
+}: { item: VideoItem; height: number | `${number}%`; progress?: number; showPlay?: boolean }) {
   return (
     <View style={[styles.thumb, { height, backgroundColor: tint(item.category_id) }, item.locked && { opacity: 0.65 }]}>
       {item.thumbnail ? <Image source={{ uri: item.thumbnail }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : null}

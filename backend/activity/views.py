@@ -20,7 +20,7 @@ from live.serializers import LiveClassSerializer
 
 from .models import Badge, FavoriteAsana, FavoriteVideo, PracticeLog, UserBadge
 from .serializers import BadgeBriefSerializer, FavoriteInputSerializer, PracticeCreateSerializer, PracticeLogSerializer
-from .services import award_badges, compute_stats
+from .services import award_badges, compute_stats, mark_present
 
 MAX_MINUTES_PER_DAY = 24 * 60
 
@@ -31,6 +31,7 @@ class StatsView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
+        mark_present(request.user)  # opening the app counts as being present today
         return Response(compute_stats(request.user))
 
 

@@ -1,0 +1,84 @@
+{% extends 'admin/base.html' %}
+
+{% load i18n %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<style>
+    .pa-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .pa-bar h2 { font-size: 18px; font-weight: 600; margin: 0 12px 0 0; }
+    .pa-btn { display: inline-block; padding: 6px 14px; border-radius: 10px; background: #E3EEE8; color: #3D5C4F; font-size: 13px; font-weight: 500; text-decoration: none; }
+    .pa-wrap { overflow-x: auto; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; background: #fff; }
+    .pa-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .pa-table th { background: #F1F6F3; color: #3D5C4F; font-weight: 500; padding: 9px 8px; text-align: center; }
+    .pa-table td { padding: 8px; text-align: center; border-top: 1px solid rgba(0,0,0,.06); }
+    .pa-table th:first-child, .pa-table td:first-child { text-align: left; padding-left: 14px; min-width: 170px; }
+    .pa-table small { display: block; color: #7a8a83; }
+    .pa-cell { position: relative; width: 34px; height: 30px; border: 0; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer; }
+    .pa-present { background: #E3EDE7; color: #2F5D4C; }
+    .pa-absent { background: #F6DAD3; color: #8A2F1E; }
+    .pa-pending { background: #FBEBD2; color: #8A5A12; }
+    .pa-upcoming, .pa-none { background: #F1F1F1; color: #aaa; cursor: default; }
+    .pa-edited::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: #5C8D79; }
+    .pa-note { color: #7a8a83; font-size: 12px; margin-top: 10px; }
+    .pa-total { color: #5a6b64; white-space: nowrap; }
+</style>
+
+<div class="pa-bar">
+    <h2>Attendance</h2>
+    <a class="pa-btn" href="?week={{ prev_week }}&page={{ page_obj.number }}">&larr; Previous week</a>
+    <strong>{{ range }}</strong>
+    <a class="pa-btn" href="?week={{ next_week }}&page={{ page_obj.number }}">Next week &rarr;</a>
+    <a class="pa-btn" href="?week={{ this_week }}">This week</a>
+</div>
+
+<div class="pa-wrap">
+    <table class="pa-table">
+        <tr>
+            <th>Member</th>
+            {% for d in days %}<th>{{ d.label }}<small>{{ d.day|date:"d M" }}</small></th>{% endfor %}
+            <th>Total</th>
+        </tr>
+        {% for row in table %}
+        <tr>
+            <td><b>{{ row.member.name|default:row.member.email }}</b><small>{{ row.member.email }}</small></td>
+            {% for c in row.cells %}
+            <td>
+                {% if c.editable %}
+                <form method="post" style="margin:0">
+                    {% csrf_token %}
+                    <input type="hidden" name="user" value="{{ row.member.pk }}">
+                    <input type="hidden" name="day" value="{{ c.day|date:'Y-m-d' }}">
+                    <input type="hidden" name="week" value="{{ week }}">
+                    <input type="hidden" name="page" value="{{ page_obj.number }}">
+                    <button class="pa-cell pa-{{ c.state }}{% if c.edited %} pa-edited{% endif %}" type="submit"
+                        title="Click to mark {% if c.state == 'present' %}absent{% else %}present{% endif %}{% if c.edited %} (set by admin){% endif %}">
+                        {% if c.state == 'present' %}P{% elif c.state == 'absent' %}A{% else %}?{% endif %}
+                    </button>
+                </form>
+                {% else %}
+                <span class="pa-cell pa-{{ c.state }}" style="display:inline-block;line-height:30px">-</span>
+                {% endif %}
+            </td>
+            {% endfor %}
+            <td class="pa-total">{{ row.present }} present, {{ row.absent }} absent</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">No members yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="pa-bar" style="margin-top:14px">
+    {% if page_obj.has_previous %}<a class="pa-btn" href="?week={{ week }}&page={{ page_obj.previous_page_number }}">&larr; Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} &middot; {{ page_obj.paginator.count }} members</span>
+    {% if page_obj.has_next %}<a class="pa-btn" href="?week={{ week }}&page={{ page_obj.next_page_number }}">Next &rarr;</a>{% endif %}
+</div>
+{% endif %}
+<p class="pa-note">P is set automatically when the member signs in or opens the app. A past day with no sign-in shows A. Click any cell to switch it between Present and Absent. A small dot means an admin set it. ? is today, before the member has signed in.</p>
+{% endblock %}

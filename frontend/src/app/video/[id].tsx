@@ -181,7 +181,7 @@ function Player({ id }: { id: string }) {
             <VideoEmbed url={embed.url} />
           ) : (
             <Pressable onPress={embed ? play : () => video.video_url.startsWith('https://') && Linking.openURL(video.video_url)} style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel={embed ? 'Play video' : 'Open video in your browser'}>
-              <VideoThumb item={video} height={9999} showPlay={false} />
+              <VideoThumb item={video} height="100%" showPlay={false} />
               <View style={styles.center}>
                 <View style={styles.bigPlay}><Ionicons name={embed ? 'play' : 'open-outline'} size={30} color={colors.forest} style={{ marginLeft: embed ? 4 : 0 }} /></View>
                 <Text style={styles.playHint}>
@@ -218,6 +218,7 @@ function Player({ id }: { id: string }) {
         </View>
 
         {!!video.description && <AppText style={{ opacity: 0.85, marginTop: space.lg }}>{video.description}</AppText>}
+        {!!video.credit && <AppText variant="small" style={{ marginTop: space.sm }}>{video.credit}</AppText>}
 
         <View style={{ flexDirection: 'row', gap: 10, marginTop: space.lg }}>
           <Button title={completed ? 'Done again' : 'Mark done'} variant="secondary" onPress={markDone} loading={finishing} style={{ flex: 1 }} />

@@ -12,6 +12,8 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
+from activity.services import mark_present
+
 from . import verification
 from .erase import erase_member
 from .emails import send_password_reset_email
@@ -52,6 +54,14 @@ class LoginView(AuthThrottleMixin, TokenObtainPairView):
     permission_classes = [AllowAny]
     serializer_class = LoginSerializer
 
+    def post(self, request, *args, **kwargs):
+        response = super().post(request, *args, **kwargs)
+        if response.status_code == 200:
+            user = User.objects.filter(email__iexact=str(request.data.get("email", "")).strip()).first()
+            if user:
+                mark_present(user)
+        return response
+
 
 class RefreshView(AuthThrottleMixin, TokenRefreshView):
     """POST /auth/refresh/  {refresh}  ->  new access and refresh."""
@@ -78,6 +88,10 @@ class MeView(generics.RetrieveUpdateAPIView):
 
     def get_object(self):
         return self.request.user
+
+    def retrieve(self, request, *args, **kwargs):
+        mark_present(request.user)
+        return super().retrieve(request, *args, **kwargs)
 
     def get_serializer_class(self):
         return UserSerializer if self.request.method == "GET" else UpdateMeSerializer

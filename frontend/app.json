@@ -31,7 +31,8 @@
           "imageWidth": 160,
           "backgroundColor": "#F7F1E7"
         }
-      ]
+      ],
+      "expo-web-browser"
     ]
   }
 }

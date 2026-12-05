@@ -102,6 +102,8 @@ export interface AsanaStep {
   instruction: string;
   breathing_cue: string;
   image: string | null;
+  /** how long Practice mode holds this step (always a number: the admin's value, or the pose time shared across its steps) */
+  hold_seconds: number;
 }
 
 export interface AsanaDetail extends AsanaItem {
@@ -154,6 +156,8 @@ export interface VideoItem {
 
 export interface VideoDetail extends VideoItem {
   description: string;
+  /** who made it and the licence, for example "Video by Relax24 · CC BY" (empty for our own videos) */
+  credit: string;
   video_url: string;
   provider: 'youtube' | 'vimeo' | 'bunny' | 'other';
   view_count: number;
@@ -182,6 +186,8 @@ export interface WeekDay {
   minutes: number;
   is_today: boolean;
   is_future: boolean;
+  /** present = signed in (or set by admin), absent = missed, pending = today before sign-in, upcoming = future, none = before joining */
+  status: 'present' | 'absent' | 'pending' | 'upcoming' | 'none';
 }
 
 /** GET /me/stats/ */
@@ -227,4 +233,47 @@ export interface HomeResponse {
   asanas: AsanaItem[];
   videos: VideoItem[];
   photos: Photo[];
+}
+
+export interface Faq {
+  id: number;
+  question: string;
+  answer: string;
+}
+
+export type SupportTopic = 'account' | 'payment' | 'content' | 'bug' | 'other';
+
+export interface SupportRequest {
+  id: number;
+  reference: string;
+  topic: SupportTopic;
+  message: string;
+  status: 'open' | 'answered' | 'closed';
+  reply: string;
+  replied_at: string | null;
+  created_at: string;
+}
+
+export interface PaymentOrderStart {
+  order_id: string;
+  checkout_url: string;
+  amount: number;
+  currency: string;
+}
+
+export interface PaymentOrderResult {
+  order_id: string;
+  status: 'created' | 'paid' | 'expired';
+  subscription: Subscription | null;
+  user: User;
+}
+
+export interface PaymentRow {
+  order_id: string;
+  plan: string;
+  amount: number;
+  currency: string;
+  status: 'paid' | 'expired';
+  paid_at: string | null;
+  created_at: string;
 }

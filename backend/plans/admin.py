@@ -1,7 +1,7 @@
 from django.contrib import admin
 from unfold.admin import ModelAdmin
 
-from .models import Payment, Plan, Subscription
+from .models import Payment, PaymentOrder, Plan, Subscription
 
 
 @admin.register(Plan)
@@ -22,3 +22,15 @@ class SubscriptionAdmin(ModelAdmin):
 class PaymentAdmin(ModelAdmin):
     list_display = ("subscription", "amount", "currency", "status", "paid_at")
     list_filter = ("status",)
+
+
+@admin.register(PaymentOrder)
+class PaymentOrderAdmin(ModelAdmin):
+    list_display = ("order_id", "user", "plan", "amount", "status", "created_at", "paid_at")
+    list_filter = ("status", "plan")
+    search_fields = ("order_id", "user__email", "cf_payment_id")
+    readonly_fields = [f.name for f in PaymentOrder._meta.fields if f.name != "id"]
+    exclude = ("session_id",)
+
+    def has_add_permission(self, request):
+        return False

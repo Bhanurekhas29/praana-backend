@@ -6,13 +6,15 @@ import { colors } from '@/theme';
 
 /**
  * The picture of a pose.
- *  - If the admin uploaded a picture, that is shown.
+ *  - If the admin uploaded a picture (a photo of the instructor), that is shown.
  *  - Otherwise the app draws the outline figure (and, for a step, highlights what the step adds).
  */
 export function PoseArt({
-  name, size = 100, step, imageUri, dim,
-}: { name: string; size?: number; step?: number; imageUri?: string | null; dim?: boolean }) {
+  name, size = 100, step, imageUri, dim, fill,
+}: { name: string; size?: number; step?: number; imageUri?: string | null; dim?: boolean; fill?: boolean }) {
   if (imageUri) {
+    // fill: a real photo that covers its whole frame (cropped to fit). Without it, the picture is shown whole inside a square.
+    if (fill) return <Image source={{ uri: imageUri }} style={{ width: '100%', height: '100%', opacity: dim ? 0.4 : 1 }} resizeMode="cover" accessibilityLabel={name} />;
     return <Image source={{ uri: imageUri }} style={{ width: size, height: size, opacity: dim ? 0.4 : 1 }} resizeMode="contain" />;
   }
 

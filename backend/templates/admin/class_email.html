@@ -1,0 +1,65 @@
+{% extends 'admin/base.html' %}
+
+{% load i18n %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<style>
+    .ce-head h2 { font-size: 18px; font-weight: 600; margin: 0; }
+    .ce-head p { margin: 2px 0 0; color: #7a8a83; font-size: 13px; }
+    .ce-card { border: 1px solid rgba(0,0,0,.08); border-radius: 12px; background: #fff; padding: 16px 18px; max-width: 640px; margin-top: 14px; }
+    .ce-card h3 { font-size: 13px; font-weight: 600; margin: 0 0 8px; color: #3D5C4F; text-transform: uppercase; letter-spacing: .04em; }
+    .ce-big { font-size: 28px; font-weight: 700; color: #2F5D4C; line-height: 1.1; }
+    .ce-muted { color: #7a8a83; font-size: 13px; margin: 4px 0 0; }
+    .ce-mail { background: #FAF3E8; border-radius: 10px; padding: 12px 14px; font-size: 13px; white-space: pre-wrap; line-height: 1.5; }
+    .ce-subject { font-weight: 600; margin-bottom: 8px; font-size: 13px; }
+    .ce-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .ce-btn { border: 0; border-radius: 10px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .ce-send { background: #4a7261; color: #fff; }
+    .ce-test { background: #E3EDE7; color: #2F5D4C; }
+    .ce-btn[disabled] { opacity: .45; cursor: not-allowed; }
+    .ce-warn { background: #FBEFD5; color: #7A5A12; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-top: 12px; }
+    .ce-block { background: #F6DAD3; color: #8A2F1E; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-top: 12px; max-width: 640px; }
+    .ce-link { display: inline-block; margin-top: 16px; font-size: 13px; color: #3D5C4F; }
+</style>
+
+<div class="ce-head">
+    <h2>{{ klass.title }}</h2>
+    <p>{{ when }} &middot; {{ klass.get_access_display }} class &middot; {{ klass.duration_min }} min</p>
+</div>
+
+{% if blocked %}
+<div class="ce-block">{{ blocked }}</div>
+{% else %}
+<div class="ce-card">
+    <h3>Who gets it</h3>
+    <div class="ce-big">{{ count }} member{{ count|pluralize }}</div>
+    <p class="ce-muted">
+        {% if klass.access == "pro" %}Pro members only, because this is a Pro class.{% else %}Every member allowed in.{% endif %}
+        Members with a verified email who have not switched off Class reminders. Staff accounts are not included.
+    </p>
+    {% if sample %}<p class="ce-muted">For example: {% for m in sample %}{{ m.email }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if count > sample|length %} and {{ count|add:"-5" }} more{% endif %}</p>{% endif %}
+</div>
+
+<div class="ce-card">
+    <h3>The email</h3>
+    <div class="ce-mail"><div class="ce-subject">Subject: {{ subject }}</div>{{ preview }}</div>
+</div>
+
+{% if previous %}
+<div class="ce-warn">The link was already emailed on {{ previous.created_at|date:"d M, H:i" }} to {{ previous.sent }} member{{ previous.sent|pluralize }}. Sending again will email them a second time.</div>
+{% endif %}
+
+<form method="post" class="ce-btns" onsubmit="if (this.dataset.what === 'all') { return confirm('Email the Zoom link to {{ count }} member{{ count|pluralize }} now?'); }">
+    {% csrf_token %}
+    <button type="submit" name="what" value="test" class="ce-btn ce-test" onclick="this.form.dataset.what='test'">Send a test to me</button>
+    <button type="submit" name="what" value="all" class="ce-btn ce-send" onclick="this.form.dataset.what='all'"{% if not count %} disabled{% endif %}>Send to {{ count }} member{{ count|pluralize }}</button>
+</form>
+{% endif %}
+<a class="ce-link" href="{% url 'admin:live_liveclass_changelist' %}">&larr; Back to live classes</a>
+{% endblock %}

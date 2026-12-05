@@ -41,7 +41,7 @@ class Subscription(models.Model):
     trial_ends_at = models.DateTimeField(null=True, blank=True)
     current_period_end = models.DateTimeField()
     cancelled_at = models.DateTimeField(null=True, blank=True)  # cancelled = will not renew; access stays until period end
-    provider_ref = models.CharField(max_length=120, blank=True)  # Razorpay subscription id, later
+    provider_ref = models.CharField(max_length=120, blank=True)  # Cashfree order id
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -75,7 +75,7 @@ class Payment(models.Model):
     subscription = models.ForeignKey(Subscription, on_delete=models.CASCADE, related_name="payments")
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     currency = models.CharField(max_length=3, default="INR")
-    provider = models.CharField(max_length=30, default="razorpay")
+    provider = models.CharField(max_length=30, default="cashfree")
     provider_payment_id = models.CharField(max_length=120, blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     paid_at = models.DateTimeField(null=True, blank=True)
@@ -86,3 +86,33 @@ class Payment(models.Model):
 
     def __str__(self):
         return f"{self.amount} {self.currency} ({self.status})"
+
+
+class PaymentOrder(models.Model):
+    """
+    One attempt to pay for a plan through Cashfree. The member only gets the plan once Cashfree says
+    the order is paid (see plans/payments.py). Until then this row is all that exists.
+    """
+
+    class Status(models.TextChoices):
+        CREATED = "created", "Waiting for payment"
+        PAID = "paid", "Paid"
+        EXPIRED = "expired", "Expired or cancelled"
+
+    order_id = models.CharField(max_length=50, unique=True)  # also our secret link to the checkout page
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="payment_orders")
+    plan = models.ForeignKey(Plan, on_delete=models.PROTECT, related_name="orders")
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    currency = models.CharField(max_length=3, default="INR")
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.CREATED)
+    session_id = models.TextField(blank=True)  # Cashfree payment_session_id, used by the checkout page
+    cf_payment_id = models.CharField(max_length=60, blank=True)
+    subscription = models.OneToOneField(Subscription, null=True, blank=True, on_delete=models.SET_NULL, related_name="order")
+    created_at = models.DateTimeField(auto_now_add=True)
+    paid_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.order_id} ({self.status})"

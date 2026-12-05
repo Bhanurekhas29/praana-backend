@@ -62,6 +62,7 @@ class UserSettings(models.Model):
     class_reminders = models.BooleanField(default=True)
     daily_reminder = models.BooleanField(default=False)
     daily_reminder_time = models.TimeField(default="07:00")
+    promo_emails = models.BooleanField(default=True)  # False after the member clicks "unsubscribe" in an email
 
     class Meta:
         verbose_name_plural = "user settings"

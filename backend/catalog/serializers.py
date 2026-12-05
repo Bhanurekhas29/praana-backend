@@ -43,10 +43,14 @@ class AsanaListSerializer(LockedMixin, serializers.ModelSerializer):
 
 class AsanaStepSerializer(serializers.ModelSerializer):
     image = serializers.ImageField(read_only=True)
+    hold_seconds = serializers.SerializerMethodField()  # always a number, so the app never has to guess
 
     class Meta:
         model = AsanaStep
-        fields = ("step_no", "title", "instruction", "breathing_cue", "image")
+        fields = ("step_no", "title", "instruction", "breathing_cue", "image", "hold_seconds")
+
+    def get_hold_seconds(self, obj):
+        return obj.effective_seconds(len(obj.asana.steps.all()))
 
 
 class AsanaDetailSerializer(AsanaListSerializer):
@@ -96,7 +100,7 @@ class VideoDetailSerializer(VideoListSerializer):
     is_favorite = serializers.SerializerMethodField()
 
     class Meta(VideoListSerializer.Meta):
-        fields = VideoListSerializer.Meta.fields + ("description", "video_url", "view_count", "progress", "up_next", "is_favorite")
+        fields = VideoListSerializer.Meta.fields + ("description", "credit", "video_url", "view_count", "progress", "up_next", "is_favorite")
 
     def get_is_favorite(self, obj):
         return bool(self.context.get("is_favorite", False))

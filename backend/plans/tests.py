@@ -18,6 +18,8 @@ def member(email="free@example.com"):
     return User.objects.create_user(email=email, password="Lotus-Flow-2026", name="Member", email_verified=True)
 
 
+# These tests are about the demo flow: never pick up the real Cashfree keys from backend/.env.
+@override_settings(CASHFREE_APP_ID="", CASHFREE_SECRET_KEY="")
 class PlanTestCase(APITestCase):
     @classmethod
     def setUpTestData(cls):

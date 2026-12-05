@@ -1,0 +1,115 @@
+{% extends 'unfold/layouts/unauthenticated.html' %}
+
+{% load i18n static unfold %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    {{ form.media }}
+    <style>
+        body.login { background: #F7F0E4; }
+        .pl-wrap { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; overflow: hidden; background: #F7F0E4; }
+        .pl-wave { position: absolute; left: -10%; right: -10%; top: 0; height: 280px; background: #5C8D79; border-radius: 0 0 50% 50% / 0 0 90px 90px; }
+        .pl-dot { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.1); }
+        .pl-card { position: relative; width: 100%; max-width: 400px; background: #fff; border-radius: 22px; padding: 0 28px 26px; box-shadow: 0 10px 40px rgba(47,93,76,0.18); }
+        .pl-logo { width: 76px; height: 76px; border-radius: 22px; display: block; margin: -38px auto 12px; box-shadow: 0 6px 18px rgba(47,93,76,0.25); }
+        .pl-title { text-align: center; font-size: 22px; font-weight: 600; color: #1F3A33; margin: 0; }
+        .pl-sub { text-align: center; font-size: 14px; color: #5C6F66; margin: 2px 0 22px; }
+        .pl-card input[type=text], .pl-card input[type=email], .pl-card input[type=password] { background: #F7F0E4; border: 1.5px solid #DDE8E1; border-radius: 12px; height: 44px; padding: 0 14px; box-shadow: none; }
+        .pl-card input:focus { border-color: #5C8D79; outline: none; box-shadow: 0 0 0 3px rgba(92,141,121,0.2); }
+        .pl-card label { color: #2F5D4C; font-weight: 500; }
+        .pl-pw { position: relative; }
+        .pl-pw input { width: 100%; padding-right: 64px; }
+        .pl-show { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; color: #5C8D79; background: none; border: 0; cursor: pointer; }
+        .pl-card .submit-row, .pl-card button[type=submit] { border-radius: 24px; height: 46px; }
+        .pl-links { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; }
+        .pl-links a { color: #5C6F66; text-decoration: underline; }
+        .pl-links a:hover { color: #2F5D4C; }
+        .pl-card .password-reset-link { display: none; }
+    </style>
+{% endblock %}
+
+{% block title %}
+    {{ title }} | {{ site_title }}
+{% endblock %}
+
+{% block base %}
+    <div class="pl-wrap">
+        <div class="pl-wave"></div>
+        <div class="pl-dot" style="right:-60px;top:-60px;width:240px;height:240px"></div>
+        <div class="pl-dot" style="left:-50px;top:110px;width:150px;height:150px"></div>
+
+        <div class="pl-card">
+            <img class="pl-logo" src="{% static 'praana/logo.png' %}" alt="Praana">
+            <h1 class="pl-title">Praana admin</h1>
+            <p class="pl-sub">Log in to continue</p>
+
+            {% include "unfold/helpers/messages.html" %}
+
+            {% if form.errors or form.non_field_errors %}
+                <div class="flex flex-col gap-4 mb-6 *:mb-0">
+                    {% include "unfold/helpers/messages/errornote.html" with errors=form.errors %}
+
+                    {% include "unfold/helpers/messages/error.html" with errors=form.non_field_errors %}
+
+                    {% if user.is_authenticated %}
+                        {% blocktranslate trimmed asvar message %}
+                            You are authenticated as {{ username }}, but are not authorized to
+                            access this page. Would you like to login to a different account?
+                        {% endblocktranslate %}
+
+                        {% include "unfold/helpers/messages/error.html" with error=message %}
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <form action="{{ app_path }}" method="post" id="login-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next|default:'/admin/' }}">
+
+                {% include "unfold/helpers/field.html" with field=form.username %}
+
+                {% include "unfold/helpers/field.html" with field=form.password %}
+
+                <div class="flex flex-col gap-3 mt-6">
+                    {% component "unfold/components/button.html" with submit=1 variant="primary" class="submit-row w-full" %}
+                        {% translate 'Log in' %} <span class="material-symbols-outlined relative right-0 transition-all group-hover:-right-1 text-sm">arrow_forward</span>
+                    {% endcomponent %}
+                </div>
+            </form>
+
+            <div class="pl-links">
+                {% url 'admin_password_reset' as password_reset_url %}
+                {% url 'admin:admin_password_reset' as unfold_password_reset_url %}
+                {% if password_reset_url or unfold_password_reset_url %}
+                    <a href="{{ password_reset_url|default:unfold_password_reset_url }}">{% translate 'Forgotten your password or username?' %}</a>
+                {% endif %}
+                <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+            </div>
+        </div>
+
+        {% include "unfold/helpers/unauthenticated_header.html" %}
+    </div>
+
+    <script>
+        (function () {
+            var pw = document.getElementById('id_password');
+            if (!pw) return;
+            var box = document.createElement('div');
+            box.className = 'pl-pw';
+            pw.parentNode.insertBefore(box, pw);
+            box.appendChild(pw);
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pl-show';
+            btn.textContent = 'Show';
+            btn.setAttribute('aria-label', 'Show password');
+            btn.onclick = function () {
+                var hidden = pw.type === 'password';
+                pw.type = hidden ? 'text' : 'password';
+                btn.textContent = hidden ? 'Hide' : 'Show';
+                btn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
+            };
+            box.appendChild(btn);
+        })();
+    </script>
+{% endblock %}

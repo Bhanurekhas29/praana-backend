@@ -1,0 +1,22 @@
+{% extends "legal/base.html" %}
+{% block title %}Secure payment{% endblock %}
+{% block body %}
+<h1>Pay for Praana Pro</h1>
+<p class="meta">{{ order.plan.name }} plan · {{ order.currency }} {{ order.amount }}</p>
+<p id="msg">Opening the secure payment page...</p>
+<noscript><p>Please turn on JavaScript to pay.</p></noscript>
+<p id="retry" style="display:none"><a class="btn" href="">Try again</a></p>
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  try {
+    var cashfree = Cashfree({ mode: "{{ mode }}" });
+    cashfree.checkout({ paymentSessionId: "{{ session_id|escapejs }}", redirectTarget: "_self" });
+  } catch (e) {
+    msg.textContent = 'We could not open the payment page. Check your connection and try again.';
+    document.getElementById('retry').style.display = 'block';
+  }
+})();
+</script>
+{% endblock %}

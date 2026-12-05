@@ -22,6 +22,8 @@ def erase_member(user):
     user.practice_logs.all().delete()
     user.badges.all().delete()
     user.email_codes.all().delete()
+    user.support_requests.all().delete()
+    user.payment_orders.filter(subscription__isnull=True).delete()  # unpaid attempts; paid ones are the payment record
     if hasattr(user, "settings"):
         user.settings.delete()
     user.email = f"deleted-{user.pk}@deleted.invalid"

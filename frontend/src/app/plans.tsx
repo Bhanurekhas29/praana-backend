@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,16 +12,9 @@ import { CompareTable, CurrentPlan, History, Perks, PlanCard, PlansHero, type Co
 import { AppText, Button, ErrorBanner, ErrorState, Loading } from '@/components/ui';
 import { dateOf } from '@/lib/format';
 import {
-  confirmLabel, ctaLabel, defaultPlan, dueToday, formatMoney, planErrorMessage, summaryLine, trialNote,
+  confirmLabel, ctaLabel, defaultPlan, dueToday, formatMoney, hasTrial, planErrorMessage, summaryLine, trialNote,
 } from '@/lib/plans';
 import { colors, fonts, radius, space } from '@/theme';
-
-type Method = 'upi' | 'card' | 'net';
-const METHODS: { id: Method; tag: string; label: string }[] = [
-  { id: 'upi', tag: 'UPI', label: 'UPI' },
-  { id: 'card', tag: 'CARD', label: 'Credit or debit card' },
-  { id: 'net', tag: 'NET', label: 'Net banking' },
-];
 
 export default function Plans() {
   const router = useRouter();
@@ -37,10 +31,11 @@ export default function Plans() {
 
   const [selected, setSelected] = useState<number | null>(null);
   const [sheet, setSheet] = useState(false);
-  const [method, setMethod] = useState<Method>('upi');
+  const [pendingOrder, setPendingOrder] = useState<string | null>(null); // paid on Cashfree's page, answer not in yet
   const [busy, setBusy] = useState(false);
   const [sheetError, setSheetError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [wasTrial, setWasTrial] = useState(false);
 
   const [askCancel, setAskCancel] = useState(false);
   const [cancelBusy, setCancelBusy] = useState(false);
@@ -79,15 +74,42 @@ export default function Plans() {
 
   const plan = plans.find((p) => p.id === selected) ?? null;
 
+  /** Ask the server (which asks Cashfree) whether the payment went through. */
+  async function check(orderId: string) {
+    const res = await api.verifyOrder(orderId);
+    if (res.status === 'paid') {
+      setMember(res.user);
+      setPendingOrder(null);
+      setWasTrial(false);
+      setSheet(false);
+      setDone(true);
+    } else if (res.status === 'expired') {
+      setPendingOrder(null);
+      setSheetError('The payment was not completed, so nothing was charged. You can try again.');
+    } else {
+      setSheetError('We have not received your payment yet. If you have just paid, wait a moment and tap the button again.');
+    }
+  }
+
   async function confirm() {
     if (!plan || busy) return; // a second tap while the first is running does nothing
     setBusy(true);
     setSheetError(null);
     try {
-      const res = await api.subscribe(plan.code);
-      setMember(res.user);
-      setSheet(false);
-      setDone(true);
+      if (pendingOrder) {
+        await check(pendingOrder);
+      } else if (hasTrial(plan, trialAvailable)) {
+        const res = await api.subscribe(plan.code);
+        setMember(res.user);
+        setWasTrial(true);
+        setSheet(false);
+        setDone(true);
+      } else {
+        const order = await api.createOrder(plan.code);
+        setPendingOrder(order.order_id);
+        await WebBrowser.openBrowserAsync(order.checkout_url); // returns when the member closes the payment page
+        await check(order.order_id);
+      }
     } catch (e) {
       const code = e instanceof ApiError ? e.code : undefined;
       setSheetError(planErrorMessage(code, e instanceof ApiError ? e.message : ''));
@@ -115,7 +137,7 @@ export default function Plans() {
   }
 
   if (!user) return null;
-  if (done) return <Success plan={plan} trial={trialAvailable} onGo={() => router.replace('/')} />;
+  if (done) return <Success plan={plan} trial={wasTrial} onGo={() => router.replace('/')} />;
   if (loading && !plans.length && !current) return <Loading />;
   if (error && !plans.length && !current && !history.length) return <ErrorState message={error} onRetry={load} />;
 
@@ -182,7 +204,7 @@ export default function Plans() {
             <AppText variant="heading" style={{ fontSize: 19, marginTop: space.xxl, marginBottom: space.md }}>Why members love Pro</AppText>
             <Perks />
 
-            <Text style={styles.fine}>Prices shown are sample prices for this demo. Payment is simulated, and no money is charged.</Text>
+            <Text style={styles.fine}>Payments are made on the secure Cashfree page with UPI, card or net banking. Praana never sees your card details.</Text>
           </View>
         </ScrollView>
 
@@ -213,20 +235,13 @@ export default function Plans() {
               </View>
             )}
 
-            {METHODS.map((m) => {
-              const on = method === m.id;
-              return (
-                <Pressable key={m.id} onPress={() => setMethod(m.id)} accessibilityRole="radio" accessibilityState={{ selected: on }} style={[styles.method, on && { borderColor: colors.sage }]}>
-                  <View style={styles.methodTag}><Text style={{ fontFamily: fonts.extra, fontSize: 11, color: colors.forest }}>{m.tag}</Text></View>
-                  <Text style={{ flex: 1, fontFamily: fonts.bold, fontSize: 15, color: colors.ink }}>{m.label}</Text>
-                  <View style={[styles.radio, on && { borderColor: colors.sage, backgroundColor: colors.sage }]}>{on && <Ionicons name="checkmark" size={14} color={colors.white} />}</View>
-                </Pressable>
-              );
-            })}
-
-            <Text style={styles.demo}>Demo only · no real payment</Text>
+            <Text style={styles.demo}>
+              {plan && hasTrial(plan, trialAvailable)
+                ? 'No payment is taken for the free trial.'
+                : 'You will pay on the secure Cashfree page: UPI, card or net banking.'}
+            </Text>
             <ErrorBanner message={sheetError} />
-            <Button title={plan ? confirmLabel(plan, trialAvailable) : 'Confirm'} onPress={confirm} loading={busy} />
+            <Button title={pendingOrder ? 'I have paid, check now' : plan ? confirmLabel(plan, trialAvailable) : 'Confirm'} onPress={confirm} loading={busy} />
           </Pressable>
         </Pressable>
       </Modal>
@@ -269,9 +284,6 @@ const styles = StyleSheet.create({
   sheet: { backgroundColor: colors.cream, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 22, paddingTop: 14, paddingBottom: 26, width: '100%', maxWidth: 480, alignSelf: 'center' },
   grab: { width: 44, height: 5, borderRadius: 3, backgroundColor: colors.blush, alignSelf: 'center', marginBottom: 14 },
   sum: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.white, borderRadius: 18, padding: 14, marginVertical: 14 },
-  method: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.white, borderWidth: 2, borderColor: 'transparent', borderRadius: 16, padding: 12, marginBottom: 8 },
-  methodTag: { minWidth: 40, height: 36, paddingHorizontal: 6, borderRadius: 10, backgroundColor: colors.mist, alignItems: 'center', justifyContent: 'center' },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2.5, borderColor: colors.blush, alignItems: 'center', justifyContent: 'center' },
   demo: { textAlign: 'center', fontFamily: fonts.bold, fontSize: 12, color: colors.ink, opacity: 0.6, marginVertical: 10 },
   doneBox: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 30 },
   ring: { width: 110, height: 110, borderRadius: 55, backgroundColor: colors.saffron, alignItems: 'center', justifyContent: 'center', borderWidth: 14, borderColor: 'rgba(255,255,255,0.14)' },

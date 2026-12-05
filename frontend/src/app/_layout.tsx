@@ -69,6 +69,8 @@ function Gate() {
         <Stack.Screen name="gallery" />
         <Stack.Screen name="plans" />
         <Stack.Screen name="favorites" />
+        <Stack.Screen name="help" />
+        <Stack.Screen name="payments" />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signedOut'}>
         <Stack.Screen name="intro" />

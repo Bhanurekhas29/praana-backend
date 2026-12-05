@@ -3,7 +3,7 @@ import { API_BASE } from '@/config';
 import { ApiError, createApiClient } from './client';
 import { tokenStore } from './storage';
 import type {
-  AsanaDetail, AsanaItem, AuthResponse, BadgeItem, CategoryItem, ContinueItem, Favorites, HomeResponse, LiveWeek, Page, Photo, Plan, PracticeResult, Stats, Subscription, User, UserSettings, VideoDetail, VideoItem,
+  AsanaDetail, AsanaItem, AuthResponse, BadgeItem, CategoryItem, ContinueItem, Faq, Favorites, HomeResponse, LiveWeek, Page, PaymentOrderResult, PaymentOrderStart, PaymentRow, Photo, Plan, PracticeResult, Stats, Subscription, SupportRequest, SupportTopic, User, UserSettings, VideoDetail, VideoItem,
 } from './types';
 
 export { ApiError } from './client';
@@ -84,6 +84,16 @@ export const api = {
   currentSubscription: () => client.get<{ data: Subscription | null }>('/subscriptions/current/'),
   subscribe: (plan: string) => client.post<{ subscription: Subscription; user: User }>('/subscriptions/', { plan }),
   cancelSubscription: () => client.post<{ subscription: Subscription; user: User }>('/subscriptions/cancel/'),
+
+  // ---- paying through Cashfree: start an order, open its page, then ask if it was paid
+  createOrder: (plan: string) => client.post<PaymentOrderStart>('/payments/orders/', { plan }),
+  verifyOrder: (orderId: string) => client.post<PaymentOrderResult>(`/payments/orders/${orderId}/verify/`),
+  payments: () => client.get<{ data: PaymentRow[] }>('/payments/'),
+
+  // ---- help and support
+  faqs: () => client.get<{ data: Faq[]; meta: { support_email: string } }>('/support/faqs/', { auth: false }),
+  supportRequests: () => client.get<{ data: SupportRequest[] }>('/support/requests/'),
+  sendSupport: (input: { topic: SupportTopic; message: string }) => client.post<{ data: SupportRequest }>('/support/requests/', input),
 
   // ---- profile: stats, badges, reminder settings
   stats: () => client.get<Stats>('/me/stats/'),

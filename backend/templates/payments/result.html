@@ -1,0 +1,19 @@
+{% extends "legal/base.html" %}
+{% block title %}Payment{% endblock %}
+{% block body %}
+{% if state == "paid" %}
+<h1>Payment received</h1>
+<p>Thank you. Your <strong>{{ order.plan.name }}</strong> plan is now active and everything in Praana is unlocked.</p>
+<div class="note">You can close this page and go back to the Praana app.</div>
+{% elif state == "failed" %}
+<h1>Payment not completed</h1>
+<p>Your payment did not go through, and no plan was added. If money was taken from your account, it is returned by your bank, usually within a few working days.</p>
+<div class="note">Close this page and go back to the Praana app to try again.</div>
+{% else %}
+<h1>Checking your payment</h1>
+{% if unreachable %}<p>We could not reach the payment service just now.</p>{% else %}<p>We have not received the payment yet. This can take a minute.</p>{% endif %}
+<p><a class="btn" href="">Check again</a></p>
+<div class="note">If you already paid, go back to the Praana app. Your plan appears there as soon as the payment is confirmed.</div>
+{% endif %}
+<p class="meta">Order {{ order.order_id }}</p>
+{% endblock %}

@@ -23,25 +23,44 @@ export function SectionHeader({ title, onSeeAll }: { title: string; onSeeAll?: (
 }
 
 // ------------------------------------------------------------------ streak
+const ABSENT_RED = '#D9604B';
+
+/** Green = present, red = absent, saffron = today (unless an admin marked it absent), pale = nothing to show. */
+function dayColor(status: HomeResponse['streak']['week'][number]['status'], isToday: boolean) {
+  if (status === 'absent') return ABSENT_RED;
+  if (isToday) return colors.saffron;
+  return status === 'present' ? colors.sage : colors.mist;
+}
+
+function dayLabelFor(status: string, isToday: boolean) {
+  if (status === 'present') return isToday ? 'present today' : 'present';
+  if (status === 'absent') return 'absent';
+  if (status === 'pending') return 'today';
+  return status === 'upcoming' ? 'coming up' : 'before you joined';
+}
+
 export function StreakCard({ streak }: { streak: HomeResponse['streak'] }) {
-  const biggest = Math.max(30, ...streak.week.map((d) => d.minutes));
   return (
     <Card>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <AppText variant="heading" style={{ fontSize: 17 }}>🔥 {streak.current}-day streak</AppText>
         <AppText variant="small">{streak.today_minutes} min today</AppText>
       </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 84, marginTop: space.md, paddingHorizontal: 4 }}>
-        {streak.week.map((d) => {
-          const height = d.minutes ? Math.max(14, (d.minutes / biggest) * 56) : 6;
-          const color = d.is_today ? colors.saffron : d.minutes ? colors.sage : colors.mist;
-          return (
-            <View key={d.date} style={{ alignItems: 'center', gap: 6 }}>
-              <View style={{ width: 24, height, borderRadius: 8, backgroundColor: color }} />
-              <Text style={{ fontFamily: fonts.extra, fontSize: 11, color: colors.ink, opacity: d.is_future ? 0.4 : 0.9 }}>{d.weekday[0]}</Text>
-            </View>
-          );
-        })}
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: space.lg, paddingHorizontal: 4 }}>
+        {streak.week.map((d) => (
+          <View key={d.date} style={{ alignItems: 'center', gap: 6 }} accessible accessibilityLabel={`${d.weekday}: ${dayLabelFor(d.status, d.is_today)}`}>
+            <View style={{ width: 28, height: 12, borderRadius: 6, backgroundColor: dayColor(d.status, d.is_today) }} />
+            <Text style={{ fontFamily: fonts.extra, fontSize: 11, color: colors.ink, opacity: d.status === 'upcoming' || d.status === 'none' ? 0.4 : 0.9 }}>{d.weekday[0]}</Text>
+          </View>
+        ))}
+      </View>
+      <View style={{ flexDirection: 'row', gap: 14, marginTop: space.md }}>
+        {([['Present', colors.sage], ['Absent', ABSENT_RED], ['Today', colors.saffron]] as const).map(([label, color]) => (
+          <View key={label} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+            <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
+            <AppText variant="small" style={{ fontSize: 11 }}>{label}</AppText>
+          </View>
+        ))}
       </View>
     </Card>
   );
@@ -121,7 +140,7 @@ export function AsanaCard({ item, onPress }: { item: AsanaItem; onPress: () => v
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.asana, pressed && { transform: [{ scale: 0.98 }] }]}>
       <View style={[styles.asanaPic, item.locked && { backgroundColor: '#E4E7E5' }]}>
-        <PoseArt name={item.name} size={84} imageUri={item.cover_image} dim={item.locked} />
+        <PoseArt name={item.name} size={84} imageUri={item.cover_image} dim={item.locked} fill />
         {item.locked && <LockBadge />}
       </View>
       <Text style={styles.cardTitle} numberOfLines={1}>{item.name}</Text>
@@ -180,7 +199,7 @@ const styles = StyleSheet.create({
   classFoot: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.2)', paddingTop: 14 },
   joinButton: { borderRadius: radius.pill, paddingHorizontal: 18, paddingVertical: 11 },
   asana: { width: 136, backgroundColor: colors.white, borderRadius: 20, padding: 10, gap: 6, ...shadow },
-  asanaPic: { height: 110, borderRadius: 14, backgroundColor: colors.mist, alignItems: 'center', justifyContent: 'center' },
+  asanaPic: { height: 110, borderRadius: 14, backgroundColor: colors.mist, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   cardTitle: { fontFamily: fonts.heading, fontSize: 14, color: colors.ink, marginTop: 4 },
   video: { width: 200, gap: 4 },
   videoThumb: { height: 116, borderRadius: 18, backgroundColor: colors.sage, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },

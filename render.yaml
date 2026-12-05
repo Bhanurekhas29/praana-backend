@@ -24,6 +24,10 @@ services:
         sync: false
       - key: BREVO_API_KEY
         sync: false
+      - key: FIELD_ENCRYPTION_KEY
+        sync: false          # encrypts the Gmail app password saved in the admin (see backend/.env.example)
+      - key: CRON_SECRET
+        sync: false          # any long random text; the scheduler sends it as the X-Cron-Secret header
       - key: AWS_STORAGE_BUCKET_NAME
         sync: false
       - key: AWS_ACCESS_KEY_ID
@@ -32,3 +36,9 @@ services:
         sync: false
       - key: AWS_S3_ENDPOINT_URL
         sync: false
+
+# Recurring upgrade email: the free web plan has no scheduler, so call
+#   POST https://<your-api>/api/v1/internal/run-recurring-email/   (header X-Cron-Secret: <CRON_SECRET>)
+# every 15 minutes from a free pinger such as cron-job.org. The admin's Email settings page decides
+# if and when anything is actually sent, so calling it often is safe.
+# On a paid plan you can instead add a Render cron job running:  python manage.py send_recurring_emails

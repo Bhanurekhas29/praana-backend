@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from django.urls import include, path
 
 from accounts.views import reset_password_page
+from activity.public_views import run_recurring_email, unsubscribe_page
 from core.legal_views import delete_account_page, privacy_page, terms_page
 
 
@@ -20,12 +21,16 @@ urlpatterns = [
     path("privacy/", privacy_page),                # public pages for the Play Store and App Store listings
     path("terms/", terms_page),
     path("delete-account/", delete_account_page),
+    path("email/unsubscribe/<str:token>/", unsubscribe_page),  # the link at the bottom of promotional emails
+    path("api/v1/internal/run-recurring-email/", run_recurring_email),  # called by the scheduler
     path("api/v1/", include("accounts.urls")),
     path("api/v1/", include("catalog.urls")),
     path("api/v1/", include("live.urls")),
     path("api/v1/", include("gallery.urls")),
     path("api/v1/", include("activity.urls")),
     path("api/v1/", include("plans.urls")),
+    path("api/v1/", include("support.urls")),
+    path("pay/", include("plans.pay_urls")),       # the Cashfree checkout page and the page it returns to
 ]
 
 if settings.DEBUG:
