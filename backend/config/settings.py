@@ -115,6 +115,16 @@ DATABASES = {
         conn_max_age=600,
     )
 }
+if os.environ.get("DB_HOST"):
+    # Separate settings (easier to paste than one long URL, no special-character escaping). They win over DATABASE_URL.
+    DATABASES["default"].update({
+        "ENGINE": "django.db.backends.mysql",
+        "HOST": os.environ["DB_HOST"].strip(),
+        "PORT": os.environ.get("DB_PORT", "4000").strip(),
+        "NAME": os.environ.get("DB_NAME", "praana").strip(),
+        "USER": os.environ.get("DB_USER", "").strip(),
+        "PASSWORD": os.environ.get("DB_PASSWORD", ""),
+    })
 if "mysql" in DATABASES["default"]["ENGINE"]:
     options = DATABASES["default"].setdefault("OPTIONS", {})
     options["charset"] = "utf8mb4"
